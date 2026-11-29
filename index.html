@@ -30,7 +30,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://zmiennikprawny.pl/#website","url":"https://zmiennikprawny.pl/","name":"ZmiennikPrawny","alternateName":["Zmiennik Prawny","zmiennikprawny.pl"],"inLanguage":"pl-PL","publisher":{"@id":"https://zmiennikprawny.pl/#organization"}},
-{"@type":"Organization","@id":"https://zmiennikprawny.pl/#organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/","logo":{"@type":"ImageObject","url":"https://zmiennikprawny.pl/logo.png","width":192,"height":192},"email":"kontakt@zmiennikprawny.pl","founder":{"@type":"Person","name":"Piotr Werbowy"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"]},
+{"@type":"Organization","@id":"https://zmiennikprawny.pl/#organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/","logo":{"@type":"ImageObject","url":"https://zmiennikprawny.pl/logo.png","width":192,"height":192},"founder":{"@type":"Person","name":"Piotr Werbowy"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"]},
 {"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP zaraz po publikacji, na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Wyjaśnienia AI prostym językiem","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Czy ZmiennikPrawny to oficjalny serwis?","acceptedAnswer":{"@type":"Answer","text":"Nie. To niezależna aplikacja. Dane pochodzą z oficjalnego API Sejmu RP (ELI), ale wiążący jest wyłącznie tekst opublikowany w Dzienniku Ustaw."}},
@@ -449,12 +449,14 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       </div>
     </div>
     <p class="disclaimer">ZmiennikPrawny nie jest serwisem Sejmu RP ani Rządowego Centrum Legislacji. Informacje w aplikacji mają charakter pomocniczy i nie stanowią porady prawnej. Wiążące są wyłącznie teksty aktów opublikowane w Dzienniku Ustaw RP.</p>
-    <p class="disclaimer" style="margin-top:10px">© <span id="y">2026</span> ZmiennikPrawny · Autor: Piotr Werbowy (<a href="https://github.com/piowerb">@piowerb</a>) · <a href="mailto:kontakt@zmiennikprawny.pl">kontakt@zmiennikprawny.pl</a></p>
+    <p class="disclaimer" style="margin-top:10px">© <span id="y">2026</span> ZmiennikPrawny · Autor: Piotr Werbowy (<a href="https://github.com/piowerb">@piowerb</a>) · <span id="mail">kontakt [at] zmiennikprawny.pl</span></p>
   </div>
 </footer>
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
+// Adres e-mail składany dopiero w przeglądarce – boty czytające sam kod HTML go nie zobaczą.
+(()=>{const m=document.getElementById('mail');if(!m)return;const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);})();
 // Na żywo: 3 najnowsze akty z API Sejmu (ELI). Gdy API nie odpowie, zostają przykładowe dane.
 (async()=>{
   try{

@@ -98,7 +98,7 @@ Wszelkie prawa zastrzeżone. Kod i projekt strony można przeglądać w celach p
 ---
 
 <p align="center">
-  Autor: Piotr Werbowy (<a href="https://github.com/piowerb">@piowerb</a>) · kontakt [at] zmiennikprawny.pl
+  Autor: Piotr Werbowy (<a href="https://github.com/piowerb">@piowerb</a>) · <a href="https://zmiennikprawny.pl/#kontakt">Kontakt</a>
   <br>
   <b>ZmiennikPrawny – bądź na bieżąco z prawem</b> ⚖️
 </p>

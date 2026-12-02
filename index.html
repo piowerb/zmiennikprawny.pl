@@ -8,6 +8,8 @@
 <meta name="description" content="Nowe ustawy z Dziennika Ustaw RP zaraz po publikacji, powiadomienia o aktach z Twoich tematów, projekty ustaw i wyjaśnienia AI. Oficjalne dane, bez konta.">
 <link rel="canonical" href="https://zmiennikprawny.pl/">
 <meta name="theme-color" content="#005130">
+<meta name="application-name" content="ZmiennikPrawny">
+<meta name="apple-mobile-web-app-title" content="ZmiennikPrawny">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
@@ -51,7 +53,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -67,8 +70,10 @@ img{max-width:100%;display:block}
 
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand img{flex:none}
 .brand img{width:38px;height:38px;border-radius:11px}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--muted)}
 .nav-links a{text-decoration:none}
@@ -77,7 +82,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.88);backdro
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .nav .btn{white-space:nowrap}
 @media (max-width:430px){.nav .btn{padding:0 14px;font-size:14px;min-height:40px}.nav .brand{font-size:17px;gap:9px}.nav .brand img{width:34px;height:34px}}
-@media (max-width:370px){.nav .brand{font-size:15.5px}.nav .btn{padding:0 12px}}
+@media (max-width:374px){.wrap{padding:0 16px}.nav .brand{font-size:15.5px;gap:8px}.nav .brand img{width:30px;height:30px;border-radius:9px}.nav .btn{padding:0 12px;font-size:13.5px}}
+@media (max-width:340px){.nav{gap:8px}.nav .brand{font-size:14.5px;gap:7px}.nav .brand img{width:28px;height:28px}.nav .btn{padding:0 11px;font-size:13px}}
 @media (max-width:820px){.nav-links a:not(.btn){display:none}}
 
 /* hero */
@@ -94,27 +100,48 @@ h1 em{font-style:italic;color:var(--green)}
 .trust li{display:flex;align-items:center;gap:7px}
 .trust svg{width:16px;height:16px;color:var(--green);flex:none}
 
-/* app mock */
+/* app mock – wygląda jak lista w aplikacji */
 .mock{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 30px 60px -30px rgba(0,81,48,.35),0 18px 36px -18px rgba(15,26,20,.18);overflow:hidden}
-.mock-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
-.mock-top .b{display:flex;align-items:center;gap:10px;font-weight:700}
-.mock-top img{width:30px;height:30px;border-radius:9px}
-.mock-top .live{font-size:12px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:6px}
-.mock-top .live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-.mock-search{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
-.mock-input{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#68716c;font-size:15px}
+.mock-top{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 12px 16px;border-bottom:1px solid var(--line)}
+.mock-top .b{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.mock-top img{width:32px;height:32px;border-radius:9px}
+.mock-top .ico{display:flex;color:#4b5563}
+.mock-top .ico span{width:36px;height:36px;display:grid;place-items:center}
+.mock-top .ico svg{width:19px;height:19px}
+.mock-search{padding:12px 14px 12px}
+.mock-input{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#8a928e;font-size:14.5px}
 .mock-input svg{width:16px;height:16px}
-.chips{display:flex;gap:8px;margin-top:10px;overflow:hidden}
-.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:#f1f1ee;white-space:nowrap}
-.chip.on{background:var(--green);color:#fff}
+.mtabs{display:flex;gap:3px;padding:3px;margin-top:10px;border-radius:12px;background:#f1f2f0}
+.mtabs span{flex:auto;text-align:center;padding:7px 4px;border-radius:9px;font-size:12.5px;font-weight:500;color:#4b5563;white-space:nowrap}
+.mtabs span.on{background:#fff;color:var(--green);box-shadow:0 1px 2px rgba(15,26,20,.1)}
+.mock{container-type:inline-size}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;padding:6px 11px;border-radius:999px;background:#f1f2f0;color:#374151;white-space:nowrap}
+.chip svg{width:14px;height:14px;flex:none;color:#6b7280}
+.chip.cu svg{color:#b45309}.chip.cr svg{color:#0369a1}.chip.co svg{color:#6d28d9}
+.chip.on{background:var(--green);color:#fff}.chip.on svg{color:#fff}
+@container (max-width:560px){.chips{display:grid;grid-template-columns:1fr 1fr}}
+.mday{padding:6px 16px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;background:#f8f9f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mday span{font-weight:400;text-transform:none;letter-spacing:0;margin-left:5px}
 .acts{list-style:none}
-.act{padding:14px 18px;border-bottom:1px solid var(--line)}
+.act{display:flex;gap:8px;align-items:flex-start;padding:13px 10px 13px 16px;border-bottom:1px solid var(--line)}
 .act:last-child{border-bottom:0}
-.badge{display:inline-block;font-size:11.5px;font-weight:600;color:var(--green);background:var(--mint);padding:2px 9px;border-radius:999px;margin-bottom:5px}
-.act .act-h{font-size:14.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.act p{font-size:13px;color:var(--muted);margin-top:5px}
-.act p b{color:#36413b;font-weight:600}
-.mock-foot{font-size:12px;color:#646d68;padding:10px 18px;background:#fafaf8;border-top:1px solid var(--line)}
+.act>div{flex:1;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:11.5px;font-weight:500;line-height:1.6;padding:0 8px;border-radius:999px}
+.pill.u{background:#fef3c7;color:#92400e}
+.pill.r{background:#e0f2fe;color:#075985}
+.pill.o{background:#ede9fe;color:#5b21b6}
+.pill.i{background:#f3f4f6;color:#374151}
+.pill.n{background:var(--mint);color:var(--green)}
+.act .act-h{font-size:14.5px;font-weight:600;line-height:1.38;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act p{font-size:12.5px;color:#6b7280;margin-top:5px}
+.act p b{color:#374151;font-weight:500}
+.act p i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#d1d5db;vertical-align:middle;margin:0 6px}
+.act .chev{flex:none;width:18px;height:18px;color:#d1d5db;margin-top:24px}
+.mock-foot{display:flex;align-items:center;gap:7px;font-size:12px;color:#646d68;padding:10px 16px;background:#fafaf8;border-top:1px solid var(--line)}
+.mock-foot .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex:none}
+@media (max-width:360px){.mtabs span{font-size:11.5px;padding:7px 2px}}
 
 /* sections */
 section{padding:84px 0}
@@ -161,23 +188,21 @@ h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.12;lett
 .ai-list li span.n svg{width:16px;height:16px}
 .ai-list b{display:block;font-size:16.5px}
 .ai-list small{display:block;color:var(--muted);font-size:15px;line-height:1.5}
-.ai-card{background:#f4faf6;border:1px solid #cfe6da;border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,81,48,.35),0 18px 36px -18px rgba(15,26,20,.14)}
-.ai-card .t{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:14px}
+.ai-card{background:#f4faf6;border:1px solid #cfe6da;border-radius:22px;padding:20px;box-shadow:0 30px 60px -30px rgba(0,81,48,.35),0 18px 36px -18px rgba(15,26,20,.14)}
+.ai-card .t{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
 .ai-card .t svg{width:20px;height:20px;color:var(--green)}
 .ai-card .t .beta{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--green);background:#fff;border:1px solid #cfe6da;border-radius:999px;padding:2px 9px}
-.ai-card .act-t{font-size:13px;color:var(--muted);margin-bottom:12px}
-.ai-card h3{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6660;margin:14px 0 4px}
-.ai-card p,.ai-card li{font-size:14.5px;line-height:1.5}
+.ai-card .act-t{font-size:13px;color:var(--muted);margin-bottom:8px}
+.ai-card h3{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6660;margin:12px 0 3px}
+.ai-card p,.ai-card li{font-size:14px;line-height:1.45}
 .ai-card ul{padding-left:18px}
-.ai-card li{margin:4px 0}
+.ai-card li{margin:3px 0}
 .ai-card li::marker{color:var(--green)}
-.ai-card .qa{background:#fff;border:1px solid #cfe6da;border-radius:12px;margin-top:8px}
-.ai-card .qa .q{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;font-size:14.5px;font-weight:600;line-height:1.4}
-.ai-card .qa .q svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--green)}
-.ai-card .qa p{padding:0 12px 10px}
-.ai-card .note{font-size:12px;color:#646d68;margin-top:14px}
-.ai-card .ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #cfe6da}
-.ai-card .ask span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.ai-card .qa{background:#fff;border:1px solid #cfe6da;border-radius:12px;margin-top:6px}
+.ai-card .qa .q{padding:9px 12px;font-size:14px;font-weight:600;line-height:1.4}
+.ai-card .note{font-size:12px;color:#646d68;margin-top:10px}
+.ai-card .ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #cfe6da}
+.ai-card .ask span{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600}
 .faq{max-width:760px}
 details{border-bottom:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-weight:600;font-size:17px}
@@ -223,7 +248,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="ZmiennikPrawny – strona główna">
-      <img src="logo.png" alt="" width="38" height="38">ZmiennikPrawny
+      <img src="logo.png" alt="" width="38" height="38"><span>ZmiennikPrawny</span>
     </a>
     <nav class="nav-links" aria-label="Główna nawigacja">
       <a href="#funkcje">Funkcje</a>
@@ -261,19 +286,23 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 
       <div class="mock" aria-label="Podgląd aplikacji ZmiennikPrawny z najnowszymi aktami prawnymi">
         <div class="mock-top">
-          <span class="b"><img src="logo.png" alt="" width="30" height="30">ZmiennikPrawny</span>
-          <span class="live"><span class="dot"></span><span id="live-label">Najnowsze akty</span></span>
+          <span class="b"><img src="logo.png" alt="" width="32" height="32">ZmiennikPrawny</span>
+          <span class="ico" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span></span>
         </div>
         <div class="mock-search">
-          <div class="mock-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Szukaj…</div>
-          <div class="chips"><span class="chip on">Wszystkie</span><span class="chip">Ustawy</span><span class="chip">Rozporządzenia</span><span class="chip">Obwieszczenia</span></div>
+          <div class="mock-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Szukaj aktów i tematów…</div>
+          <div class="mtabs"><span class="on">Najnowsze</span><span>Wkrótce</span><span>Obserwowane</span><span>Projekty</span></div>
+          <div class="chips"><span class="chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Wszystkie</span><span class="chip cu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Ustawy</span><span class="chip cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Rozporządzenia</span><span class="chip co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Obwieszczenia</span></div>
         </div>
-        <ul class="acts" id="acts">
-          <li class="act"><span class="badge">Nowy</span><div class="act-h">Rozporządzenie Ministra Finansów w sprawie obniżonych stawek podatku od towarów i usług</div><p><b>Dz.U. 2026 poz. 699</b> · 28.05.2026</p></li>
-          <li class="act"><span class="badge">Nowy</span><div class="act-h">Rozporządzenie Rady Ministrów w sprawie sposobu udzielania dostępu do aplikacji SRPP</div><p><b>Dz.U. 2026 poz. 701</b> · 28.05.2026</p></li>
-          <li class="act"><div class="act-h">Rozporządzenie Ministra Sprawiedliwości zmieniające rozporządzenie w sprawie pobierania przez notariuszy opłat sądowych</div><p><b>Dz.U. 2026 poz. 295</b> · 10.06.2026</p></li>
-        </ul>
-        <div class="mock-foot" id="mock-foot">Przykładowe dane. W aplikacji lista odświeża się na żywo.</div>
+        <div id="acts">
+          <div class="mday">Wtorek, 1 grudnia</div>
+          <ul class="acts">
+          <li class="act"><div><div class="pills"><span class="pill u">Ustawa</span></div><div class="act-h">Ustawa z dnia 22 października 2026 r. o zmianie ustawy o służbie zagranicznej oraz ustawy o finansach publicznych</div><p><b>Dz.U. 2026 poz. 1590</b><i></i>1.12.2026</p></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+          <li class="act"><div><div class="pills"><span class="pill r">Rozporządzenie</span></div><div class="act-h">Rozporządzenie Ministra Obrony Narodowej z dnia 19 listopada 2026 r. w sprawie wzoru legitymacji członka Komisji Badania Wypadków Lotniczych Lotnictwa Państwowego</div><p><b>Dz.U. 2026 poz. 1589</b><i></i>1.12.2026</p></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+          <li class="act"><div><div class="pills"><span class="pill r">Rozporządzenie</span></div><div class="act-h">Rozporządzenie Ministra Rolnictwa i Rozwoju Wsi z dnia 24 listopada 2026 r. zmieniające rozporządzenie w sprawie rozliczania wydatków w programie Fundusze Europejskie dla Rybactwa</div><p><b>Dz.U. 2026 poz. 1588</b><i></i>1.12.2026</p></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+          </ul>
+        </div>
+        <div class="mock-foot"><span class="dot" id="live-dot" hidden></span><span id="mock-foot">Przykładowe dane. W aplikacji zawsze najnowsze akty z API Sejmu RP.</span></div>
       </div>
     </div>
   </section>
@@ -328,7 +357,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <div class="para">§ 2. Wyjaśnienia AI</div>
         <span class="ai-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>Beta</span>
         <h2>Akt prawny prostym językiem.</h2>
-        <p class="lead" style="margin-bottom:0">Jedno kliknięcie w szczegółach aktu i AI czyta jego oficjalny tekst, a potem w kilka sekund mówi, czego dotyczy, kogo dotyczy, co zmienia i odpowiada na najczęstsze pytania.</p>
+        <p class="lead" style="margin-bottom:0">Jedno kliknięcie w szczegółach aktu i AI czyta jego oficjalny tekst, a potem po chwili mówi, czego dotyczy, kogo dotyczy, co zmienia i odpowiada na najczęstsze pytania.</p>
         <ul class="ai-list">
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Zawsze z przepisem</b><small>Każda zmiana ma odnośnik do artykułu albo paragrafu, więc łatwo ją sprawdzić w źródle.</small></span></li>
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Daty prosto z ISAP</b><small>Data publikacji i wejścia w życie nie pochodzi od AI, tylko z oficjalnych danych Sejmu RP.</small></span></li>
@@ -350,11 +379,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <ul>
           <li>Określono dane niezbędne do identyfikacji użytkowników, urządzeń i połączeń w różnych usługach (załącznik)</li>
           <li>Wskazano dane dotyczące lokalizacji urządzeń, np. współrzędne stacji BTS lub parametry satelity (załącznik pkt 3, 4, 6)</li>
-          <li>Wskazano grupy przedsiębiorców niepodlegających obowiązkowi, m.in. świadczących usługi powiązane lub rozpowszechniających programy (§ 3)</li>
         </ul>
         <h3>Najczęstsze pytania</h3>
-        <div class="qa open"><div class="q">Jakie moje dane są zatrzymywane przez operatora?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div><p>Zależnie od usługi mogą to być m.in. imię i nazwisko, PESEL, numer telefonu, adres, dane identyfikujące urządzenie (np. IMEI) oraz lokalizacja (załącznik pkt 2, 3, 4).</p></div>
-        <div class="qa"><div class="q">Czy każdy dostawca usług telekomunikacyjnych musi przechowywać moje dane?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+        <div class="qa"><div class="q">Jakie moje dane są zatrzymywane przez operatora?</div></div>
+        <div class="qa"><div class="q">Czy każdy dostawca usług telekomunikacyjnych musi przechowywać moje dane?</div></div>
         <p class="note">Wygenerowane przez AI na podstawie tekstu aktu. Może zawierać błędy i nie jest poradą prawną.</p>
         <div class="ask"><span>Zapytaj ChatGPT ↗</span><span>Zapytaj Google AI ↗</span></div>
       </div>
@@ -367,7 +395,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div class="sec-head">
         <div class="para">§ 3. Jak to działa</div>
         <h2>Trzy kroki. Zero rejestracji.</h2>
-        <p>Aplikacja pobiera dane prosto z oficjalnego API Sejmu RP (ELI), tego samego, z którego korzysta ISAP.</p>
+        <p>Aplikacja pobiera dane prosto z oficjalnego API Sejmu RP (ELI) – to te same akty, które znajdziesz w ISAP.</p>
       </div>
       <div class="steps">
         <div class="step"><h3>Otwórz aplikację</h3><p>W przeglądarce, na komputerze albo telefonie. Nie musisz zakładać konta ani niczego instalować.</p></div>
@@ -429,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <details><summary>Skąd pochodzą dane?</summary><p>Z publicznego API Sejmu RP. Akty prawne z Dziennika Ustaw pochodzą z systemu ELI – to te same dane, które widzisz w ISAP. Projekty ustaw i przebieg prac nad nimi pochodzą z danych o procesie legislacyjnym, a ich opisy przygotowuje Kancelaria Sejmu.</p></details>
         <details><summary>Jak zainstalować aplikację na iPhonie?</summary><p>Otwórz aplikację w Safari, stuknij „Udostępnij” (kwadrat ze strzałką), a potem „Do ekranu początkowego”. Ikona pojawi się obok innych aplikacji.</p></details>
         <details><summary>Jak włączyć powiadomienia o nowych aktach?</summary><p>W zakładce „Obserwowane” dodaj tematy, np. „podatek” albo „praca”, i włącz przełącznik „Powiadomienia o nowych aktach”. Gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, dostaniesz powiadomienie, także przy zamkniętej aplikacji. Na iPhonie działa to po dodaniu aplikacji do ekranu początkowego (iOS 16.4 lub nowszy).</p></details>
-        <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek. Liczymy tylko anonimowe statystyki odwiedzin (Cloudflare Web Analytics) – bez ciasteczek i bez identyfikowania Cię. Aplikacja zapisuje tylko Twoje ustawienia, czyli motyw i obserwowane tematy, w pamięci Twojej przeglądarki. Jeśli włączysz powiadomienia, na serwer trafia tylko adres subskrypcji wygenerowany przez przeglądarkę i lista Twoich tematów – bez imienia, e-maila i konta. Wyłączenie powiadomień usuwa ten wpis. Wyjaśnienia AI tworzy Cloudflare Workers AI na podstawie publicznego tekstu aktu, bez żadnych Twoich danych. Nie trafiają one do nas. Dostawca hostingu, jak każdy serwer, może technicznie zapisywać adresy IP w logach.</p></details>
+        <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek. Liczymy tylko anonimowe statystyki odwiedzin (Cloudflare Web Analytics) – bez ciasteczek i bez identyfikowania Cię. Aplikacja zapisuje tylko Twoje ustawienia, czyli motyw i obserwowane tematy, w pamięci Twojej przeglądarki. Jeśli włączysz powiadomienia, na serwer trafia tylko adres subskrypcji wygenerowany przez przeglądarkę i lista Twoich tematów – bez imienia, e-maila i konta. Wyłączenie powiadomień usuwa ten wpis. Wyjaśnienia AI tworzy Cloudflare Workers AI wyłącznie na podstawie publicznego tekstu aktu – nie przekazujemy tam żadnych Twoich danych. Dostawca hostingu, jak każdy serwer, może technicznie zapisywać adresy IP w logach.</p></details>
       </div>
     </div>
   </section>
@@ -466,26 +494,42 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 document.getElementById('y').textContent=new Date().getFullYear();
 // Adres e-mail składany dopiero w przeglądarce – boty czytające sam kod HTML go nie zobaczą.
 (()=>{const m=document.getElementById('mail');if(!m)return;const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);})();
-// Na żywo: 3 najnowsze akty z API Sejmu (ELI). Gdy API nie odpowie, zostają przykładowe dane.
+// Na żywo: 3 najnowsze akty z API Sejmu (ELI), wyglądające jak w aplikacji. Gdy API nie odpowie, zostają przykładowe dane.
 (async()=>{
   try{
     const ctrl=new AbortController(); setTimeout(()=>ctrl.abort(),6000);
     const from=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
-    const r=await fetch('https://api.sejm.gov.pl/eli/acts/search?publisher=DU&pubDateFrom='+from+'&limit=100',{signal:ctrl.signal});
+    const r=await fetch('https://api.sejm.gov.pl/eli/acts/search?publisher=DU&pubDateFrom='+from+'&limit=500',{signal:ctrl.signal});
     if(!r.ok) return;
     const d=await r.json();
-    const items=(d.items||[]).map(a=>({pos:a.pos,year:a.year,title:a.title,date:new Date(a.promulgation||a.publicationDate||a.announcementDate||0)}))
-      .filter(a=>a.title&&!isNaN(a.date))
-      .sort((a,b)=>b.date-a.date||b.pos-a.pos).slice(0,3);
-    if(items.length<3) return;
+    const day=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null;};
+    const all=(d.items||[]).map(a=>({pos:a.pos,year:a.year,title:a.title,type:(a.type||a.title||'').toLowerCase(),date:day(a.promulgation||a.announcementDate)}))
+      .filter(a=>a.title&&a.date)
+      .sort((a,b)=>b.date-a.date||b.pos-a.pos);
+    if(all.length<3) return;
     const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const now=Date.now();
-    document.getElementById('acts').innerHTML=items.map(a=>{
-      const isNew=(now-a.date)/864e5<=7;
-      return '<li class="act">'+(isNew?'<span class="badge">Nowy</span>':'')+'<div class="act-h">'+esc(a.title)+'</div><p><b>Dz.U. '+a.year+' poz. '+a.pos+'</b> · '+a.date.toLocaleDateString('pl-PL')+'</p></li>';
-    }).join('');
+    const today=new Date(); today.setHours(0,0,0,0);
+    const ago=dt=>Math.round((today-dt)/864e5);
+    const dni=n=>n===1?'1 dzień':n+' dni';
+    const rel=n=>n<=0?'dzisiaj':n===1?'wczoraj':dni(n)+' temu';
+    const head=dt=>{const n=ago(dt);if(n===0)return'Dzisiaj';if(n===1)return'Wczoraj';const t=dt.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});return t.charAt(0).toUpperCase()+t.slice(1);};
+    const cat=t=>t.startsWith('ustawa')?['u','Ustawa']:t.startsWith('rozporządzenie')?['r','Rozporządzenie']:(t.startsWith('obwieszczenie')||t.startsWith('ogłoszenie'))?['o','Obwieszczenie']:['i','Inne'];
+    const chev=document.querySelector('#acts .chev').outerHTML;
+    const top=all.slice(0,3); let html='', last='';
+    for(const a of top){
+      const key=a.date.toDateString();
+      if(key!==last){
+        if(last) html+='</ul>';
+        const n=all.filter(x=>x.date.toDateString()===key).length;
+        html+='<div class="mday">'+head(a.date)+'<span>· '+n+'</span></div><ul class="acts">';
+        last=key;
+      }
+      const [c,l]=cat(a.type);
+      html+='<li class="act"><div><div class="pills"><span class="pill '+c+'">'+l+'</span>'+(ago(a.date)<=7?'<span class="pill n">Nowy</span>':'')+'</div><div class="act-h">'+esc(a.title)+'</div><p><b>Dz.U. '+a.year+' poz. '+a.pos+'</b><i></i>'+a.date.toLocaleDateString('pl-PL')+', '+rel(ago(a.date))+'</p></div>'+chev+'</li>';
+    }
+    document.getElementById('acts').innerHTML=html+'</ul>';
     document.getElementById('mock-foot').textContent='Na żywo z API Sejmu RP · '+new Date().toLocaleDateString('pl-PL');
-    document.getElementById('live-label').textContent='Na żywo';
+    document.getElementById('live-dot').hidden=false;
   }catch(e){}
 })();
 </script>

@@ -51,7 +51,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 ## ℹ️ Co jest na stronie
 
-- **Podgląd aplikacji na żywo** – ramka w nagłówku pobiera 3 najnowsze akty z API Sejmu; gdy API nie odpowie, pokazuje przykładowe pozycje
+- **Podgląd aplikacji na żywo** – ramka w nagłówku wygląda jak lista w aplikacji i pobiera najnowsze akty z API Sejmu (2, a na dużych ekranach 3, żeby cały podgląd mieścił się na pierwszym ekranie); gdy API nie odpowie, pokazuje przykładowe pozycje
 - **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (najczęstsze pytania do aktu, powiadomienia push, projekty ustaw) oraz FAQ, numerowane jak paragrafy w ustawie
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)

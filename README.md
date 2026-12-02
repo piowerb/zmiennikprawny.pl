@@ -93,7 +93,7 @@ ZmiennikPrawny nie jest serwisem Sejmu RP ani Rządowego Centrum Legislacji. Inf
 
 ## 📄 Licencja
 
-Wszelkie prawa zastrzeżone. Kod i projekt strony można przeglądać w celach poglądowych. Kopiowanie i wykorzystywanie ich we własnych projektach wymaga zgody autora.
+Wszelkie prawa zastrzeżone. Kod i projekt strony można przeglądać wyłącznie w celach poglądowych. Kopiowanie, modyfikowanie i wykorzystywanie ich we własnych projektach wymaga uprzedniej zgody autora.
 
 ---
 

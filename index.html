@@ -39,7 +39,7 @@
 {"@type":"Question","name":"Ile to kosztuje?","acceptedAnswer":{"@type":"Answer","text":"Nic. Aplikacja jest darmowa i nie wymaga zakładania konta."}},
 {"@type":"Question","name":"Czy wyjaśnienia AI są wiarygodne?","acceptedAnswer":{"@type":"Answer","text":"To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wiążący jest zawsze tekst w Dzienniku Ustaw."}},
 {"@type":"Question","name":"Czy aplikacja zbiera moje dane?","acceptedAnswer":{"@type":"Answer","text":"Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek. W Twojej przeglądarce zapisują się tylko motyw i obserwowane tematy. Po włączeniu powiadomień na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis. Statystyki odwiedzin są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię. Wyjaśnienia AI powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych. Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach."}},
-{"@type":"Question","name":"Jak dodać aplikację do telefonu i włączyć powiadomienia?","acceptedAnswer":{"@type":"Answer","text":"Na iPhonie otwórz aplikację w Safari, stuknij „Udostępnij” (kwadrat ze strzałką), a potem „Do ekranu początkowego”. Na Androidzie otwórz ją w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Potem w zakładce „Obserwowane” dodaj tematy, np. „podatek” albo „praca”, i włącz przełącznik „Powiadomienia o nowych aktach”. Gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, dostaniesz powiadomienie, także przy zamkniętej aplikacji. Na iPhonie działa to od iOS 16.4."}},
+{"@type":"Question","name":"Jak dodać aplikację do telefonu i włączyć powiadomienia?","acceptedAnswer":{"@type":"Answer","text":"Na iPhonie: w Safari stuknij „Udostępnij” (w iOS 26 najpierw „⋯”), wybierz „Do ekranu początkowego”, a potem w zakładce „Obserwowane” dodaj temat, np. „podatek”, i włącz powiadomienia. Na Androidzie otwórz aplikację w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Powiadomienia przychodzą także przy zamkniętej aplikacji, na iPhonie od iOS 16.4."}},
 {"@type":"Question","name":"Skąd nazwa ZmiennikPrawny?","acceptedAnswer":{"@type":"Answer","text":"To gra słów. „Zmiennik”, bo aplikacja pokazuje, co się zmienia, a przy okazji zastępuje Cię w przeglądaniu ISAP i Dziennika Ustaw – jak zmiennik, który przejmuje za Ciebie dyżur. „Prawny”, bo chodzi o zmiany w prawie."}}
 ]}
 ]}
@@ -219,10 +219,39 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:26px;font-weight:400;color:var(--green);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);padding:0 0 18px;max-width:640px}
-details p+p,details ul+p{margin-top:-8px}
-details ul{color:var(--muted);max-width:640px;margin:-8px 0 18px;padding-left:20px;display:grid;gap:6px}
-details li::marker{color:var(--green)}
+details p+p,details ul+p,details ol+p{margin-top:-8px}
+details ul:not(.howto){color:var(--muted);max-width:640px;margin:-8px 0 18px;padding-left:20px;display:grid;gap:6px}
+details ul:not(.howto) li::marker{color:var(--green)}
 details li b{color:var(--ink);font-weight:600}
+/* FAQ: instrukcja w trzech krokach z małymi podglądami ekranu */
+.howto{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px;margin:-6px 0 18px}
+.howto li{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.howto .hv{height:96px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:12px;background:linear-gradient(180deg,#f3f8f5,#fbfaf7);border-bottom:1px solid var(--line)}
+.howto .ht{padding:12px 14px 14px;position:relative}
+.howto .hn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+.howto b{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.howto small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.howto svg{width:16px;height:16px;flex:none}
+.sbar{width:100%;max-width:190px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 10px;color:#6b7280;box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
+.sbar .url{flex:1;min-width:0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit{color:var(--green)!important;box-shadow:0 0 0 3px var(--mint-2)}
+.sbar .hit{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint)}
+.sheet{width:100%;max-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;display:grid;gap:3px;box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
+.sheet .row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#6b7280;padding:6px 8px;border-radius:8px}
+.sheet .row.hit{background:var(--mint);font-weight:600}
+.sw{width:100%;max-width:200px;display:grid;gap:7px;justify-items:start}
+.sw .topic{font-size:11px;font-weight:600;color:var(--green);background:var(--mint);border-radius:999px;padding:3px 9px}
+.sw .row{width:100%;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 9px;font-size:11.5px;font-weight:600;color:var(--ink);box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
+.sw .row svg{color:var(--green)}
+.tog{margin-left:auto;width:30px;height:18px;border-radius:999px;background:var(--green);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+@media (max-width:640px){
+  .howto{grid-template-columns:1fr;gap:8px}
+  .howto .hv{height:auto;min-height:84px;padding:14px 12px}
+  .howto .ht{padding:10px 14px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}
+  .howto .hn{margin:1px 0 0;grid-row:span 2}
+}
+
 
 .final{text-align:center;padding:90px 0}
 .final-card{background:var(--green);color:#fff;border-radius:28px;padding:64px 24px;position:relative;overflow:hidden}
@@ -468,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <details><summary>Ile to kosztuje?</summary><p>Nic. Aplikacja jest darmowa i nie wymaga zakładania konta.</p></details>
         <details><summary>Czy wyjaśnienia AI są wiarygodne?</summary><p>To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wiążący jest zawsze tekst w Dzienniku Ustaw.</p></details>
         <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek.</p><ul><li><b>W Twojej przeglądarce</b> zapisują się tylko motyw i obserwowane tematy.</li><li><b>Po włączeniu powiadomień</b> na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis.</li><li><b>Statystyki odwiedzin</b> są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię.</li><li><b>Wyjaśnienia AI</b> powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych.</li></ul><p>Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach.</p></details>
-        <details><summary>Jak dodać aplikację do telefonu i włączyć powiadomienia?</summary><p>Na iPhonie otwórz aplikację w Safari, stuknij „Udostępnij” (kwadrat ze strzałką), a potem „Do ekranu początkowego”. Na Androidzie otwórz ją w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p><p>Potem w zakładce „Obserwowane” dodaj tematy, np. „podatek” albo „praca”, i włącz przełącznik „Powiadomienia o nowych aktach”. Gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, dostaniesz powiadomienie, także przy zamkniętej aplikacji. Na iPhonie działa to od iOS 16.4.</p></details>
+        <details><summary>Jak dodać aplikację do telefonu i włączyć powiadomienia?</summary><p>Na iPhonie zajmuje to trzy stuknięcia:</p><ol class="howto" aria-label="Instrukcja w trzech krokach"><li><div class="hv"><div class="sbar"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="url">app.zmiennikprawny.pl</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span></div></div><div class="ht"><span class="hn">1</span><b>Stuknij „Udostępnij”</b><small>w Safari; w iOS 26 najpierw „⋯”</small></div></li><li><div class="hv"><div class="sheet"><span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Dodaj zakładkę</span><span class="row hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Do ekranu początkowego</span></div></div><div class="ht"><span class="hn">2</span><b>Wybierz „Do ekranu początkowego”</b><small>ikona pojawi się obok innych aplikacji</small></div></li><li><div class="hv"><div class="sw"><span class="topic">podatek ×</span><span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Powiadomienia<i class="tog"></i></span></div></div><div class="ht"><span class="hn">3</span><b>Dodaj temat i włącz powiadomienia</b><small>w zakładce „Obserwowane”</small></div></li></ol><p>Na Androidzie otwórz aplikację w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Powiadomienia przychodzą także przy zamkniętej aplikacji, na iPhonie od iOS 16.4.</p></details>
         <details><summary>Skąd nazwa ZmiennikPrawny?</summary><p>To gra słów. „Zmiennik”, bo aplikacja pokazuje, co się zmienia, a przy okazji zastępuje Cię w przeglądaniu ISAP i Dziennika Ustaw – jak zmiennik, który przejmuje za Ciebie dyżur. „Prawny”, bo chodzi o zmiany w prawie.</p></details>
       </div>
     </div>

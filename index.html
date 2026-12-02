@@ -31,7 +31,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://zmiennikprawny.pl/#website","url":"https://zmiennikprawny.pl/","name":"ZmiennikPrawny","alternateName":["Zmiennik Prawny"],"inLanguage":"pl-PL","publisher":{"@id":"https://zmiennikprawny.pl/#organization"}},
 {"@type":"Organization","@id":"https://zmiennikprawny.pl/#organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/","logo":{"@type":"ImageObject","url":"https://zmiennikprawny.pl/logo.png","width":192,"height":192},"founder":{"@type":"Person","name":"Piotr Werbowy"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"]},
-{"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP zaraz po publikacji, na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Powiadomienia push o nowych aktach z obserwowanych tematów","Wyjaśnienia AI prostym językiem","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
+{"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP zaraz po publikacji, na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Powiadomienia push o nowych aktach z obserwowanych tematów","Wyjaśnienia AI prostym językiem","Najczęstsze pytania do aktu z odpowiedziami i przepisami","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Czy ZmiennikPrawny to oficjalny serwis?","acceptedAnswer":{"@type":"Answer","text":"Nie. To niezależna aplikacja. Dane pochodzą z oficjalnego API Sejmu RP (ELI), ale wiążący jest wyłącznie tekst opublikowany w Dzienniku Ustaw."}},
 {"@type":"Question","name":"Czy wyjaśnienia AI są wiarygodne?","acceptedAnswer":{"@type":"Answer","text":"To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wiążący jest zawsze tekst w Dzienniku Ustaw."}},
@@ -171,6 +171,10 @@ h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.12;lett
 .ai-card ul{padding-left:18px}
 .ai-card li{margin:4px 0}
 .ai-card li::marker{color:var(--green)}
+.ai-card .qa{background:#fff;border:1px solid #cfe6da;border-radius:12px;margin-top:8px}
+.ai-card .qa .q{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;font-size:14.5px;font-weight:600;line-height:1.4}
+.ai-card .qa .q svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--green)}
+.ai-card .qa p{padding:0 12px 10px}
 .ai-card .note{font-size:12px;color:#646d68;margin-top:14px}
 .ai-card .ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #cfe6da}
 .ai-card .ask span{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600}
@@ -324,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <div class="para">§ 2. Wyjaśnienia AI</div>
         <span class="ai-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>Beta</span>
         <h2>Akt prawny prostym językiem.</h2>
-        <p class="lead" style="margin-bottom:0">Jedno kliknięcie w szczegółach aktu i AI czyta jego oficjalny tekst, a potem w kilka sekund mówi, czego dotyczy, kogo dotyczy i co zmienia.</p>
+        <p class="lead" style="margin-bottom:0">Jedno kliknięcie w szczegółach aktu i AI czyta jego oficjalny tekst, a potem w kilka sekund mówi, czego dotyczy, kogo dotyczy, co zmienia i odpowiada na najczęstsze pytania.</p>
         <ul class="ai-list">
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Zawsze z przepisem</b><small>Każda zmiana ma odnośnik do artykułu albo paragrafu, więc łatwo ją sprawdzić w źródle.</small></span></li>
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Daty prosto z ISAP</b><small>Data publikacji i wejścia w życie nie pochodzi od AI, tylko z oficjalnych danych Sejmu RP.</small></span></li>
@@ -339,15 +343,18 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>Wyjaśnienie AI<span class="beta">beta</span></div>
         <div class="act-t">Dz.U. 2026 poz. 1530 · Rozporządzenie Ministra Cyfryzacji</div>
         <h3>Czego dotyczy</h3>
-        <p>Rozporządzenie określa szczegółowy wykaz danych, które muszą być zatrzymywane i przechowywane w ramach usług telekomunikacyjnych, oraz wskazuje przedsiębiorców zwolnionych z tego obowiązku.</p>
+        <p>Akt określa szczegółowy wykaz danych, które przedsiębiorcy telekomunikacyjni muszą zatrzymywać, przechowywać, udostępniać i chronić, oraz wskazuje podmioty zwolnione z tych obowiązków.</p>
         <h3>Kogo dotyczy</h3>
-        <p>Przedsiębiorcy telekomunikacyjni, użytkownicy końcowi i urzędy</p>
+        <p>Przedsiębiorcy telekomunikacyjni, użytkownicy końcowi</p>
         <h3>Najważniejsze zmiany</h3>
         <ul>
-          <li>Określono rodzaje danych niezbędnych do identyfikacji użytkowników, urządzeń oraz lokalizacji w różnych usługach telekomunikacyjnych (§ 1 pkt 1)</li>
-          <li>Wskazano przedsiębiorców niepodlegających obowiązkowi przechowywania danych, m.in. świadczących usługi powiązane lub rozpowszechniających programy (§ 3)</li>
-          <li>Określono wymagane dane dla usług satelitarnych oraz dostępu do internetu, w tym identyfikatory i lokalizacje (załącznik pkt 4, 6 i 7)</li>
+          <li>Określono dane niezbędne do identyfikacji użytkowników, urządzeń i połączeń w różnych usługach (załącznik)</li>
+          <li>Wskazano dane dotyczące lokalizacji urządzeń, np. współrzędne stacji BTS lub parametry satelity (załącznik pkt 3, 4, 6)</li>
+          <li>Wskazano grupy przedsiębiorców niepodlegających obowiązkowi, m.in. świadczących usługi powiązane lub rozpowszechniających programy (§ 3)</li>
         </ul>
+        <h3>Najczęstsze pytania</h3>
+        <div class="qa open"><div class="q">Jakie moje dane są zatrzymywane przez operatora?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></div><p>Zależnie od usługi mogą to być m.in. imię i nazwisko, PESEL, numer telefonu, adres, dane identyfikujące urządzenie (np. IMEI) oraz lokalizacja (załącznik pkt 2, 3, 4).</p></div>
+        <div class="qa"><div class="q">Czy każdy dostawca usług telekomunikacyjnych musi przechowywać moje dane?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
         <p class="note">Wygenerowane przez AI na podstawie tekstu aktu. Może zawierać błędy i nie jest poradą prawną.</p>
         <div class="ask"><span>Zapytaj ChatGPT ↗</span><span>Zapytaj Google AI ↗</span></div>
       </div>
@@ -390,20 +397,20 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   <section id="wkrotce">
     <div class="wrap">
       <div class="sec-head">
-        <div class="para">§ 5. W przygotowaniu</div>
-        <h2>Co dalej w ZmiennikuPrawnym.</h2>
-        <p>Aplikacja cały czas się rozwija. Oto najnowsze funkcje i to, nad czym pracuję teraz.</p>
+        <div class="para">§ 5. Nowości</div>
+        <h2>Co nowego w ZmiennikuPrawnym.</h2>
+        <p>Aplikacja cały czas się rozwija. Oto funkcje dodane w ostatnim czasie.</p>
       </div>
       <div class="soon">
+        <div class="feature"><span class="tag new">Nowość</span>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <h3>Najczęstsze pytania do aktu</h3><p>Już w aplikacji: pod wyjaśnieniem AI odpowiedzi na pytania, które najczęściej pojawiają się przy danym akcie – czy mnie dotyczy, co muszę zrobić, co zmienia się w praktyce. Każda z przepisem.</p></div>
         <div class="feature"><span class="tag new">Nowość</span>
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
           <h3>Powiadomienia</h3><p>Już w aplikacji: dodaj tematy w zakładce „Obserwowane” i włącz powiadomienia. Gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, dostaniesz powiadomienie na telefon lub komputer.</p></div>
         <div class="feature"><span class="tag new">Nowość</span>
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
           <h3>Projekty ustaw</h3><p>Już w aplikacji: co jest w Sejmie, w Senacie i u Prezydenta, zanim trafi do Dziennika Ustaw. Z przebiegiem prac i opisem Kancelarii Sejmu.</p></div>
-        <div class="feature"><span class="tag">Wkrótce</span>
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
-          <h3>Pytania do aktu w aplikacji</h3><p>Rozmowa z AI o konkretnym akcie bez wychodzenia z aplikacji. Odpowiedzi zawsze z przepisem i linkiem do źródła.</p></div>
       </div>
     </div>
   </section>

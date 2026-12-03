@@ -63,9 +63,9 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 ## 🛠 Technologia
 
-| | |
+| Element | Rozwiązanie |
 |---|---|
-| Strona | jeden statyczny plik `index.html` z wbudowanym CSS i JS |
+| Strona | statyczne pliki HTML (`index.html`, `prywatnosc.html`, `regulamin.html`) z wbudowanym CSS i JS |
 | Biblioteki | brak – czysty HTML, CSS i JavaScript |
 | Czcionki | systemowe (bez Google Fonts, więc bez przesyłania danych do Google) |
 | Statystyki | Cloudflare Web Analytics (bez ciasteczek) |

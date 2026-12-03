@@ -51,10 +51,28 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{background:#f4f3ee;font-weight:600}
 tr:last-child td{border-bottom:0}
-footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
-.foot{display:flex;flex-wrap:wrap;gap:6px 18px}
-.foot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
-.foot a:hover{color:var(--green)}
+footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);padding:30px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+.ft-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ft-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
+.ft-brand img{width:30px;height:30px;border-radius:9px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px}
+.ft-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
+.ft-links a:hover{background:#f1f2ef;color:var(--ink)}
+.ft-links a[aria-current="page"]{background:var(--mint);color:var(--green)}
+.ft-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:20px;padding-top:18px;border-top:1px solid #efede7;font-size:13.5px}
+.ft-bottom .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.ft-bottom .dot{width:3px;height:3px;border-radius:50%;background:#c5c9c6}
+.ft-bottom .person{display:inline-flex;align-items:center;gap:10px}
+.ft-bottom a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none}
+.ft-bottom a:hover{color:var(--green)}
+.ft-bottom svg{width:15px;height:15px;flex:none}
+@media (max-width:640px){
+  .ft-top{flex-direction:column;align-items:flex-start;gap:12px}
+  .ft-links{margin-left:-12px}
+  .ft-bottom{flex-direction:column;align-items:flex-start}
+  .ft-bottom .who{flex-direction:column;align-items:flex-start;gap:4px}
+  .ft-bottom .d1{display:none}
+}
 @media (max-width:430px){.brand{font-size:16.5px;gap:9px}.brand img{width:32px;height:32px}.btn{padding:0 14px;font-size:14px}}
 @media (max-width:374px){.wrap{padding:0 16px}.brand{font-size:15.5px}.btn{padding:0 12px;font-size:13.5px}}
 /* Na telefonie tabela zamienia się w karty – nic nie przewija się w bok */
@@ -161,12 +179,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 </ol></section>
 </div></main>
 <footer><div class="wrap">
-  <div class="foot"><a href="/">Strona główna</a><a href="/prywatnosc">Polityka prywatności</a><a href="/regulamin">Regulamin</a><a href="https://app.zmiennikprawny.pl/">Aplikacja</a></div>
-  <p style="margin-top:8px">© 2026 ZmiennikPrawny · Piotr Werbowy · Toruń, Polska · <span class="mail">kontakt [at] zmiennikprawny.pl</span></p>
+  <div class="ft-top">
+    <a class="ft-brand" href="/"><img src="logo.png" alt="" width="30" height="30">ZmiennikPrawny</a>
+    <nav class="ft-links" aria-label="Stopka"><a href="/">Strona główna</a><a href="/prywatnosc">Polityka prywatności</a><a href="/regulamin" aria-current="page">Regulamin</a><a href="https://app.zmiennikprawny.pl/">Aplikacja</a></nav>
+  </div>
+  <div class="ft-bottom">
+    <div class="who"><span>© 2026 ZmiennikPrawny</span><span class="dot d1" aria-hidden="true"></span><span class="person">Autor: Piotr Werbowy<span class="dot" aria-hidden="true"></span>Toruń, Polska</span></div>
+    <a class="mailwrap" href="#" aria-label="Napisz e-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="mailtxt">kontakt [at] zmiennikprawny.pl</span></a>
+  </div>
 </div></footer>
 <script>
 // Adres e-mail składany dopiero w przeglądarce – boty czytające sam kod HTML go nie zobaczą.
-(()=>{const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');document.querySelectorAll('.mail').forEach(m=>{const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);});})();
+(()=>{const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');document.querySelectorAll('.mail').forEach(m=>{const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);});const w=document.querySelector('.mailwrap');if(w){w.href='mai'+'lto:'+e;w.querySelector('.mailtxt').textContent=e;}})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9d3e7b7c083f46aa83c56300adee81f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -56,8 +56,9 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
-- **Stopka** – kontakt, link do strony firmowej na LinkedIn i do kodu na GitHubie
-- **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy)
+- **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
+- **Stopka** – kontakt, linki do polityki prywatności i regulaminu, strony firmowej na LinkedIn i kodu na GitHubie
+- **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 
 ## 🛠 Technologia
@@ -75,6 +76,8 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 ```
 index.html            strona główna
+prywatnosc.html       polityka prywatności (adres /prywatnosc)
+regulamin.html        regulamin (adres /regulamin)
 logo.png              logo
 favicon.ico           ikona karty przeglądarki
 favicon-48.png        ikona karty przeglądarki (PNG)

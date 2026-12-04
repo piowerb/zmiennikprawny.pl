@@ -59,7 +59,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Testy na aplikację (`/nauka`)** – osobna strona dla Google: opis Nauki, egzaminy i dziedziny w bazie, 7 przykładowych pytań z odpowiedziami do odkrycia, FAQ (dane strukturalne FAQPage i BreadcrumbList); generowana skryptem z tej samej bazy pytań co aplikacja
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – kontakt, linki do polityki prywatności i regulaminu, strony firmowej na LinkedIn i kodu na GitHubie
+- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, testy na aplikację, polityka prywatności, regulamin, LinkedIn i GitHub
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 

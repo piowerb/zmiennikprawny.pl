@@ -82,6 +82,10 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
   .ft-bottom .who{flex-direction:column;align-items:flex-start;gap:4px}
   .ft-bottom .d1{display:none}
 }
+/* Linki w stopce w jednej linii także na telefonie */
+@media (max-width:640px){.ft-links{gap:0;flex-wrap:nowrap}.ft-links a{padding:0 7px;font-size:13.5px}.ft-links{margin-left:-7px!important}}
+@media (max-width:374px){.ft-links a{padding:0 5px;font-size:12.5px}.ft-links{margin-left:-5px!important}}
+@media (max-width:339px){.ft-links a{padding:0 3px;font-size:11.5px}.ft-links{margin-left:-3px!important}}
 @media (max-width:430px){.brand{font-size:16.5px;gap:9px}.brand img{width:32px;height:32px}.btn{padding:0 14px;font-size:14px}}
 .btn .short{display:none}
 @media (max-width:374px){.wrap{padding:0 16px}.brand{font-size:15.5px}.btn{padding:0 12px;font-size:13.5px}}
@@ -166,7 +170,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 <footer><div class="wrap">
   <div class="ft-top">
     <a class="ft-brand" href="/"><img src="logo-128.webp" alt="" width="30" height="30">ZmiennikPrawny</a>
-    <nav class="ft-links" aria-label="Stopka"><a href="/">Strona główna</a><a href="/prywatnosc" aria-current="page">Prywatność</a><a href="/regulamin">Regulamin</a><a href="/nauka">Testy na aplikację</a><a href="https://app.zmiennikprawny.pl/">Aplikacja</a></nav>
+    <nav class="ft-links" aria-label="Stopka"><a href="/">Strona główna</a><a href="/prywatnosc" aria-current="page">Prywatność</a><a href="/regulamin">Regulamin</a><a href="/nauka">Testy</a><a href="https://app.zmiennikprawny.pl/">Aplikacja</a></nav>
   </div>
   <div class="ft-bottom">
     <div class="who"><span>© 2026 ZmiennikPrawny</span><span class="dot d1" aria-hidden="true"></span><span class="person">Autor: Piotr Werbowy<span class="dot" aria-hidden="true"></span>Toruń, Polska</span></div>

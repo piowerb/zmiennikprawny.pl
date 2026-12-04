@@ -45,21 +45,19 @@
 
 ## 📋 O projekcie
 
-ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw, a także projekty ustaw, które dopiero przechodzą przez Sejm, Senat i trafiają do Prezydenta. Dane pochodzą z oficjalnego API Sejmu RP. Wybrane tematy można obserwować i dostawać powiadomienia push, gdy pojawi się nowy akt. Każdy akt można też wyjaśnić prostym językiem dzięki AI, a w zakładce „Nauka” przygotować się do egzaminu wstępnego na aplikację adwokacką i radcowską na oficjalnych pytaniach z lat 2024–2026. Aplikacja jest darmowa i nie wymaga zakładania konta.
+ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw, a także projekty ustaw, które dopiero przechodzą przez Sejm, Senat i trafiają do Prezydenta. Dane pochodzą z oficjalnego API Sejmu RP. Wybrane tematy można obserwować i dostawać powiadomienia push, gdy pojawi się nowy akt. Każdy akt można też wyjaśnić prostym językiem dzięki AI. Aplikacja jest darmowa i nie wymaga zakładania konta.
 
 To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + TypeScript, hostowana na Vercel) jest w repozytorium [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny).
 
 ## ℹ️ Co jest na stronie
 
 - **Podgląd aplikacji na żywo** – ramka w nagłówku wygląda jak lista w aplikacji i pobiera najnowsze akty z API Sejmu (2, a na dużych ekranach 3, żeby cały podgląd mieścił się na pierwszym ekranie); podczas wczytywania pokazuje szare paski zamiast starych danych, a gdy API nie odpowie – przykładowe pozycje
-- **Plakietka nad tytułem** – „Nowość: testy na aplikację adwokacką i radcowską” prowadzi prosto do zakładki Nauka w aplikacji (`app.zmiennikprawny.pl/#/nauka`); pełna nazwa aplikacji prawniczej, żeby nie myliła się z „Otwórz aplikację”
-- **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (testy na aplikację adwokacką i radcowską, powiadomienia push, projekty ustaw – każda z linkiem do aplikacji) oraz FAQ, numerowane jak paragrafy w ustawie
+- **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (najczęstsze pytania do aktu, powiadomienia push, projekty ustaw – każda z linkiem) oraz FAQ, numerowane jak paragrafy w ustawie
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
-- **Testy na aplikację (`/nauka`)** – osobna strona dla Google: opis Nauki, egzaminy i dziedziny w bazie, 7 przykładowych pytań z odpowiedziami do odkrycia, FAQ (dane strukturalne FAQPage i BreadcrumbList); generowana skryptem z tej samej bazy pytań co aplikacja
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, testy na aplikację, polityka prywatności, regulamin, LinkedIn i GitHub
+- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, polityka prywatności, regulamin, LinkedIn i GitHub
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 
@@ -81,7 +79,7 @@ index.html            strona główna
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
 regulamin-2026-12-03.html  poprzednia wersja regulaminu (archiwum, noindex)
-nauka.html            testy na aplikację adwokacką i radcowską (adres /nauka) – opis, przykładowe pytania, FAQ
+nauka.html            przekierowanie starego adresu /nauka do Nauki w aplikacji (noindex)
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki

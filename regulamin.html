@@ -57,6 +57,9 @@ table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{background:#f4f3ee;font-weight:600}
 tr:last-child td{border-bottom:0}
+th+th,td+td{border-left:1px solid var(--line)}
+td:first-child{font-weight:600;color:var(--ink);background:#fbfaf7}
+tbody tr:hover td{background:#f7f8f5}
 footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);padding:30px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 .ft-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .ft-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
@@ -90,7 +93,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
   thead{display:none}
   table,tbody,tr,td{display:block;width:100%}
   tr{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px}
-  td{border-bottom:1px solid #efede7;padding:8px 0}
+  td{border-bottom:1px solid #efede7;padding:8px 0;border-left:0!important;background:none!important}
   tr td:last-child{border-bottom:0}
   td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
   td:first-child{font-weight:700;font-size:16px}
@@ -123,7 +126,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 <ol>
 <li>przeglądanie, wyszukiwanie i filtrowanie aktów prawnych ogłoszonych w Dzienniku Ustaw w ostatnich 30 dniach;</li>
 <li>zestawienie aktów, które wchodzą w życie w ciągu najbliższych 14 dni;</li>
-<li>obserwowanie wybranych tematów, zapisywanych w przeglądarce użytkownika;</li>
+<li>obserwowanie wybranych tematów, zapisywanych w Twojej przeglądarce;</li>
 <li>powiadomienia push o nowych aktach z obserwowanych tematów;</li>
 <li>wyjaśnienia aktów prostym językiem, tworzone automatycznie przez sztuczną inteligencję, wraz z odpowiedziami na najczęstsze pytania;</li>
 <li>przegląd projektów ustaw w toku prac legislacyjnych wraz z ich przebiegiem;</li>

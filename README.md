@@ -52,6 +52,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 ## ℹ️ Co jest na stronie
 
 - **Podgląd aplikacji na żywo** – ramka w nagłówku wygląda jak lista w aplikacji i pobiera najnowsze akty z API Sejmu (2, a na dużych ekranach 3, żeby cały podgląd mieścił się na pierwszym ekranie); podczas wczytywania pokazuje szare paski zamiast starych danych, a gdy API nie odpowie – przykładowe pozycje
+- **Plakietka nad tytułem** – „Nowość: nauka do egzaminu na aplikację” prowadzi prosto do zakładki Nauka w aplikacji (`app.zmiennikprawny.pl/#/nauka`); na najwęższych telefonach skraca się do „Nowość: testy na aplikację”
 - **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (nauka do egzaminu na aplikację, powiadomienia push, projekty ustaw) oraz FAQ, numerowane jak paragrafy w ustawie
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)

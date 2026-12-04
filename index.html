@@ -5,7 +5,7 @@
 <meta name="author" content="Piotr Werbowy">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZmiennikPrawny – nowe ustawy z Dziennika Ustaw na bieżąco</title>
-<meta name="description" content="Nowe ustawy z Dziennika Ustaw RP w jednym miejscu, powiadomienia o aktach z Twoich tematów, projekty ustaw i wyjaśnienia AI. Oficjalne dane, bez konta.">
+<meta name="description" content="Nowe ustawy z Dziennika Ustaw RP w jednym miejscu, powiadomienia, projekty ustaw, wyjaśnienia AI i pytania z egzaminu na aplikację. Oficjalne dane, bez konta.">
 <link rel="canonical" href="https://zmiennikprawny.pl/">
 <meta name="theme-color" content="#005130">
 <meta name="application-name" content="ZmiennikPrawny">
@@ -35,7 +35,7 @@
 {"@type":"Organization","@id":"https://zmiennikprawny.pl/#organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/","logo":{"@type":"ImageObject","url":"https://zmiennikprawny.pl/logo.png","width":192,"height":192},"founder":{"@type":"Person","name":"Piotr Werbowy"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"]},
 {"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Powiadomienia push o nowych aktach z obserwowanych tematów","Wyjaśnienia AI prostym językiem","Najczęstsze pytania do aktu z odpowiedziami i przepisami","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Nauka: pytania z egzaminów wstępnych na aplikację adwokacką i radcowską","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Czy ZmiennikPrawny to oficjalny serwis?","acceptedAnswer":{"@type":"Answer","text":"Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu. Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF."}},
+{"@type":"Question","name":"Czy ZmiennikPrawny to oficjalny serwis?","acceptedAnswer":{"@type":"Answer","text":"Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu. Pytania w zakładce „Nauka” pochodzą z egzaminów na aplikację opublikowanych przez Ministerstwo Sprawiedliwości. Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF."}},
 {"@type":"Question","name":"Ile to kosztuje?","acceptedAnswer":{"@type":"Answer","text":"Nic. Aplikacja jest darmowa i nie wymaga zakładania konta."}},
 {"@type":"Question","name":"Czy wyjaśnienia AI są wiarygodne?","acceptedAnswer":{"@type":"Answer","text":"To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wiążący jest zawsze tekst w Dzienniku Ustaw."}},
 {"@type":"Question","name":"Czy aplikacja zbiera moje dane?","acceptedAnswer":{"@type":"Answer","text":"Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek. W Twojej przeglądarce zapisują się tylko motyw, obserwowane tematy, data ostatniej wizyty i postępy w nauce. Po włączeniu powiadomień na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis. Statystyki odwiedzin są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię. Wyjaśnienia AI powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych. Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach."}},
@@ -91,6 +91,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.88);backdro
 .hero{padding:28px 0 52px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green);background:var(--mint);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.kicker-link{text-decoration:none;transition:background .15s}.kicker-link:hover{background:var(--mint-2)}.kicker-link b{font-weight:700}.kicker-link svg{width:15px;height:15px;flex:none;transition:transform .15s}.kicker-link:hover svg{transform:translateX(2px)}
+.kicker-link .k-short{display:none}
+@media (max-width:389px){.kicker-link{font-size:13px;padding:7px 12px;gap:7px}}
+@media (max-width:374px){.kicker-link .k-long{display:none}.kicker-link .k-short{display:inline}}
 .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(0,81,48,.15);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(0,81,48,.05)}}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,4.4vw,60px);line-height:1.04;letter-spacing:-.02em;margin-bottom:22px}
@@ -191,6 +195,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.12;lett
 
 .soon{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .soon .feature{position:relative}
+.feature .more{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;font-weight:600;font-size:15px;color:var(--green)}.feature .more svg{width:15px;height:15px;transition:transform .15s}.feature .more:hover svg{transform:translateX(2px)}
 .tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;color:#7a5b00;background:#fff4d6;border-radius:999px;padding:3px 10px}
 .tag.new{color:#005130;background:#e6f4ed}
 
@@ -316,7 +321,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker"><span class="dot"></span>Dziennik Ustaw na bieżąco</span>
+        <a class="kicker kicker-link" href="https://app.zmiennikprawny.pl/#/nauka"><span class="dot"></span><span><b>Nowość:</b> <span class="k-long">nauka do egzaminu na aplikację</span><span class="k-short">testy na aplikację</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <h1>Bądź na bieżąco <em>z&nbsp;prawem.</em></h1>
         <p class="lead">ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw RP, a także projekty ustaw, nad którymi wciąż trwają prace. Czytelnie, szybko i za darmo.</p>
         <div class="cta-row">
@@ -463,7 +468,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <h2>Dla każdego, kto musi wiedzieć, co&nbsp;się zmienia.</h2>
       </div>
       <div class="audience">
-        <div class="aud"><h3>Studenci prawa</h3><p>Śledź nowelizacje na bieżąco, zamiast dowiadywać się o nich przed kolokwium.</p></div>
+        <div class="aud"><h3>Studenci prawa</h3><p>Śledź nowelizacje na bieżąco i ucz się do egzaminu na aplikację na oficjalnych pytaniach.</p></div>
         <div class="aud"><h3>Prawnicy i kancelarie</h3><p>Powiadomienie o nowym akcie z Twojej dziedziny, bez otwierania ISAP kilka razy dziennie.</p></div>
         <div class="aud"><h3>Księgowi i kadry</h3><p>Wyszukaj „podatku”, „składek” czy „pracy” i od razu zobacz, czy coś się zmienia.</p></div>
         <div class="aud"><h3>Przedsiębiorcy</h3><p>Sprawdź w minutę, jakie przepisy opublikowano w tym tygodniu.</p></div>
@@ -482,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div class="soon">
         <div class="feature"><span class="tag new">Nowość</span>
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
-          <h3>Nauka do egzaminu na aplikację</h3><p>Już w aplikacji: 450 oficjalnych pytań z egzaminów wstępnych na aplikację adwokacką i radcowską z lat <span style="white-space:nowrap">2024–2026</span>. Szybkie serie, egzamin próbny na czas i powtórki błędnych odpowiedzi, zawsze z podstawą prawną.</p></div>
+          <h3>Nauka do egzaminu na aplikację</h3><p>Już w aplikacji: 450 oficjalnych pytań z egzaminów wstępnych na aplikację adwokacką i radcowską z lat <span style="white-space:nowrap">2024–2026</span>. Szybkie serie, egzamin próbny na czas i powtórki błędnych odpowiedzi, zawsze z podstawą prawną.</p><a class="more" href="https://app.zmiennikprawny.pl/#/nauka">Zacznij naukę<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="feature"><span class="tag new">Nowość</span>
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
           <h3>Powiadomienia</h3><p>Już w aplikacji: dodaj tematy w zakładce „Obserwowane” i włącz powiadomienia. Gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, dostaniesz powiadomienie na telefon lub komputer.</p></div>
@@ -501,7 +506,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <h2>Najczęstsze pytania</h2>
       </div>
       <div class="faq">
-        <details><summary>Czy ZmiennikPrawny to oficjalny serwis?</summary><p>Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu.</p><p>Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF.</p></details>
+        <details><summary>Czy ZmiennikPrawny to oficjalny serwis?</summary><p>Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu. Pytania w zakładce „Nauka” pochodzą z egzaminów na aplikację opublikowanych przez Ministerstwo Sprawiedliwości.</p><p>Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF.</p></details>
         <details><summary>Ile to kosztuje?</summary><p>Nic. Aplikacja jest darmowa i nie wymaga zakładania konta.</p></details>
         <details><summary>Czy wyjaśnienia AI są wiarygodne?</summary><p>To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wiążący jest zawsze tekst w Dzienniku Ustaw.</p></details>
         <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek.</p><ul><li><b>W Twojej przeglądarce</b> zapisują się tylko motyw, obserwowane tematy, data ostatniej wizyty i postępy w nauce.</li><li><b>Po włączeniu powiadomień</b> na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis.</li><li><b>Statystyki odwiedzin</b> są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię.</li><li><b>Wyjaśnienia AI</b> powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych.</li></ul><p>Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach. Szczegóły opisuje <a href="/prywatnosc" style="color:var(--green)">polityka prywatności</a>.</p></details>

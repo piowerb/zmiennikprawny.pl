@@ -45,14 +45,14 @@
 
 ## 📋 O projekcie
 
-ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw, a także projekty ustaw, które dopiero przechodzą przez Sejm, Senat i trafiają do Prezydenta. Dane pochodzą z oficjalnego API Sejmu RP. Wybrane tematy można obserwować i dostawać powiadomienia push, gdy pojawi się nowy akt. Każdy akt można też wyjaśnić prostym językiem dzięki AI. Aplikacja jest darmowa i nie wymaga zakładania konta.
+ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw, a także projekty ustaw, które dopiero przechodzą przez Sejm, Senat i trafiają do Prezydenta. Dane pochodzą z oficjalnego API Sejmu RP. Wybrane tematy można obserwować i dostawać powiadomienia push, gdy pojawi się nowy akt. Każdy akt można też wyjaśnić prostym językiem dzięki AI, a w zakładce „Nauka” przygotować się do egzaminu wstępnego na aplikację adwokacką i radcowską na oficjalnych pytaniach z lat 2024–2026. Aplikacja jest darmowa i nie wymaga zakładania konta.
 
 To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + TypeScript, hostowana na Vercel) jest w repozytorium [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny).
 
 ## ℹ️ Co jest na stronie
 
 - **Podgląd aplikacji na żywo** – ramka w nagłówku wygląda jak lista w aplikacji i pobiera najnowsze akty z API Sejmu (2, a na dużych ekranach 3, żeby cały podgląd mieścił się na pierwszym ekranie); podczas wczytywania pokazuje szare paski zamiast starych danych, a gdy API nie odpowie – przykładowe pozycje
-- **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (najczęstsze pytania do aktu, powiadomienia push, projekty ustaw) oraz FAQ, numerowane jak paragrafy w ustawie
+- **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (nauka do egzaminu na aplikację, powiadomienia push, projekty ustaw) oraz FAQ, numerowane jak paragrafy w ustawie
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
@@ -78,6 +78,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 index.html            strona główna
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
+regulamin-2026-12-03.html  poprzednia wersja regulaminu (archiwum, noindex)
 logo.png              logo
 favicon.ico           ikona karty przeglądarki
 favicon-48.png        ikona karty przeglądarki (PNG)

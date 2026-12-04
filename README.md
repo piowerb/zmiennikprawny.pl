@@ -57,6 +57,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
+- **Testy na aplikację (`/nauka`)** – osobna strona dla Google: opis Nauki, egzaminy i dziedziny w bazie, 7 przykładowych pytań z odpowiedziami do odkrycia, FAQ (dane strukturalne FAQPage i BreadcrumbList); generowana skryptem z tej samej bazy pytań co aplikacja
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
 - **Stopka** – kontakt, linki do polityki prywatności i regulaminu, strony firmowej na LinkedIn i kodu na GitHubie
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
@@ -80,6 +81,7 @@ index.html            strona główna
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
 regulamin-2026-12-03.html  poprzednia wersja regulaminu (archiwum, noindex)
+nauka.html            testy na aplikację adwokacką i radcowską (adres /nauka) – opis, przykładowe pytania, FAQ
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki

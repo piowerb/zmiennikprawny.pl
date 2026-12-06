@@ -79,7 +79,7 @@ index.html            strona główna
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
 regulamin-2026-12-03.html  poprzednia wersja regulaminu (archiwum, noindex)
-nauka.html            przekierowanie starego adresu /nauka do Nauki w aplikacji (noindex)
+nauka.html            przekierowanie starego adresu /nauka (noindex)
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki

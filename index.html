@@ -19,7 +19,7 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://zmiennikprawny.pl/">
 <meta property="og:title" content="ZmiennikPrawny – Dziennik Ustaw na bieżąco">
-<meta property="og:description" content="Nowe ustawy i rozporządzenia w jednym miejscu. Czytelnie i za darmo.">
+<meta property="og:description" content="Nowe ustawy i rozporządzenia z Dziennika Ustaw, projekty z Sejmu i wyjaśnienia prostym językiem. Za darmo, bez konta.">
 <meta property="og:image" content="https://zmiennikprawny.pl/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -27,13 +27,13 @@
 <meta property="og:image:alt" content="ZmiennikPrawny – nowe ustawy i rozporządzenia w jednym miejscu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ZmiennikPrawny – Dziennik Ustaw na bieżąco">
-<meta name="twitter:description" content="Nowe ustawy i rozporządzenia w jednym miejscu. Czytelnie i za darmo.">
+<meta name="twitter:description" content="Nowe ustawy i rozporządzenia z Dziennika Ustaw, projekty z Sejmu i wyjaśnienia prostym językiem. Za darmo, bez konta.">
 <meta name="twitter:image" content="https://zmiennikprawny.pl/og-image.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://zmiennikprawny.pl/#website","url":"https://zmiennikprawny.pl/","name":"ZmiennikPrawny","alternateName":["Zmiennik Prawny"],"inLanguage":"pl-PL","publisher":{"@id":"https://zmiennikprawny.pl/#organization"}},
 {"@type":"Organization","@id":"https://zmiennikprawny.pl/#organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/","logo":{"@type":"ImageObject","url":"https://zmiennikprawny.pl/logo.png","width":192,"height":192},"founder":{"@type":"Person","name":"Piotr Werbowy"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"]},
-{"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Powiadomienia push o nowych aktach z obserwowanych tematów","Wyjaśnienia AI prostym językiem","Najczęstsze pytania do aktu z odpowiedziami i przepisami","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
+{"@type":"WebApplication","name":"ZmiennikPrawny","url":"https://app.zmiennikprawny.pl/","applicationCategory":"ReferenceApplication","operatingSystem":"Web, iOS, Android","inLanguage":"pl-PL","description":"Aplikacja do śledzenia nowych aktów prawnych z Dziennika Ustaw RP na podstawie oficjalnego API Sejmu RP (ELI).","featureList":["Najnowsze akty z Dziennika Ustaw","Wyszukiwarka i filtry","Akty wchodzące w życie w ciągu 14 dni","Obserwowane tematy","Powiadomienia push o nowych aktach z obserwowanych tematów","Wyjaśnienia AI prostym językiem","Najczęstsze pytania do aktu z odpowiedziami i przepisami","Projekty ustaw w toku prac (Sejm, Senat, Prezydent)","Zapis daty wejścia w życie do kalendarza","Cotygodniowe podsumowanie nowych aktów","Pytania z egzaminu wstępnego na aplikację adwokacką i radcowską","Tryb ciemny i PWA"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"sameAs":["https://www.linkedin.com/company/zmiennikprawny-pl/","https://github.com/piowerb/ZmiennikPrawny"],"author":{"@type":"Person","name":"Piotr Werbowy","alternateName":"piowerb","url":"https://github.com/piowerb"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Czy ZmiennikPrawny to oficjalny serwis?","acceptedAnswer":{"@type":"Answer","text":"Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu. Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF."}},
 {"@type":"Question","name":"Ile to kosztuje?","acceptedAnswer":{"@type":"Answer","text":"Nic. Aplikacja jest darmowa i nie wymaga zakładania konta."}},
@@ -184,6 +184,7 @@ h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.12;lett
 .ic svg{width:22px;height:22px}
 .feature h3{font-size:18px;margin-bottom:6px}
 .feature p{color:var(--muted);font-size:15.5px}
+.features .feature{display:flex;flex-direction:column}.features .feature .more{margin-top:auto;padding-top:8px;align-self:flex-start}
 .hl{background:var(--mint);color:var(--green);border-radius:3px;padding:0 2px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
@@ -318,8 +319,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     <nav class="nav-links" aria-label="Główna nawigacja">
       <a href="#funkcje">Funkcje</a>
       <a href="#ai">Wyjaśnienia AI</a>
-      <a href="#jak-to-dziala">Jak to działa</a>
       <a href="#dla-kogo">Dla kogo</a>
+      <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-primary" href="https://app.zmiennikprawny.pl/">Otwórz aplikację</a>
     </nav>
@@ -331,21 +332,20 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker"><span class="dot"></span>Dziennik Ustaw na bieżąco</span>
+        <span class="kicker"><span class="dot"></span>Nowe akty z Dziennika Ustaw, codziennie</span>
         <h1>Bądź na bieżąco <em>z&nbsp;prawem.</em></h1>
-        <p class="lead">ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw RP, a także projekty ustaw, nad którymi wciąż trwają prace. Czytelnie, szybko i za darmo.</p>
+        <p class="lead">Nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw RP, projekty ustaw z Sejmu i krótkie wyjaśnienia, co się zmienia. Za darmo i bez zakładania konta.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://app.zmiennikprawny.pl/">
             Otwórz aplikację
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#jak-to-dziala">Jak to działa</a>
+          <a class="btn btn-ghost" href="https://app.zmiennikprawny.pl/akty">Zobacz nowe akty</a>
         </div>
         <ul class="trust">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Dane z oficjalnego API Sejmu RP</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez rejestracji</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Powiadomienia o nowych aktach</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wyjaśnienia AI prostym językiem</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez konta i bez reklam</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Link do oficjalnego PDF przy każdym akcie</li>
         </ul>
       </div>
 
@@ -360,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
           <div class="chips"><span class="chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Wszystkie</span><span class="chip cu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Ustawy</span><span class="chip cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Rozporządzenia</span><span class="chip co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Obwieszczenia</span></div>
         </div>
         <div id="acts">
-          <div class="mday">Wtorek, 1 grudnia</div>
+          <div class="mday">Przykładowe akty</div>
           <ul class="acts">
           <li class="act"><div><div class="pills"><span class="pill u">Ustawa</span></div><div class="act-h">Ustawa z dnia 22 października 2026 r. o zmianie ustawy o służbie zagranicznej oraz ustawy o finansach publicznych</div><p><b>Dz.U. 2026 poz. 1590</b><i></i>1.12.2026</p></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
           <li class="act"><div><div class="pills"><span class="pill r">Rozporządzenie</span></div><div class="act-h">Rozporządzenie Ministra Obrony Narodowej z dnia 19 listopada 2026 r. w sprawie wzoru legitymacji członka Komisji Badania Wypadków Lotniczych Lotnictwa Państwowego</div><p><b>Dz.U. 2026 poz. 1589</b><i></i>1.12.2026</p></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
@@ -378,39 +378,39 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     <div class="wrap">
       <div class="sec-head">
         <div class="para">§ 1. Funkcje</div>
-        <h2>Wszystko, czego potrzebujesz, żeby nic Ci nie umknęło.</h2>
-        <p>Bez przekopywania się przez ISAP. Otwierasz aplikację i od razu widzisz, co nowego opublikowano.</p>
+        <h2>Codziennie nowe akty. Każdy z&nbsp;datą wejścia w&nbsp;życie i&nbsp;linkiem do PDF.</h2>
+        <p>Otwierasz aplikację i widzisz, co opublikowano w ostatnich dniach – bez przeszukiwania ISAP.</p>
       </div>
       <div class="features">
         <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-          <h3>Nowe akty na bieżąco</h3>
-          <p>Lista aktów z Dziennika Ustaw z ostatnich 30 dni, posortowana od najnowszych. Świeże pozycje mają znaczek „Nowy”.</p>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3>Wyszukiwanie z podświetlaniem</h3>
-          <p>Wpisz np. „podatku” albo „pracy”, a pasujące frazy zobaczysz <span class="hl">podświetlone na zielono</span> w tytułach.</p>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg></div>
-          <h3>Filtry według rodzaju</h3>
-          <p>Jednym kliknięciem zawęzisz listę do ustaw, rozporządzeń albo ogłoszeń i obwieszczeń.</p>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Nowe akty i wyszukiwarka</h3>
+          <p>Akty z ostatnich 30 dni, od najnowszych. Wpisz „podatku” albo „pracy” i zawęź listę do ustaw, rozporządzeń lub obwieszczeń.</p><a class="more" href="https://app.zmiennikprawny.pl/akty">Nowe akty<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-          <h3>Najważniejsze daty</h3>
-          <p>Data publikacji i wejścia w życie, a w zakładce „Wkrótce” akty, które zaczną obowiązywać w ciągu 14 dni.</p>
+          <h3>Kiedy wchodzi w życie</h3>
+          <p>Data publikacji i wejścia w życie przy każdym akcie. Zakładka „Wkrótce” pokazuje, co zacznie obowiązywać w ciągu 14 dni.</p>
         </div>
         <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg></div>
-          <h3>Oficjalny PDF jednym kliknięciem</h3>
-          <p>Każdy akt ma bezpośredni link do oficjalnego tekstu w ISAP, więc zawsze sięgasz do źródła.</p>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+          <h3>Powiadomienia</h3>
+          <p>Obserwuj temat, np. „podatek”. Telefon lub komputer da znać o nowym akcie, a w poniedziałek może przyjść podsumowanie tygodnia.</p><a class="more" href="https://app.zmiennikprawny.pl/#/obserwowane">Wybierz tematy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3>Projekty ustaw</h3>
+          <p>Co jest w Sejmie, Senacie i u Prezydenta, zanim trafi do Dziennika Ustaw. Z etapem prac i opisem Kancelarii Sejmu.</p><a class="more" href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <h3>Egzamin na aplikację</h3>
+          <p>450 oficjalnych pytań z egzaminów wstępnych 2024–2026, z poprawną odpowiedzią i podstawą prawną.</p><a class="more" href="https://app.zmiennikprawny.pl/egzamin">Rozwiąż pytania<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="feature">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
           <h3>Na telefonie jak aplikacja</h3>
-          <p>Dodaj ZmiennikPrawny do ekranu początkowego i otwieraj go jak zwykłą aplikację, na iPhonie i Androidzie.</p>
+          <p>Dodaj ZmiennikPrawny do ekranu początkowego na iPhonie albo Androidzie. Nic nie instalujesz ze sklepu.</p>
         </div>
       </div>
     </div>
@@ -422,7 +422,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div>
         <div class="para">§ 2. Wyjaśnienia AI</div>
         <h2>Akt prawny prostym językiem.</h2>
-        <p class="lead" style="margin-bottom:0">Jedno kliknięcie w szczegółach aktu i AI czyta jego oficjalny tekst, a potem po chwili mówi, czego dotyczy, kogo dotyczy, co zmienia i odpowiada na najczęstsze pytania.</p>
+        <p class="lead" style="margin-bottom:0">Przy każdym akcie jedno kliknięcie: AI czyta jego oficjalny tekst i pisze, kogo dotyczy, co zmienia i co najczęściej budzi pytania.</p>
         <ul class="ai-list">
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Zawsze z przepisem</b><small>Każda zmiana ma odnośnik do artykułu albo paragrafu, więc łatwo ją sprawdzić w źródle.</small></span></li>
           <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Daty prosto z ISAP</b><small>Data publikacji i wejścia w życie nie pochodzi od AI, tylko z oficjalnych danych Sejmu RP.</small></span></li>
@@ -454,31 +454,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     </div>
   </section>
 
-  <!-- JAK TO DZIAŁA -->
-  <section id="jak-to-dziala">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="para">§ 3. Jak to działa</div>
-        <h2>Trzy kroki. Zero rejestracji.</h2>
-        <p>Aplikacja pobiera dane prosto z oficjalnego API Sejmu RP (ELI) – to te same akty, które znajdziesz w ISAP.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Otwórz aplikację</h3><p>W przeglądarce, na komputerze albo telefonie. Nie musisz zakładać konta ani niczego instalować.</p></div>
-        <div class="step"><h3>Przejrzyj albo obserwuj</h3><p>Zobacz najnowsze akty, wyszukaj temat albo dodaj go do obserwowanych i włącz powiadomienia o nowych aktach.</p></div>
-        <div class="step"><h3>Zrozum i sięgnij do źródła</h3><p>Otwórz szczegóły aktu, poproś AI o wyjaśnienie prostym językiem i pobierz oficjalny PDF z Dziennika Ustaw.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- DLA KOGO -->
   <section id="dla-kogo" class="band">
     <div class="wrap">
       <div class="sec-head">
-        <div class="para">§ 4. Dla kogo</div>
-        <h2>Dla każdego, kto musi wiedzieć, co&nbsp;się zmienia.</h2>
+        <div class="para">§ 3. Dla kogo</div>
+        <h2>Dla studentów, prawników, księgowych i&nbsp;firm.</h2>
       </div>
       <div class="audience">
-        <div class="aud"><h3>Studenci prawa</h3><p>Śledź nowelizacje na bieżąco, zamiast dowiadywać się o nich przed kolokwium.</p></div>
+        <div class="aud"><h3>Studenci prawa</h3><p>Nowelizacje przed kolokwium, a przed aplikacją 450 pytań z odpowiedziami.</p></div>
         <div class="aud"><h3>Prawnicy i kancelarie</h3><p>Powiadomienie o nowym akcie z Twojej dziedziny, bez otwierania ISAP kilka razy dziennie.</p></div>
         <div class="aud"><h3>Księgowi i kadry</h3><p>Wyszukaj „podatku”, „składek” czy „pracy” i od razu zobacz, czy coś się zmienia.</p></div>
         <div class="aud"><h3>Przedsiębiorcy</h3><p>Sprawdź w minutę, jakie przepisy opublikowano w tym tygodniu.</p></div>
@@ -486,33 +470,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     </div>
   </section>
 
-  <!-- WKRÓTCE -->
-  <section id="wkrotce">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="para">§ 5. Nowości</div>
-        <h2>Co nowego w ZmiennikuPrawnym.</h2>
-        <p>Aplikacja cały czas się rozwija. Oto funkcje dodane w ostatnim czasie.</p>
-      </div>
-      <div class="soon">
-        <div class="feature"><span class="tag new">Nowość</span>
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
-          <h3>Najczęstsze pytania do aktu</h3><p>Pod wyjaśnieniem AI odpowiedzi na pytania, które najczęściej padają przy danym akcie: czy mnie dotyczy i co muszę zrobić.</p><a class="more" href="#ai">Zobacz przykład<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <div class="feature"><span class="tag new">Nowość</span>
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-          <h3>Powiadomienia</h3><p>Obserwuj temat, a telefon lub komputer da znać, gdy w Dzienniku Ustaw pojawi się nowy akt na ten temat.</p><a class="more" href="https://app.zmiennikprawny.pl/#/obserwowane">Wybierz tematy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        <div class="feature"><span class="tag new">Nowość</span>
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-          <h3>Projekty ustaw</h3><p>Co jest w Sejmie, Senacie i u Prezydenta, zanim trafi do Dziennika Ustaw. Z przebiegiem prac i opisem Kancelarii Sejmu.</p><a class="more" href="https://app.zmiennikprawny.pl/#/projekty">Zobacz projekty<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
-  <section id="faq" class="band">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="para">§ 6. Pytania</div>
+        <div class="para">§ 4. Pytania</div>
         <h2>Najczęstsze pytania</h2>
       </div>
       <div class="faq">
@@ -547,6 +509,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <a class="brand" href="#top"><img src="logo-128.webp" alt="" width="38" height="38">ZmiennikPrawny</a>
       <div class="foot-links">
         <a href="https://app.zmiennikprawny.pl/">Aplikacja</a>
+        <a href="https://app.zmiennikprawny.pl/akty">Nowe akty</a>
+        <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
         <a href="#faq">FAQ</a>
         <a href="/prywatnosc">Prywatność</a>
         <a href="/regulamin">Regulamin</a>

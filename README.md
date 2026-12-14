@@ -57,7 +57,8 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, polityka prywatności, regulamin, LinkedIn i GitHub
+- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, polityka prywatności, regulamin, LinkedIn i GitHub; pod spodem link „Jak powstał projekt”
+- **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 
@@ -78,7 +79,9 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 index.html            strona główna
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
-regulamin-2026-12-03.html  poprzednia wersja regulaminu (archiwum, noindex)
+regulamin-2026-12-11.html  poprzednia wersja regulaminu (archiwum, noindex)
+regulamin-2026-12-03.html  starsza wersja regulaminu (archiwum, noindex)
+jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
@@ -87,7 +90,7 @@ favicon-48.png        ikona karty przeglądarki (PNG)
 apple-touch-icon.png  ikona na ekran główny iPhone'a
 og-image.png          obrazek do podglądu linku w social media
 404.html              strona błędu 404
-robots.txt            ustawienia dla wyszukiwarek
+robots.txt            ustawienia dla wyszukiwarek (wskazuje też mapę stron aktów w aplikacji)
 sitemap.xml           mapa strony
 CNAME                 domena zmiennikprawny.pl
 docs/                 zrzuty ekranu do tego README

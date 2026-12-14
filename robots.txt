@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zmiennikprawny.pl/sitemap.xml
+Sitemap: https://app.zmiennikprawny.pl/sitemap-akty.xml

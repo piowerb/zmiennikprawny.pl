@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jak powstał ZmiennikPrawny – case study</title>
-<meta name="description" content="Jak student prawa zbudował LegalTech: problem, decyzje prawne (RODO, regulamin, AI) i techniczne (React, Cloudflare Workers, Web Push) oraz wnioski. Case study ZmiennikaPrawnego.">
+<meta name="description" content="Jak zbudowałem ZmiennikPrawny: problem, decyzje prawne (RODO, regulamin, AI) i techniczne oraz czego się przy tym nauczyłem.">
 <link rel="canonical" href="https://zmiennikprawny.pl/jak-powstal">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Jak powstał ZmiennikPrawny – case study">
-<meta property="og:description" content="Student prawa buduje LegalTech: problem, decyzje prawne i techniczne, wnioski.">
+<meta property="og:description" content="Jak zbudowałem ZmiennikPrawny: problem, decyzje prawne i techniczne oraz czego się nauczyłem.">
 <meta property="og:url" content="https://zmiennikprawny.pl/jak-powstal">
 <meta property="og:image" content="https://zmiennikprawny.pl/og-image.png">
 <meta property="og:locale" content="pl_PL">
@@ -159,7 +159,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 <li><b>Serwer</b> na Cloudflare Workers, na darmowym planie. Każdy akt jest streszczany przez AI tylko raz, a potem wyjaśnienie trafia do pamięci; dzienny limit chroni przed kosztami. Ten sam serwer składa listę projektów ustaw i aktów „Wkrótce” oraz wysyła powiadomienia.</li>
 <li><b>Powiadomienia Web Push</b> z podpisem VAPID napisanym od podstaw, bez zewnętrznych bibliotek.</li>
 <li><b>Strony aktów dla wyszukiwarek</b> generowane na serwerze, z danymi strukturalnymi schema.org (Legislation), mapą witryny i kanałami RSS.</li>
-<li><b>Wydajność:</b> strona główna ma 100/100 w PageSpeed Insights na telefonie we wszystkich czterech kategoriach.</li>
+<li><b>Szybkość:</b> strona główna to zwykły HTML bez reklam i ciasteczek, więc szybko ładuje się także na telefonie.</li>
 </ul></section>
 
 <section id="nauka"><h2>5. Czego się nauczyłem</h2>
@@ -167,7 +167,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 <li><b>Jak prawo wygląda „od środka” systemu:</b> sygnatury, identyfikatory ELI, różnica między datą aktu, ogłoszenia i wejścia w życie, vacatio legis, akty zmieniające i teksty jednolite.</li>
 <li><b>Prawo nowych technologii w praktyce:</b> RODO, świadczenie usług drogą elektroniczną, odpowiedzialność za treści tworzone przez AI – nie na egzaminie, tylko przy własnym produkcie.</li>
 <li><b>AI dobrze streszcza, źle zgaduje.</b> Najwięcej pracy wymagało nie samo streszczanie, tylko pilnowanie, żeby model nie dopowiadał rzeczy, których nie ma w tekście.</li>
-<li><b>Prostota wygrywa.</b> Większość pomysłów skończyła się usunięciem czegoś, a nie dodaniem.</li>
+<li><b>Najwięcej dało usuwanie, a nie dodawanie.</b> Większość poprawek polegała na tym, że coś znikało z ekranu.</li>
 </ul></section>
 
 <section id="dalej"><h2>6. Co dalej</h2>

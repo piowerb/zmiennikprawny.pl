@@ -139,6 +139,8 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 <li>obserwowane tematy, powiadomienia push i podsumowanie tygodnia;</li>
 <li>projekty ustaw, nad którymi pracuje Sejm, z etapem prac;</li>
 <li>wyjaśnienia AI prostym językiem: czego dotyczy akt, kogo, co się zmienia – z przepisem w nawiasie przy każdej zmianie i odpowiedzi;</li>
+<li>kalendarz wejść w życie do subskrypcji w Google, Apple lub Outlooku, który sam się aktualizuje;</li>
+<li>monitor vacatio legis: co miesiąc, ile ustaw i rozporządzeń weszło w życie szybciej niż po standardowych 14 dniach, z danymi do pobrania;</li>
 <li>publiczne strony aktów, kanały RSS i widżet, który można wkleić na stronę kancelarii czy koła naukowego.</li>
 </ul>
 <p>Wszystko za darmo i bez zakładania konta. Zasada przewodnia: ZmiennikPrawny ma być <b>zmiennikiem</b> – kimś, kto na bieżąco przekaże, co się zmieniło – a nie nauczycielem prawa.</p></section>
@@ -154,7 +156,7 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 
 <section id="technika"><h2>4. Decyzje techniczne</h2>
 <ul>
-<li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie (PWA), hostowana na Vercelu.</li>
+<li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie i komputerze (PWA), hostowana na Vercelu.</li>
 <li><b>Dane</b> z oficjalnego API Sejmu RP (standard ELI) – bez kopiowania i bez pośredników.</li>
 <li><b>Serwer</b> na Cloudflare Workers, na darmowym planie. Każdy akt jest streszczany przez AI tylko raz, a potem wyjaśnienie trafia do pamięci; dzienny limit chroni przed kosztami. Ten sam serwer składa listę projektów ustaw i aktów „Wkrótce” oraz wysyła powiadomienia.</li>
 <li><b>Powiadomienia Web Push</b> z podpisem VAPID napisanym od podstaw, bez zewnętrznych bibliotek.</li>

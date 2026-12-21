@@ -1,0 +1,66 @@
+/* Przełącznik wyglądu (oba motywy) */
+.motyw-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px;font-size:13.5px;color:var(--muted,#5b6660)}
+.motyw-sw{display:inline-flex;border:1px solid var(--line,#e4e2dc);border-radius:999px;padding:3px;background:var(--white,#fff)}
+.motyw-sw button{font:inherit;font-weight:600;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--muted,#5b6660);cursor:pointer}
+.motyw-sw button[aria-pressed="true"]{background:var(--green,#005130);color:#fff}
+.motyw-sw button:hover:not([aria-pressed="true"]){color:var(--green,#005130)}
+
+/* ===== Wygląd klasyczny ===== */
+html.klasyczny{
+  --paper:#ffffff; --white:#ffffff; --ink:#0f1a14; --muted:#3f4a44; --line:#b9cdc2;
+  --mint:#e6f4ed; --mint-2:#cfe9dc;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:Verdana,Tahoma,"DejaVu Sans",Arial,sans-serif;
+  --radius:0px; color-scheme:light;
+}
+html.klasyczny *,html.klasyczny *::before,html.klasyczny *::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+html.klasyczny body{background:#fff!important;color:var(--ink)!important;font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:auto}
+
+/* nagłówek: pełny zielony pasek */
+html.klasyczny header{background:var(--green)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:3px solid #003d24!important}
+html.klasyczny header .brand,html.klasyczny header .brand span{color:#fff!important;font-family:var(--serif);font-weight:700;letter-spacing:0}
+html.klasyczny header .nav-links{color:#e6f4ed}
+html.klasyczny header .nav-links a:not(.btn):hover{color:#fff;text-decoration:underline}
+html.klasyczny header .btn{background:#fff!important;color:var(--green)!important;border:1px solid #fff}
+html.klasyczny header .btn:hover{background:#e6f4ed!important}
+
+/* typografia */
+html.klasyczny h1,html.klasyczny h2,html.klasyczny h3{font-family:var(--serif);letter-spacing:0!important}
+html.klasyczny h1{font-weight:normal;color:var(--green)}
+html.klasyczny h1 em{font-style:normal}
+html.klasyczny h2{font-weight:normal;color:var(--green)}
+html.klasyczny .final-card h2{color:#fff}
+html.klasyczny .lead,html.klasyczny .sec-head p{color:var(--muted)}
+
+/* przyciski i linki */
+html.klasyczny .btn{font-weight:700}
+html.klasyczny .btn-ghost{border:1px solid var(--green);color:var(--green)}
+html.klasyczny main a:not(.btn):not(.brand):not(.more),html.klasyczny section a:not(.btn):not(.brand):not(.more),html.klasyczny footer a:not(.brand):not(.ft-brand):not(.soc){color:var(--green);text-decoration:underline}
+html.klasyczny .feature .more{text-decoration:underline}
+
+/* strona 404: przyciski */
+html.klasyczny a.primary{color:#fff!important;text-decoration:none!important}
+html.klasyczny a.secondary{text-decoration:none!important;border:1px solid var(--line)}
+
+/* ramki zamiast kart i cieni */
+html.klasyczny .feature,html.klasyczny .step,html.klasyczny .aud,html.klasyczny .mock,html.klasyczny .ai-card,html.klasyczny .toc,html.klasyczny .howto li,html.klasyczny .box{border:1px solid var(--line)!important}
+html.klasyczny .band{background:#f6faf8}
+html.klasyczny .band .feature,html.klasyczny .aud{background:#fff}
+html.klasyczny #ai,html.klasyczny .howto .hv{background:#f3f8f5!important}
+html.klasyczny .final-card::before{display:none}
+html.klasyczny .hero .kicker,html.klasyczny .ai-badge,html.klasyczny .tag{border:1px solid var(--mint-2)}
+html.klasyczny .doctabs{background:#fff;border:1px solid var(--line)}
+html.klasyczny .doctabs a[aria-current="page"]{background:var(--mint);border:1px solid var(--line)}
+html.klasyczny details{border-bottom-color:var(--line)}
+html.klasyczny table th,html.klasyczny table td{border-color:var(--line)}
+html.klasyczny thead th{background:var(--mint-2)}
+html.klasyczny :focus-visible{outline:2px solid #0f1a14;outline-offset:2px}
+
+/* przełącznik w wersji klasycznej */
+html.klasyczny .motyw-sw{border-color:var(--green)}
+html.klasyczny .motyw-sw button{font-weight:700}
+
+/* stopka podstron: szerszy Verdana nie może łamać nazw linków */
+html.klasyczny .ft-links{flex-wrap:wrap!important}
+html.klasyczny .ft-links a{white-space:nowrap}
+@media (max-width:480px){html.klasyczny .ft-links a{font-size:13.5px}}

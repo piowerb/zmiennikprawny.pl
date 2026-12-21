@@ -1,14 +1,20 @@
 /* Wygląd strony: nowoczesny (domyślny) albo klasyczny. Wybór zostaje w localStorage tej przeglądarki, bez cookies.
-   Wygląd klasyczny działa tylko na szerokich ekranach (komputer); na telefonie zawsze nowoczesny, bez przełącznika. */
+   Wygląd klasyczny działa tylko na szerokich ekranach (komputer); na telefonie zawsze nowoczesny, bez przełącznika.
+   NA RAZIE UKRYTE: przełącznik i wygląd klasyczny działają tylko w przeglądarce, w której otwarto stronę
+   z ?motyw-test=1 (wyłączenie: ?motyw-test=0). Dla pozostałych strona wygląda jak dotąd. */
 (function () {
-  var KEY = 'zp-motyw', root = document.documentElement, saved = null;
+  var KEY = 'zp-motyw', DEV = 'zp-motyw-test', root = document.documentElement, saved = null, dev = false;
   var wide = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: true };
   try {
-    var q = new URLSearchParams(location.search).get('motyw');
-    if (q === 'klasyczny' || q === 'nowoczesny') localStorage.setItem(KEY, q);
+    var params = new URLSearchParams(location.search), t = params.get('motyw-test');
+    if (t === '1') localStorage.setItem(DEV, '1');
+    if (t === '0') localStorage.removeItem(DEV);
+    dev = localStorage.getItem(DEV) === '1';
+    var q = params.get('motyw');
+    if (dev && (q === 'klasyczny' || q === 'nowoczesny')) localStorage.setItem(KEY, q);
     saved = localStorage.getItem(KEY);
   } catch (e) {}
-  function apply() { root.classList.toggle('klasyczny', saved === 'klasyczny' && wide.matches); }
+  function apply() { root.classList.toggle('klasyczny', dev && saved === 'klasyczny' && wide.matches); }
   apply();
 
   function current() { return saved === 'klasyczny' ? 'klasyczny' : 'nowoczesny'; }
@@ -19,10 +25,10 @@
     document.querySelectorAll('.motyw-sw button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-motyw') === c ? 'true' : 'false');
     });
-    if (!chosen) return;
+    if (!dev || !chosen) return;
     // Wybór przechodzi do aplikacji (inna domena, więc osobna pamięć przeglądarki).
     document.querySelectorAll('a[href^="https://app.zmiennikprawny.pl"]').forEach(function (a) {
-      try { var u = new URL(a.href); u.searchParams.set('motyw', c); a.href = u.toString(); } catch (e) {}
+      try { var u = new URL(a.href); u.searchParams.set('motyw', c); u.searchParams.set('motyw-test', '1'); a.href = u.toString(); } catch (e) {}
     });
   }
 
@@ -36,6 +42,7 @@
   if (wide.addEventListener) wide.addEventListener('change', function () { apply(); document.dispatchEvent(new Event('zp-motyw')); });
 
   function mount() {
+    if (!dev) return;
     var host = document.querySelector('footer .wrap') || document.querySelector('main');
     if (host && !host.querySelector('.motyw-sw')) {
       var row = document.createElement('div');

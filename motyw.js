@@ -1,14 +1,17 @@
-/* Wygląd strony: nowoczesny (domyślny) albo klasyczny. Wybór zostaje w localStorage tej przeglądarki, bez cookies. */
+/* Wygląd strony: nowoczesny (domyślny) albo klasyczny. Wybór zostaje w localStorage tej przeglądarki, bez cookies.
+   Wygląd klasyczny działa tylko na szerokich ekranach (komputer); na telefonie zawsze nowoczesny, bez przełącznika. */
 (function () {
   var KEY = 'zp-motyw', root = document.documentElement, saved = null;
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: true };
   try {
     var q = new URLSearchParams(location.search).get('motyw');
     if (q === 'klasyczny' || q === 'nowoczesny') localStorage.setItem(KEY, q);
     saved = localStorage.getItem(KEY);
   } catch (e) {}
-  if (saved === 'klasyczny') root.classList.add('klasyczny');
+  function apply() { root.classList.toggle('klasyczny', saved === 'klasyczny' && wide.matches); }
+  apply();
 
-  function current() { return root.classList.contains('klasyczny') ? 'klasyczny' : 'nowoczesny'; }
+  function current() { return saved === 'klasyczny' ? 'klasyczny' : 'nowoczesny'; }
 
   function sync() {
     var c = current(), chosen = null;
@@ -24,11 +27,13 @@
   }
 
   function set(v) {
+    saved = v;
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    root.classList.toggle('klasyczny', v === 'klasyczny');
+    apply();
     sync();
     document.dispatchEvent(new Event('zp-motyw'));
   }
+  if (wide.addEventListener) wide.addEventListener('change', function () { apply(); document.dispatchEvent(new Event('zp-motyw')); });
 
   function mount() {
     var host = document.querySelector('footer .wrap') || document.querySelector('main');

@@ -14,7 +14,17 @@
     if (dev && (q === 'klasyczny' || q === 'nowoczesny')) localStorage.setItem(KEY, q);
     saved = localStorage.getItem(KEY);
   } catch (e) {}
-  function apply() { root.classList.toggle('klasyczny', dev && saved === 'klasyczny' && wide.matches); }
+  // Wygląd klasyczny i adresy testowe (?motyw=…, ?motyw-test=…) mają na razie noindex – Google indeksuje tylko wersję nowoczesną.
+  function noindex() {
+    var m = document.querySelector('meta[name="robots"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'robots'; document.head.appendChild(m); }
+    m.content = 'noindex, nofollow';
+  }
+  var testUrl = /[?&]motyw(-test)?=/.test(location.search);
+  function apply() {
+    root.classList.toggle('klasyczny', dev && saved === 'klasyczny' && wide.matches);
+    if (testUrl || root.classList.contains('klasyczny')) noindex();
+  }
   apply();
 
   function current() { return saved === 'klasyczny' ? 'klasyczny' : 'nowoczesny'; }

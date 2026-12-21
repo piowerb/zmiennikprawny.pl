@@ -64,3 +64,8 @@ html.klasyczny .motyw-sw button{font-weight:700}
 html.klasyczny .ft-links{flex-wrap:wrap!important}
 html.klasyczny .ft-links a{white-space:nowrap}
 @media (max-width:480px){html.klasyczny .ft-links a{font-size:13.5px}}
+
+/* nagłówek: Verdana jest szersza, więc menu chowa się wcześniej niż w wyglądzie nowoczesnym */
+html.klasyczny .nav-links{gap:20px;font-size:14px}
+html.klasyczny .nav-links a{white-space:nowrap}
+@media (max-width:1040px){html.klasyczny .nav-links a:not(.btn){display:none}}

@@ -27,6 +27,7 @@
     try { localStorage.setItem(KEY, v); } catch (e) {}
     root.classList.toggle('klasyczny', v === 'klasyczny');
     sync();
+    document.dispatchEvent(new Event('zp-motyw'));
   }
 
   function mount() {

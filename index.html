@@ -111,15 +111,13 @@ h1{font-weight:700;font-size:clamp(33px,4vw,46px);line-height:1.12;letter-spacin
 .kal-h a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-size:15px;font-weight:500;text-underline-offset:4px}
 .kal-h a.all{font-weight:600;text-decoration:none}
 .kal-h a.all:hover{text-decoration:underline}
-.os-w{position:relative;margin-top:8px}
+.os-w{margin-top:8px}
 .os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr))}
 .os button{border:0;margin:0;padding:8px 0 6px;border-radius:10px;background:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
 .os button:disabled{cursor:default;color:var(--muted)}
 .os button:not(:disabled):not([aria-pressed=true]):hover{background:#f3f7f5}
-.os button[aria-pressed=true]{background:var(--mint)}
-.os.wp button[aria-pressed=true]{border-top-right-radius:0}
-.os.wl button[aria-pressed=true]{border-top-left-radius:0}
-.stos{height:192px;margin-bottom:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
+.os button[aria-pressed=true]{background:var(--mint);border-radius:10px 10px 0 0}
+.stos{height:160px;margin-bottom:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
 .stos i{width:var(--k);height:var(--k);border-radius:1.5px;background:#69b08d}
 i.u{background:var(--green)!important}
 .dz{align-self:stretch;border-top:1px solid #b9c4be;padding-top:7px;font-size:15px;font-weight:500;line-height:1.25}
@@ -129,20 +127,16 @@ i.u{background:var(--green)!important}
 .leg span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .leg b{display:inline-flex;align-items:center;gap:7px;font-weight:400}
 .leg b i{width:10px;height:10px;border-radius:2px;background:#69b08d}
-/* Podgląd dnia: wyrasta z zaznaczonego słupka w stronę, gdzie jest wolne miejsce */
-.dnia{position:absolute;top:0;z-index:1;background:var(--mint);padding:8px 18px 10px}
-.dnia.wp{border-radius:0 12px 12px 0}
-.dnia.wl{border-radius:12px 0 0 12px}
-.dnia .kal-h{flex-wrap:nowrap;align-items:center}
-.dnia h3{white-space:nowrap}
-.dnia .kal-h a{min-height:36px;font-size:14px;white-space:nowrap}
+/* Podgląd dnia: zaznaczony słupek przechodzi w pole pod datami. Na całą szerokość, więc nic nie zasłania i nic się nie ścieśnia */
+.dnia{background:var(--mint);border-radius:12px;padding:10px 20px 14px;min-height:161px}
+.dnia .kal-h{min-height:44px;align-items:center}
+.dnia.lewy{border-top-left-radius:0}
+.dnia.prawy{border-top-right-radius:0}
+.dnia .skrot{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px}
 .skrot{list-style:none}
-.skrot a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:5px 0;text-decoration:none;font-size:14.5px;line-height:1.35}
-.skrot small{font-size:13px;line-height:1.5;color:#4d5852;white-space:nowrap}
-.skrot b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dnia.waski .dl{display:none}
-.dnia.waski .skrot a{grid-template-columns:minmax(0,1fr)}
-.dnia.waski .skrot small{display:none}
+.skrot a{display:block;padding:6px 0;text-decoration:none;font-size:15px;line-height:1.4}
+.skrot small{display:block;font-size:13px;color:#4d5852}
+.skrot b{font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
 .skrot a:hover b{text-decoration:underline;text-underline-offset:3px}
 .wiersze{list-style:none;margin-top:10px;display:none}
 .wiersze li{border-top:1px solid var(--line)}
@@ -152,7 +146,7 @@ i.u{background:var(--green)!important}
 .wiersze .pod{background:var(--mint);border-radius:12px;padding:6px 14px 8px;margin-bottom:12px}
 .wiersze .pod a{min-height:44px}
 .wiersze .pod li:first-child{border-top:0}
-.wiersze .pod .skrot a{padding:8px 0;font-size:15px;grid-template-columns:64px minmax(0,1fr)}
+.wiersze .pod .skrot a{padding:8px 0}
 .wiersze .pod b{-webkit-line-clamp:4}
 .wiersze .pod .all{display:inline-flex;align-items:center;color:var(--green);font-size:15px;font-weight:600;text-decoration:none}
 .wiersze .kw{display:flex;flex-wrap:wrap;gap:2px}
@@ -161,7 +155,7 @@ i.u{background:var(--green)!important}
 .wiersze .max{font-weight:700}
 .kal-info{color:var(--muted);font-size:16px;margin-top:10px}
 /* Miejsce na wczytywany kalendarz, żeby strona nie skakała */
-.kal.czeka{min-height:421px}
+.kal.czeka{min-height:551px}
 /* Telefon i tablet: zamiast słupków wiersze z datami */
 @media (max-width:899px){.os-w,.leg .tip-pc{display:none}.wiersze{display:block}.kal.czeka{min-height:640px}}
 @media (min-width:900px){.leg .tip-tel{display:none}}
@@ -545,33 +539,21 @@ document.getElementById('szukaj').addEventListener('submit',e=>{
   const dni=Array.from({length:DNI},(_,i)=>{const d=new Date(Date.parse(dzis+'T12:00:00Z')+i*864e5);
     return {iso:d.toISOString().slice(0,10),n:d.getUTCDate(),m:d.getUTCMonth(),t:d.getUTCDay(),i,akty:[]};});
   const nazwa=d=>d.n+' '+MIES[d.m];
-  let wybrany=-1;
 
   function uklad(){ // wielkość kwadratów dopasowana do szerokości kolumny i najwyższego słupka
     const w=$('os').clientWidth/DNI-3, max=Math.max(...dni.map(d=>d.akty.length));
     if(w<=0)return;
     let k=6.5, kol=1;
-    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=192)break;}
+    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=160)break;}
     dni.forEach(d=>{const s=$('os').children[d.i].firstElementChild;s.style.setProperty('--k',k+'px');s.style.setProperty('--w',(Math.min(kol,Math.max(1,d.akty.length))*(k+1)-1+.3)+'px');});
   }
-  const lista=d=>'<ul class="skrot">'+d.akty.slice(0,3).map(a=>'<li><a href="'+APP+'/akt/'+(+a.year)+'/'+(+a.pos)+'"><small>poz. '+(+a.pos)+'</small><b>'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
+  const lista=d=>'<ul class="skrot">'+d.akty.slice(0,3).map(a=>'<li><a href="'+APP+'/akt/'+(+a.year)+'/'+(+a.pos)+'"><small>Dz.U. '+(+a.year)+' poz. '+(+a.pos)+'</small><b>'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
   const wszystkie=d=>d.akty.length>3?'<a class="all" href="'+APP+'/kalendarz/'+d.iso+'">Zobacz wszystkie ('+d.akty.length+')</a>':'';
   function pokaz(i){
-    wybrany=i; const d=dni[i], os=$('os'), p=$('dnia');
-    [...os.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-    p.innerHTML='<div class="kal-h"><h3>'+(i?'':'Dziś, ')+nazwa(d)+' <span><span class="dl">'+(kilka(d.akty.length)?'wchodzą':'wchodzi')+' w życie </span>'+akty(d.akty.length)+'</span></h3>'+wszystkie(d)+'</div>'+lista(d);
-    ustaw();
-  }
-  function ustaw(){ // podgląd po tej stronie słupka, gdzie jest więcej miejsca przed następnym wysokim słupkiem
-    if(wybrany<0)return;
-    const os=$('os'), p=$('dnia'), i=wybrany, k=os.clientWidth/DNI, wysoki=2*Math.max(1,Math.floor((k-2)/7.5));
-    const wolne=krok=>{let n=0;for(let j=i+krok;j>=0&&j<DNI&&dni[j].akty.length<=wysoki;j+=krok)n++;return n*k;};
-    const P=wolne(1), L=wolne(-1), najw=Math.max(P,L), caleP=(DNI-1-i)*k, caleL=i*k;
-    const miesci=najw>=300, prawo=miesci?P>=Math.min(L,560):caleP>=caleL, szer=Math.min(560,miesci?(prawo?P:L):(prawo?caleP:caleL));
-    const strona=prawo?'wp':'wl';
-    os.className='os '+strona; p.className='dnia '+strona+(szer<470?' waski':'');
-    p.style.width=szer+'px';
-    p.style.left=prawo?(i+1)*k+'px':'auto'; p.style.right=prawo?'auto':(DNI-i)*k+'px';
+    const d=dni[i], p=$('dnia');
+    [...$('os').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    p.innerHTML='<div class="kal-h"><h3>'+(i?'':'Dziś, ')+nazwa(d)+' <span>'+(kilka(d.akty.length)?'wchodzą':'wchodzi')+' w życie '+akty(d.akty.length)+'</span></h3>'+wszystkie(d)+'</div>'+lista(d);
+    p.className='dnia'+(i===0?' lewy':i===DNI-1?' prawy':'');
   }
   const kwadraty=d=>d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+' title="'+esc(krotki(a.title))+'"></i>').join('');
   function rysuj(wszystko){
@@ -589,7 +571,7 @@ document.getElementById('szukaj').addEventListener('submit',e=>{
       if(otw&&!pod.innerHTML){const d=wiersze[[...$('wiersze').children].indexOf(li)];pod.innerHTML=lista(d)+wszystkie(d);}
       pod.hidden=!otw;b.setAttribute('aria-expanded',otw);};
     info.hidden=true; $('kal').hidden=false; sec.classList.remove('czeka');
-    uklad(); pokaz(top.i); addEventListener('resize',()=>{uklad();ustaw();});
+    uklad(); pokaz(top.i); addEventListener('resize',uklad);
     return true;
   }
   const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);

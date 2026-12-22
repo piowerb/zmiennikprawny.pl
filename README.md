@@ -52,7 +52,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 ## ℹ️ Co jest na stronie
 
 - **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`
-- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera obok słupka podgląd najważniejszych aktów z linkiem do pełnej listy. Na telefonie zamiast słupków są wiersze z datami, które się rozwijają. Gdy dane się nie wczytają, zostaje link do pełnej listy
+- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera tuż pod datami podgląd pierwszych aktów z linkiem do pełnej listy. Na telefonie zamiast słupków są wiersze z datami, które się rozwijają. Gdy dane się nie wczytają, zostaje link do pełnej listy
 - **§ 1–4** – funkcje, wyjaśnienia AI, dla kogo i najczęstsze pytania, numerowane jak paragrafy w ustawie
 - **Wyjaśnienia AI** – opis funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)

@@ -188,11 +188,6 @@ h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.015em;margin
 .feature p{color:var(--muted);font-size:15.5px}
 .features .feature{display:flex;flex-direction:column}.features .feature .more{margin-top:auto;padding-top:8px;align-self:flex-start}
 
-.audience{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.aud{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper)}
-.aud h3{font-size:17px;margin-bottom:6px}
-.aud p{color:var(--muted);font-size:15px}
-
 .feature .more{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;font-weight:600;font-size:15px;color:var(--green)}.feature .more svg{width:15px;height:15px;transition:transform .15s}.feature .more:hover svg{transform:translateX(2px)}
 
 /* AI */
@@ -285,11 +280,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 @media (max-width:960px){
   .ai-grid{grid-template-columns:1fr;gap:40px}
   .features{grid-template-columns:1fr 1fr}
-  .audience{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
   section{padding:60px 0}
-  .features,.audience{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -416,7 +410,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <h3>Najważniejsze zmiany</h3>
         <ul>
           <li>Określono dane niezbędne do identyfikacji użytkowników, urządzeń, czasu, rodzaju i lokalizacji połączeń w różnych usługach (załącznik)</li>
-          <li>Wyłączono z obowiązku przedsiębiorców świadczących usługi powiązane, rozpowszechniających programy lub świadczących określony dostęp hurtowy (§ 3)</li>
+          <li>Wyłączono z obowiązku przedsiębiorców świadczących usługi powiązane, rozpowszechniających programy lub świadczących określony dostęp hurtowy (§&nbsp;3)</li>
         </ul>
         <h3>Najczęstsze pytania</h3>
         <div class="qa"><div class="q">Jakie moje dane mogą być zatrzymywane przez operatora?</div></div>
@@ -427,27 +421,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     </div>
   </section>
 
-  <!-- DLA KOGO -->
-  <section id="dla-kogo" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="para">§ 3. Dla kogo</div>
-        <h2>Dla studentów, prawników, księgowych i&nbsp;firm.</h2>
-      </div>
-      <div class="audience">
-        <div class="aud"><h3>Studenci prawa</h3><p>Nowelizacje przed kolokwium, a przed aplikacją 450 pytań z odpowiedziami.</p></div>
-        <div class="aud"><h3>Prawnicy i kancelarie</h3><p>Powiadomienie o nowym akcie z Twojej dziedziny, bez otwierania ISAP kilka razy dziennie.</p></div>
-        <div class="aud"><h3>Księgowi i kadry</h3><p>Wyszukaj „podatku”, „składek” czy „pracy” i od razu zobacz, czy coś się zmienia.</p></div>
-        <div class="aud"><h3>Przedsiębiorcy</h3><p>Sprawdź w minutę, jakie przepisy opublikowano w tym tygodniu.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="para">§ 4. Pytania</div>
+        <div class="para">§ 3. Pytania</div>
         <h2>Najczęstsze pytania</h2>
       </div>
       <div class="faq">
@@ -482,9 +460,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <a class="brand" href="#top"><img src="logo-128.webp" alt="" width="38" height="38">ZmiennikPrawny</a>
       <div class="foot-links">
         <a href="https://app.zmiennikprawny.pl/">Aplikacja</a>
-        <a href="https://app.zmiennikprawny.pl/akty">Nowe akty</a>
         <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
-        <a href="#faq">FAQ</a>
         <a href="/prywatnosc">Prywatność</a>
         <a href="/regulamin">Regulamin</a>
         <a href="https://www.linkedin.com/company/zmiennikprawny-pl/" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span></a>

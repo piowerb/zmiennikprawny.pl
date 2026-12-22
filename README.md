@@ -53,12 +53,12 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 - **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`
 - **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera tuż pod datami podgląd pierwszych aktów z linkiem do pełnej listy. Na telefonie zamiast słupków są wiersze z datami, które się rozwijają. Gdy dane się nie wczytają, zostaje link do pełnej listy
-- **§ 1–4** – funkcje, wyjaśnienia AI, dla kogo i najczęstsze pytania, numerowane jak paragrafy w ustawie
+- **§ 1–3** – funkcje, wyjaśnienia AI i najczęstsze pytania, numerowane jak paragrafy w ustawie
 - **Wyjaśnienia AI** – opis funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, FAQ, polityka prywatności, regulamin, LinkedIn i GitHub; pod spodem link „Jak powstał projekt”
+- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, egzamin, polityka prywatności, regulamin, LinkedIn i GitHub; pod spodem link „Jak powstał projekt”
 - **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)

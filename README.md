@@ -53,7 +53,8 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – autor, kontakt, „Jak powstał”, polityka prywatności, regulamin, GitHub i LinkedIn
+- **Stopka** – czym jest serwis, skąd są dane i co jest wiążące, do tego autor, kontakt, dokumenty, GitHub i LinkedIn
+- **Sztywny układ** – strona przewija się tylko w pionie, bez przesuwania na boki i powiększania palcami; tekst można powiększyć w ustawieniach przeglądarki
 - **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)

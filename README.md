@@ -85,7 +85,6 @@ regulamin-2026-12-03.html  starsza wersja regulaminu (archiwum, noindex)
 jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)
 fonts/                czcionka Inter (tylko potrzebne znaki) i jej licencja
-motyw.js, motyw.css, klasyczna.js   wygląd klasyczny – w przygotowaniu, ukryty
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki

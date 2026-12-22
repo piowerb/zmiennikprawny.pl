@@ -99,6 +99,12 @@ h1{font-weight:700;font-size:clamp(33px,4vw,46px);line-height:1.12;letter-spacin
 .find button{flex:none;height:60px;padding:0 30px;border:0;border-radius:12px;background:#bfe6d2;color:#00331e;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:background .15s}
 .find button:hover{background:#d6f0e3}
 .find :focus-visible{outline-offset:3px}
+.pole{position:relative;flex:1;min-width:0;display:flex}
+.podp{position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;list-style:none;padding:6px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 40px -12px rgba(0,30,18,.45),0 0 0 1px rgba(0,51,30,.08)}
+.podp li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:11px 14px;border-radius:9px;font-size:16px;line-height:1.35;cursor:pointer}
+.podp li span{flex:none;color:var(--muted);font-size:14px}
+.podp li[aria-selected=true]{background:var(--mint);color:var(--green)}
+.podp li.reszta{color:var(--green);font-weight:600}
 .eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:14px;color:#cfe9dc;font-size:16px}
 .eg a{color:#fff;display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px;text-underline-offset:4px}
 
@@ -163,7 +169,9 @@ i.u{background:var(--green)!important}
   .hero{padding:32px 0 24px}
   .hero .lead{font-size:16px}
   .find{flex-direction:column;margin-top:18px}
-  .find input{flex:none;height:54px;font-size:17px;padding:0 16px}
+  .pole{flex:none}
+  .podp li span{display:none}
+  .find input{height:54px;font-size:17px;padding:0 16px}
   .find button{height:52px;font-size:16px}
   .eg a:last-child{display:none}
   .eg{gap:0 18px;font-size:15px;margin-top:10px}
@@ -313,7 +321,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <!-- Bez JavaScriptu formularz otwiera aplikację z ?q=…; z JavaScriptem fraza idzie po #, więc nie trafia na serwer -->
       <form class="find" id="szukaj" action="https://app.zmiennikprawny.pl/" method="get" role="search">
         <label class="vh" for="q">Tytuł, temat albo numer aktu</label>
-        <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer aktu">
+        <div class="pole">
+          <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer aktu">
+          <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
+        </div>
         <button type="submit">Szukaj</button>
       </form>
       <div class="eg">Na przykład:
@@ -478,11 +489,60 @@ document.getElementById('y').textContent=new Date().getFullYear();
 (()=>{const m=document.getElementById('mail');if(!m)return;const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);})();
 const APP='https://app.zmiennikprawny.pl';
 // Wyszukiwarka: fraza po # nie jest wysyłana na serwer, aplikacja odczytuje ją w przeglądarce
-document.getElementById('szukaj').addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=document.getElementById('q').value.replace(/\s+/g,' ').trim();
-  location.href=APP+'/'+(q?'#/szukaj/'+encodeURIComponent(q):'');
-});
+(()=>{
+  const pole=document.getElementById('q'), lista=document.getElementById('podp');
+  const fraza=()=>pole.value.replace(/\s+/g,' ').trim();
+  const szukaj=()=>{const q=fraza();location.href=APP+'/'+(q?'#/szukaj/'+encodeURIComponent(q):'');};
+  // Podpowiedzi: najczęściej szukane ustawy [nazwa, rok/pozycja, inne słowa]. Lista jest tutaj, więc pisanie niczego nie wysyła.
+  const USTAWY=[
+    ['Konstytucja RP','1997/483'],['Kodeks cywilny','1964/93','kc'],['Kodeks pracy','1974/141','kp urlop'],['Kodeks karny','1997/553','kk'],
+    ['Kodeks spółek handlowych','2000/1037','ksh spółka'],['Kodeks postępowania cywilnego','1964/296','kpc'],['Kodeks postępowania karnego','1997/555','kpk'],
+    ['Kodeks postępowania administracyjnego','1960/168','kpa'],['Kodeks rodzinny i opiekuńczy','1964/59','kro rozwód alimenty'],['Kodeks wykroczeń','1971/114','kw mandat'],
+    ['Kodeks karny skarbowy','1999/930','kks'],['Kodeks karny wykonawczy','1997/557','kkw'],
+    ['Ustawa o podatku od towarów i usług (VAT)','2004/535'],['Ustawa o podatku dochodowym od osób fizycznych (PIT)','1991/350'],['Ustawa o podatku dochodowym od osób prawnych (CIT)','1992/86'],
+    ['Ustawa o zryczałtowanym podatku dochodowym (ryczałt)','1998/930'],['Ordynacja podatkowa','1997/926','op'],['Ustawa o rachunkowości','1994/591','księgowość'],
+    ['Karta Nauczyciela','1982/19','kn'],['Prawo budowlane','1994/414','pb budowa'],['Prawo zamówień publicznych','2019/2019','pzp przetarg'],['Prawo o ruchu drogowym','1997/602','prd kodeks drogowy'],
+    ['Prawo przedsiębiorców','2018/646','firma działalność gospodarcza'],['Ustawa o systemie ubezpieczeń społecznych (ZUS)','1998/887','składki'],['Ustawa o świadczeniach opieki zdrowotnej (NFZ)','2004/2135'],
+    ['Ustawa o ochronie danych osobowych','2018/1000','rodo uodo'],['Ustawa o prawach konsumenta','2014/827','zwrot reklamacja'],['Ustawa o ochronie praw lokatorów','2001/733','najem mieszkanie czynsz'],
+    ['Ustawa o własności lokali','1994/388','wspólnota mieszkaniowa'],['Ustawa o spółdzielniach mieszkaniowych','2001/27'],['Ustawa o gospodarce nieruchomościami','1997/741'],
+    ['Ustawa o prawie autorskim i prawach pokrewnych','1994/83'],['Ustawa o Krajowym Rejestrze Sądowym (KRS)','1997/769'],['Ustawa o cudzoziemcach','2013/1650'],
+    ['Prawo o postępowaniu przed sądami administracyjnymi','2002/1270','ppsa']];
+  const prosto=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  const slowa=t=>prosto(t).split(/[^a-z0-9]+/).filter(Boolean);
+  const baza=USTAWY.map(([nazwa,adres,inne=''])=>({nazwa,adres,prosta:prosto(nazwa),slowa:slowa(nazwa+' '+inne)}));
+  // Bez końcówki, żeby „podatek” znalazł „podatku”, a „ubezpieczenia” – „ubezpieczeń”
+  const pasujeSlowo=(s,x)=>s.startsWith(x)||(x.length>5&&s.startsWith(x.slice(0,-2)));
+  let opcje=[], wybrana=-1;
+  pole.setAttribute('role','combobox');pole.setAttribute('aria-autocomplete','list');pole.setAttribute('aria-controls','podp');pole.setAttribute('aria-expanded','false');
+  const zaznacz=i=>{wybrana=i;[...lista.children].forEach((li,n)=>li.setAttribute('aria-selected',n===i));
+    if(i<0)pole.removeAttribute('aria-activedescendant');else pole.setAttribute('aria-activedescendant','podp-'+i);};
+  const zamknij=()=>{lista.hidden=true;pole.setAttribute('aria-expanded','false');zaznacz(-1);};
+  const pokaz=()=>{
+    const q=fraza(), w=slowa(q.replace(/\b(\w)\.(?=\w\b)/g,'$1')), p=prosto(q);
+    const ocena=u=>w.length===1&&u.slowa.includes(w[0])&&w[0].length<5?0:u.prosta.startsWith(p)?1:2;
+    const pasuje=q.length<2||!w.length?[]:baza.filter(u=>w.every(x=>u.slowa.some(s=>pasujeSlowo(s,x)))).sort((a,b)=>ocena(a)-ocena(b)).slice(0,5);
+    if(!pasuje.length)return zamknij();
+    opcje=[...pasuje.map(u=>()=>{location.href=APP+'/#/DU/'+u.adres;}),szukaj];
+    lista.replaceChildren(...pasuje.map(u=>[u.nazwa,'Dz.U. '+u.adres.replace('/',' poz. ')]).concat([['Szukaj „'+q+'” w całym Dzienniku Ustaw']]).map(([t,s],i)=>{
+      const li=document.createElement('li');li.id='podp-'+i;li.setAttribute('role','option');li.textContent=t;
+      if(s){const n=document.createElement('span');n.textContent=s;li.append(n);}else li.className='reszta';return li;}));
+    lista.hidden=false;pole.setAttribute('aria-expanded','true');zaznacz(-1);
+  };
+  pole.addEventListener('input',pokaz);
+  pole.addEventListener('focus',pokaz);
+  pole.addEventListener('blur',zamknij);
+  pole.addEventListener('keydown',e=>{
+    if(lista.hidden)return;
+    const n=opcje.length;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();zaznacz(e.key==='ArrowDown'?(wybrana+2)%(n+1)-1:(wybrana+n+1)%(n+1)-1);}
+    else if(e.key==='Escape'){e.preventDefault();zamknij();}
+    else if(e.key==='Enter'&&wybrana>=0){e.preventDefault();opcje[wybrana]();}
+  });
+  lista.addEventListener('pointerdown',e=>e.preventDefault()); // pole nie traci zaznaczenia przed kliknięciem
+  lista.addEventListener('mousedown',e=>e.preventDefault());
+  lista.addEventListener('click',e=>{const li=e.target.closest('li');if(li)opcje[[...lista.children].indexOf(li)]();});
+  document.getElementById('szukaj').addEventListener('submit',e=>{e.preventDefault();szukaj();});
+})();
 // Kalendarz: ustawy i rozporządzenia, które wejdą w życie w ciągu 28 dni. Lista nadchodzących aktów
 // z usługi ZmiennikaPrawnego + najnowsze ogłoszone z API Sejmu (tak samo jak zakładka „Wkrótce” w aplikacji).
 (()=>{

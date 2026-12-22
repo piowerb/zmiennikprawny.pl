@@ -106,17 +106,20 @@ h1{font-weight:700;font-size:clamp(33px,4vw,46px);line-height:1.12;letter-spacin
 .kal{background:var(--white);padding:34px 0 44px;border-bottom:1px solid var(--line)}
 .kal-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px}
 .kal-h h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:0}
-.kal-h h3{font-size:18px;line-height:1.4;letter-spacing:-.015em}
+.kal-h h3{font-size:17px;line-height:1.4;letter-spacing:-.015em}
 .kal-h h3 span{font-weight:400;color:var(--muted)}
 .kal-h a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-size:15px;font-weight:500;text-underline-offset:4px}
 .kal-h a.all{font-weight:600;text-decoration:none}
 .kal-h a.all:hover{text-decoration:underline}
-.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));margin-top:8px}
+.os-w{position:relative;margin-top:8px}
+.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr))}
 .os button{border:0;margin:0;padding:8px 0 6px;border-radius:10px;background:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
 .os button:disabled{cursor:default;color:var(--muted)}
-.os button:not(:disabled):hover{background:#f3f7f5}
+.os button:not(:disabled):not([aria-pressed=true]):hover{background:#f3f7f5}
 .os button[aria-pressed=true]{background:var(--mint)}
-.stos{height:152px;margin-bottom:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
+.os.wp button[aria-pressed=true]{border-top-right-radius:0}
+.os.wl button[aria-pressed=true]{border-top-left-radius:0}
+.stos{height:192px;margin-bottom:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
 .stos i{width:var(--k);height:var(--k);border-radius:1.5px;background:#69b08d}
 i.u{background:var(--green)!important}
 .dz{align-self:stretch;border-top:1px solid #b9c4be;padding-top:7px;font-size:15px;font-weight:500;line-height:1.25}
@@ -126,24 +129,41 @@ i.u{background:var(--green)!important}
 .leg span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .leg b{display:inline-flex;align-items:center;gap:7px;font-weight:400}
 .leg b i{width:10px;height:10px;border-radius:2px;background:#69b08d}
-.dnia{margin-top:22px;min-height:168px}
-.dnia ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:6px}
-.dnia li{border-top:1px solid var(--line)}
-.dnia li a{display:block;padding:12px 0;text-decoration:none}
-.dnia li b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:500;line-height:1.4;text-wrap:pretty}
-.dnia li a:hover b{text-decoration:underline;text-underline-offset:3px}
-.dnia li small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+/* Podgląd dnia: wyrasta z zaznaczonego słupka w stronę, gdzie jest wolne miejsce */
+.dnia{position:absolute;top:0;z-index:1;background:var(--mint);padding:8px 18px 10px}
+.dnia.wp{border-radius:0 12px 12px 0}
+.dnia.wl{border-radius:12px 0 0 12px}
+.dnia .kal-h{flex-wrap:nowrap;align-items:center}
+.dnia h3{white-space:nowrap}
+.dnia .kal-h a{min-height:36px;font-size:14px;white-space:nowrap}
+.skrot{list-style:none}
+.skrot a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:5px 0;text-decoration:none;font-size:14.5px;line-height:1.35}
+.skrot small{font-size:13px;line-height:1.5;color:#4d5852;white-space:nowrap}
+.skrot b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dnia.waski .dl{display:none}
+.dnia.waski .skrot a{grid-template-columns:minmax(0,1fr)}
+.dnia.waski .skrot small{display:none}
+.skrot a:hover b{text-decoration:underline;text-underline-offset:3px}
 .wiersze{list-style:none;margin-top:10px;display:none}
-.wiersze a{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:8px;align-items:center;min-height:46px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}
+.wiersze li{border-top:1px solid var(--line)}
+.wiersze button{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr) auto 18px;gap:8px;align-items:center;min-height:46px;padding:10px 0}
+.wiersze button::after{content:"";width:8px;height:8px;margin:-4px 2px 0 auto;border:solid #69716d;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s}
+.wiersze button[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.wiersze .pod{background:var(--mint);border-radius:12px;padding:6px 14px 8px;margin-bottom:12px}
+.wiersze .pod a{min-height:44px}
+.wiersze .pod li:first-child{border-top:0}
+.wiersze .pod .skrot a{padding:8px 0;font-size:15px;grid-template-columns:64px minmax(0,1fr)}
+.wiersze .pod b{-webkit-line-clamp:4}
+.wiersze .pod .all{display:inline-flex;align-items:center;color:var(--green);font-size:15px;font-weight:600;text-decoration:none}
 .wiersze .kw{display:flex;flex-wrap:wrap;gap:2px}
 .wiersze .kw i{width:10px;height:10px;border-radius:2px;background:#69b08d}
 .wiersze .n{text-align:right}
 .wiersze .max{font-weight:700}
 .kal-info{color:var(--muted);font-size:16px;margin-top:10px}
 /* Miejsce na wczytywany kalendarz, żeby strona nie skakała */
-.kal.czeka{min-height:572px}
+.kal.czeka{min-height:421px}
 /* Telefon i tablet: zamiast słupków wiersze z datami */
-@media (max-width:899px){.os,.dnia,.leg .tip-pc{display:none}.wiersze{display:block}.kal.czeka{min-height:640px}}
+@media (max-width:899px){.os-w,.leg .tip-pc{display:none}.wiersze{display:block}.kal.czeka{min-height:640px}}
 @media (min-width:900px){.leg .tip-tel{display:none}}
 @media (max-width:640px){
   .hero{padding:32px 0 24px}
@@ -342,10 +362,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       </div>
       <p class="kal-info" id="kal-info">Ustawy i&nbsp;rozporządzenia, które wkrótce zaczną obowiązywać, są też <a href="https://app.zmiennikprawny.pl/kalendarz">na liście w&nbsp;aplikacji</a>.</p>
       <div id="kal" hidden>
-        <div class="os" id="os"></div>
+        <div class="os-w"><div class="os" id="os"></div><div class="dnia" id="dnia" aria-live="polite"></div></div>
         <ul class="wiersze" id="wiersze"></ul>
-        <div class="leg"><span><span class="tip-pc">Każdy kwadrat to jeden akt. Kliknij dzień, żeby zobaczyć listę.</span><span class="tip-tel">Każdy kwadrat to jeden akt.</span></span><span><b><i class="u"></i>ustawa</b><b><i></i>rozporządzenie</b><span>Dane: API Sejmu RP</span></span></div>
-        <div class="dnia" id="dnia" aria-live="polite"></div>
+        <div class="leg"><span><span class="tip-pc">Każdy kwadrat to jeden akt. Kliknij dzień, żeby zobaczyć, co się zmienia.</span><span class="tip-tel">Każdy kwadrat to jeden akt. Dotknij dnia, żeby zobaczyć listę.</span></span><span><b><i class="u"></i>ustawa</b><b><i></i>rozporządzenie</b><span>Dane: API Sejmu RP</span></span></div>
       </div>
     </div>
   </section>
@@ -532,29 +551,45 @@ document.getElementById('szukaj').addEventListener('submit',e=>{
     const w=$('os').clientWidth/DNI-3, max=Math.max(...dni.map(d=>d.akty.length));
     if(w<=0)return;
     let k=6.5, kol=1;
-    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=152)break;}
+    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=192)break;}
     dni.forEach(d=>{const s=$('os').children[d.i].firstElementChild;s.style.setProperty('--k',k+'px');s.style.setProperty('--w',(Math.min(kol,Math.max(1,d.akty.length))*(k+1)-1+.3)+'px');});
   }
+  const lista=d=>'<ul class="skrot">'+d.akty.slice(0,3).map(a=>'<li><a href="'+APP+'/akt/'+(+a.year)+'/'+(+a.pos)+'"><small>poz. '+(+a.pos)+'</small><b>'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
+  const wszystkie=d=>d.akty.length>3?'<a class="all" href="'+APP+'/kalendarz/'+d.iso+'">Zobacz wszystkie ('+d.akty.length+')</a>':'';
   function pokaz(i){
-    wybrany=i; const d=dni[i], n=d.akty.length;
-    [...$('os').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-    $('dnia').innerHTML='<div class="kal-h"><h3>'+(i?'':'Dziś, ')+nazwa(d)+' <span>'+(kilka(n)?'wchodzą':'wchodzi')+' w życie '+akty(n)+'</span></h3>'+
-      (n>3?'<a class="all" href="'+APP+'/kalendarz/'+d.iso+'">Zobacz wszystkie ('+n+')</a>':'')+'</div><ul>'+
-      d.akty.slice(0,3).map(a=>'<li><a href="'+APP+'/akt/'+(+a.year)+'/'+(+a.pos)+'"><b>'+esc(krotki(a.title))+'</b><small>Dz.U. '+(+a.year)+' poz. '+(+a.pos)+'</small></a></li>').join('')+'</ul>';
+    wybrany=i; const d=dni[i], os=$('os'), p=$('dnia');
+    [...os.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    p.innerHTML='<div class="kal-h"><h3>'+(i?'':'Dziś, ')+nazwa(d)+' <span><span class="dl">'+(kilka(d.akty.length)?'wchodzą':'wchodzi')+' w życie </span>'+akty(d.akty.length)+'</span></h3>'+wszystkie(d)+'</div>'+lista(d);
+    ustaw();
   }
-  const kwadraty=d=>d.akty.map(a=>ustawa(a)?'<i class="u"></i>':'<i></i>').join('');
-  function rysuj(lista){
+  function ustaw(){ // podgląd po tej stronie słupka, gdzie jest więcej miejsca przed następnym wysokim słupkiem
+    if(wybrany<0)return;
+    const os=$('os'), p=$('dnia'), i=wybrany, k=os.clientWidth/DNI, wysoki=2*Math.max(1,Math.floor((k-2)/7.5));
+    const wolne=krok=>{let n=0;for(let j=i+krok;j>=0&&j<DNI&&dni[j].akty.length<=wysoki;j+=krok)n++;return n*k;};
+    const P=wolne(1), L=wolne(-1), najw=Math.max(P,L), caleP=(DNI-1-i)*k, caleL=i*k;
+    const miesci=najw>=300, prawo=miesci?P>=Math.min(L,560):caleP>=caleL, szer=Math.min(560,miesci?(prawo?P:L):(prawo?caleP:caleL));
+    const strona=prawo?'wp':'wl';
+    os.className='os '+strona; p.className='dnia '+strona+(szer<470?' waski':'');
+    p.style.width=szer+'px';
+    p.style.left=prawo?(i+1)*k+'px':'auto'; p.style.right=prawo?'auto':(DNI-i)*k+'px';
+  }
+  const kwadraty=d=>d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+' title="'+esc(krotki(a.title))+'"></i>').join('');
+  function rysuj(wszystko){
     const po=new Map(dni.map(d=>[d.iso,d]));
-    lista.forEach(a=>{const d=po.get(String(a.entryIntoForce||'').slice(0,10));if(d&&a.title&&!/^(obwieszczenie|ogłoszenie|komunikat)/i.test(a.type||a.title))d.akty.push(a);});
+    wszystko.forEach(a=>{const d=po.get(String(a.entryIntoForce||'').slice(0,10));if(d&&a.title&&!/^(obwieszczenie|ogłoszenie|komunikat)/i.test(a.type||a.title))d.akty.push(a);});
     dni.forEach(d=>d.akty.sort((a,b)=>ustawa(b)-ustawa(a)||b.year-a.year||b.pos-a.pos));
     const zAktami=dni.filter(d=>d.akty.length);
     if(!zAktami.length)return false;
     const top=zAktami.reduce((a,b)=>b.akty.length>a.akty.length?b:a);
     $('os').innerHTML=dni.map(d=>'<button type="button"'+(d.n===1?' class="pierwszy"':'')+(d.akty.length?'':' disabled')+' aria-label="'+nazwa(d)+': '+(d.akty.length?akty(d.akty.length):'brak aktów')+'"><span class="stos">'+kwadraty(d)+'</span><span class="dz">'+d.n+'<small>'+(d.i===0?'dziś':d.n===1?KROTKO[d.m]:TYDZ[d.t])+'</small></span></button>').join('');
     $('os').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pokaz([...$('os').children].indexOf(b));};
-    $('wiersze').innerHTML=zAktami.slice(0,8).map(d=>'<li><a href="'+APP+'/kalendarz/'+d.iso+'"'+(d===top?' class="max"':'')+'><span>'+(d.i===0?'Dziś':d.i===1?'Jutro':nazwa(d))+'</span><span class="kw" aria-hidden="true">'+kwadraty(d)+'</span><span class="n">'+d.akty.length+'<span class="vh"> '+akty(d.akty.length).replace(/^\d+ /,'')+'</span></span></a></li>').join('');
+    const wiersze=zAktami.slice(0,8);
+    $('wiersze').innerHTML=wiersze.map((d,i)=>'<li><button type="button" aria-expanded="false" aria-controls="pod-'+i+'"'+(d===top?' class="max"':'')+'><span>'+(d.i===0?'Dziś':d.i===1?'Jutro':nazwa(d))+'</span><span class="kw" aria-hidden="true">'+kwadraty(d)+'</span><span class="n">'+d.akty.length+'<span class="vh"> '+akty(d.akty.length).replace(/^\d+ /,'')+'</span></span></button><div class="pod" id="pod-'+i+'" hidden></div></li>').join('');
+    $('wiersze').onclick=e=>{const b=e.target.closest('button');if(!b)return;const li=b.parentElement,pod=li.lastElementChild,otw=pod.hidden;
+      if(otw&&!pod.innerHTML){const d=wiersze[[...$('wiersze').children].indexOf(li)];pod.innerHTML=lista(d)+wszystkie(d);}
+      pod.hidden=!otw;b.setAttribute('aria-expanded',otw);};
     info.hidden=true; $('kal').hidden=false; sec.classList.remove('czeka');
-    uklad(); pokaz(top.i); addEventListener('resize',uklad);
+    uklad(); pokaz(top.i); addEventListener('resize',()=>{uklad();ustaw();});
     return true;
   }
   const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);

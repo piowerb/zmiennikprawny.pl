@@ -36,9 +36,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-mobile-1.png" alt="Strona na telefonie – nagłówek" width="260">
+  <img src="docs/screenshot-mobile-1.png" alt="Strona na telefonie – wyszukiwarka i kalendarz zmian" width="260">
   &nbsp;&nbsp;
-  <img src="docs/screenshot-mobile-2.png" alt="Strona na telefonie – wyjaśnienia AI" width="260">
+  <img src="docs/screenshot-mobile-2.png" alt="Strona na telefonie – co i kiedy wchodzi w życie" width="260">
 </p>
 
 ---
@@ -51,9 +51,10 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 ## ℹ️ Co jest na stronie
 
-- **Podgląd aplikacji na żywo** – ramka w nagłówku wygląda jak lista w aplikacji i pobiera najnowsze akty z API Sejmu (2, a na dużych ekranach 3, żeby cały podgląd mieścił się na pierwszym ekranie); podczas wczytywania pokazuje szare paski zamiast starych danych, a gdy API nie odpowie – przykładowe pozycje
-- **§ 1–6** – funkcje, wyjaśnienia AI, jak to działa, dla kogo, nowości (najczęstsze pytania do aktu, powiadomienia push, projekty ustaw – każda z linkiem) oraz FAQ, numerowane jak paragrafy w ustawie
-- **§ 2. Wyjaśnienia AI** – opis nowej funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
+- **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`
+- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia pokazuje ustawy i rozporządzenia z tego dnia. Na telefonie zamiast słupków są wiersze z datami. Gdy dane się nie wczytają, zostaje link do pełnej listy
+- **§ 1–4** – funkcje, wyjaśnienia AI, dla kogo i najczęstsze pytania, numerowane jak paragrafy w ustawie
+- **Wyjaśnienia AI** – opis funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
@@ -68,10 +69,10 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 |---|---|
 | Strona | statyczne pliki HTML (`index.html`, `prywatnosc.html`, `regulamin.html`) z wbudowanym CSS i JS |
 | Biblioteki | brak – czysty HTML, CSS i JavaScript |
-| Czcionki | systemowe (bez Google Fonts, więc bez przesyłania danych do Google) |
+| Czcionka | Inter (licencja SIL OFL) z własnego serwera, 30 KB – bez Google Fonts, więc bez przesyłania danych do Google |
 | Statystyki | Cloudflare Web Analytics (bez ciasteczek) |
 | Hosting | GitHub Pages z własną domeną (`CNAME`) |
-| Dane | [API Sejmu RP](https://api.sejm.gov.pl/) – akty (ELI) i projekty ustaw |
+| Dane | [API Sejmu RP](https://api.sejm.gov.pl/) (najnowsze akty) i `ai.zmiennikprawny.pl/upcoming` (akty, które dopiero wejdą w życie, też z API Sejmu) |
 
 ## 📁 Struktura
 
@@ -83,6 +84,8 @@ regulamin-2026-12-11.html  poprzednia wersja regulaminu (archiwum, noindex)
 regulamin-2026-12-03.html  starsza wersja regulaminu (archiwum, noindex)
 jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)
+fonts/                czcionka Inter (tylko potrzebne znaki) i jej licencja
+motyw.js, motyw.css, klasyczna.js   wygląd klasyczny – w przygotowaniu, ukryty
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
 logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki
@@ -95,6 +98,18 @@ sitemap.xml           mapa strony
 CNAME                 domena zmiennikprawny.pl
 docs/                 zrzuty ekranu do tego README
 ```
+
+## 💻 Podgląd lokalny
+
+Strona nie wymaga budowania ani instalowania zależności:
+
+```bash
+git clone https://github.com/piowerb/zmiennikprawny.pl.git
+cd zmiennikprawny.pl
+python3 -m http.server 8000
+```
+
+Potem otwórz `http://localhost:8000`. Lokalnie kalendarz zmian może być niepełny, bo usługa z listą nadchodzących aktów przyjmuje zapytania z przeglądarki tylko z domen projektu.
 
 ## ⚖️ Zastrzeżenie
 

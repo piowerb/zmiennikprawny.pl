@@ -32,13 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-ai.png" alt="Sekcja Wyjaśnienia AI na stronie" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/screenshot-mobile-1.png" alt="Strona na telefonie – wyszukiwarka i kalendarz zmian" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshot-mobile-2.png" alt="Strona na telefonie – co i kiedy wchodzi w życie" width="260">
+  <img src="docs/screenshot-mobile.png" alt="Strona na telefonie" width="260">
 </p>
 
 ---
@@ -52,13 +46,14 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 ## ℹ️ Co jest na stronie
 
 - **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`. Podczas pisania pojawiają się podpowiedzi z krótkiej listy popularnych ustaw (także po skrótach, np. „KC”, „VAT”); lista jest w kodzie strony, więc samo pisanie niczego nie wysyła
-- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera tuż pod datami podgląd pierwszych aktów z linkiem do pełnej listy. Na telefonie zamiast słupków są wiersze z datami, które się rozwijają. Gdy dane się nie wczytają, zostaje link do pełnej listy
-- **§ 1–3** – funkcje, wyjaśnienia AI i najczęstsze pytania, numerowane jak paragrafy w ustawie
-- **Wyjaśnienia AI** – opis funkcji z przykładową kartą wygenerowaną przez AI dla prawdziwego aktu (Dz.U. 2026 poz. 1530)
+- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera podgląd pierwszych aktów z linkiem do pełnej listy. Na telefonie zamiast wykresu jest link do dnia, w którym zmienia się najwięcej
+- **Ostatnio ogłoszone** – sześć najnowszych ustaw i rozporządzeń ze skróconym tytułem i datą, od której obowiązują
+- **Najczęstsze pytania** – także w danych strukturalnych
+- **Bez ręcznej aktualizacji** – daty, liczby i listy strona pobiera przy każdym otwarciu
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
 - **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – kontakt i linki w jednej linii (także na telefonie, gdzie LinkedIn i GitHub są samymi ikonkami): aplikacja, egzamin, polityka prywatności, regulamin, LinkedIn i GitHub; pod spodem link „Jak powstał projekt”
+- **Stopka** – autor, kontakt, „Jak powstał”, polityka prywatności, regulamin, GitHub i LinkedIn
 - **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
@@ -69,7 +64,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 |---|---|
 | Strona | statyczne pliki HTML (`index.html`, `prywatnosc.html`, `regulamin.html`) z wbudowanym CSS i JS |
 | Biblioteki | brak – czysty HTML, CSS i JavaScript |
-| Czcionka | Inter (licencja SIL OFL) z własnego serwera, 30 KB – bez Google Fonts, więc bez przesyłania danych do Google |
+| Czcionka | Hanken Grotesk (licencja SIL OFL) z własnego serwera, 22 KB – bez Google Fonts, więc bez przesyłania danych do Google |
 | Statystyki | Cloudflare Web Analytics (bez ciasteczek) |
 | Hosting | GitHub Pages z własną domeną (`CNAME`) |
 | Dane | [API Sejmu RP](https://api.sejm.gov.pl/) (najnowsze akty) i `ai.zmiennikprawny.pl/upcoming` (akty, które dopiero wejdą w życie, też z API Sejmu) |
@@ -84,9 +79,9 @@ regulamin-2026-12-11.html  poprzednia wersja regulaminu (archiwum, noindex)
 regulamin-2026-12-03.html  starsza wersja regulaminu (archiwum, noindex)
 jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)
-fonts/                czcionka Inter (tylko potrzebne znaki) i jej licencja
+fonts/                czcionka Hanken Grotesk (tylko potrzebne znaki) i jej licencja
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
-logo-128.webp         lekka wersja logo w nagłówku i stopce (4 KB zamiast 23 KB)
+logo-128.webp         lekka wersja logo w nagłówku (4 KB zamiast 23 KB)
 favicon.ico           ikona karty przeglądarki
 favicon-48.png        ikona karty przeglądarki (PNG)
 apple-touch-icon.png  ikona na ekran główny iPhone'a

@@ -47,444 +47,244 @@
 ]}
 ]}
 </script>
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{
-  --green:#005130; --green-hover:#003d24; --mint:#e6f4ed; --mint-2:#cfe9dc;
-  --paper:#f6f9f7; --white:#ffffff; --ink:#0f1a14; --muted:#5b6660; --line:#e0e6e2;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --radius:18px; --max:1120px;
-  color-scheme:light;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
-*{-webkit-tap-highlight-color:transparent}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
-.btn-primary{background:var(--green);color:#fff}
-.btn-primary:hover{background:var(--green-hover)}
-.btn svg{width:18px;height:18px}
-:focus-visible{outline:3px solid #7fc7a4;outline-offset:2px;border-radius:8px}
-
-/* header */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brand img{flex:none}
-.brand img{width:38px;height:38px;border-radius:11px}
-.nav-links{display:flex;align-items:center;gap:28px;font-size:15px;color:var(--muted)}
-.nav-links a{text-decoration:none}
-.nav-links a{display:inline-flex;align-items:center;min-height:44px}
-.nav-links a:hover{color:var(--green)}
-.nav-links .open{color:var(--green);font-weight:600;white-space:nowrap}
-.open .tel{display:none}
-.nav-links .open:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:640px){.nav-links a:not(.open){display:none}.open .pc{display:none}.open .tel{display:inline}.nav{height:64px}.nav .brand{font-size:17px;gap:10px}.nav .brand img{width:34px;height:34px;border-radius:10px}}
-@media (max-width:374px){.wrap{padding:0 16px}}
-
-/* góra strony: wyszukiwarka */
+@font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--green:#005130;--ink:#14211b;--muted:#4d5c54;--line:#dbe3de;--mint:#e6f4ed;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{font:17px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #7fc7a4;outline-offset:2px;border-radius:4px}
+.wrap{max-width:1128px;margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
+.os-w{min-height:165px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.hero{background:var(--green);color:#fff;padding:44px 0 32px}
-h1{font-weight:700;font-size:clamp(33px,4vw,46px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
-.lead{font-size:18px;color:var(--muted)}
-.hero .lead{color:#cfe9dc;font-size:18px;margin-top:10px}
-.find{display:flex;gap:10px;margin-top:22px}
-.find input{flex:1;min-width:0;height:60px;padding:0 20px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}
+
+/* nagłówek */
+header{padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:20px;text-decoration:none}
+.brand img{display:block;width:36px;height:36px;border-radius:10px}
+.menu{display:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--green);font:inherit;cursor:pointer}
+nav{display:flex;gap:26px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+/* wyszukiwarka */
+.hero{background:var(--green);color:#fff;padding:44px 0 30px}
+h1{font-weight:700;font-size:46px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.find{display:flex;gap:8px;margin-top:20px}
+.pole{position:relative;flex:1;min-width:0}
+.find input,.find button{height:56px;border:0;border-radius:8px;font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}
+.find input{display:block;width:100%;padding:0 18px;background:#fff;color:var(--ink)}
 .find input::placeholder{color:#69716d;opacity:1}
-.find button{flex:none;height:60px;padding:0 30px;border:0;border-radius:12px;background:#bfe6d2;color:#00331e;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:background .15s}
+.find button{flex:none;padding:0 30px;background:#bfe3d0;color:#00331e;font-weight:700;cursor:pointer}
 .find button:hover{background:#d6f0e3}
-.find :focus-visible{outline-offset:3px}
-.pole{position:relative;flex:1;min-width:0;display:flex}
-.podp{position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;list-style:none;padding:6px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 18px 40px -12px rgba(0,30,18,.45),0 0 0 1px rgba(0,51,30,.08)}
-.podp li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:11px 14px;border-radius:9px;font-size:16px;line-height:1.35;cursor:pointer}
-.podp li span{flex:none;color:var(--muted);font-size:14px}
-.podp li[aria-selected=true]{background:var(--mint);color:var(--green)}
+.podp{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;list-style:none;padding:6px;border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 12px 32px -8px rgba(0,30,18,.45)}
+.podp li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:11px 12px;border-radius:5px;line-height:1.35;cursor:pointer}
+.podp li span{flex:none;color:var(--muted);font-size:15px}
+.podp li[aria-selected=true]{background:var(--mint)}
 .podp li.reszta{color:var(--green);font-weight:600}
-.eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:14px;color:#cfe9dc;font-size:16px}
-.eg a{color:#fff;display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px;text-underline-offset:4px}
+.eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:6px}
+.eg a{display:flex;align-items:center;min-height:44px;color:#fff}
 
-/* co i kiedy wchodzi w życie: każdy kwadrat to jeden akt */
-.kal{background:var(--white);padding:34px 0 44px;border-bottom:1px solid var(--line)}
-.kal-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px}
-.kal-h h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:0}
-.kal-h h3{font-size:17px;line-height:1.4;letter-spacing:-.015em}
-.kal-h h3 span{font-weight:400;color:var(--muted)}
-.kal-h a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-size:15px;font-weight:500;text-underline-offset:4px}
-.kal-h a.all{font-weight:600;text-decoration:none}
-.kal-h a.all:hover{text-decoration:underline}
-.os-w{margin-top:8px}
-.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr))}
-.os button{border:0;margin:0;padding:8px 0 6px;border-radius:10px;background:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+/* kalendarz: jeden kwadrat to jeden akt */
+section h2{font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.01em}
+.kal{padding:28px 0 32px}
+.kal-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.kal-h>a{display:flex;align-items:center;min-height:44px}
+h2 a{color:inherit;text-decoration:none}
+h2 a:hover{text-decoration:underline}
+.kal-info{color:var(--muted)}
+.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));margin-top:4px}
+.os button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;padding:8px 0 6px;border-radius:6px 6px 0 0;background:none;color:inherit;font:inherit;cursor:pointer}
 .os button:disabled{cursor:default;color:var(--muted)}
-.os button:not(:disabled):not([aria-pressed=true]):hover{background:#f3f7f5}
-.os button[aria-pressed=true]{background:var(--mint);border-radius:10px 10px 0 0}
-.stos{height:160px;margin-bottom:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
-.stos i{width:var(--k);height:var(--k);border-radius:1.5px;background:#69b08d}
-i.u{background:var(--green)!important}
-.dz{align-self:stretch;border-top:1px solid #b9c4be;padding-top:7px;font-size:15px;font-weight:500;line-height:1.25}
-.dz small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.os button[aria-pressed=true] .dz,.os .pierwszy .dz{font-weight:700}
-.leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:12px;font-size:14px;color:var(--muted)}
-.leg span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
-.leg b{display:inline-flex;align-items:center;gap:7px;font-weight:400}
-.leg b i{width:10px;height:10px;border-radius:2px;background:#69b08d}
-/* Podgląd dnia: zaznaczony słupek przechodzi w pole pod datami. Na całą szerokość, więc nic nie zasłania i nic się nie ścieśnia */
-.dnia{background:var(--mint);border-radius:12px;padding:10px 20px 14px;min-height:161px}
-.dnia .kal-h{min-height:44px;align-items:center}
-.dnia.lewy{border-top-left-radius:0}
-.dnia.prawy{border-top-right-radius:0}
-.dnia .skrot{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px}
-.skrot{list-style:none}
-.skrot a{display:block;padding:6px 0;text-decoration:none;font-size:15px;line-height:1.4}
-.skrot small{display:block;font-size:13px;color:#4d5852}
-.skrot b{font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
-.skrot a:hover b{text-decoration:underline;text-underline-offset:3px}
-.wiersze{list-style:none;margin-top:10px;display:none}
-.wiersze li{border-top:1px solid var(--line)}
-.wiersze button{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr) auto 18px;gap:8px;align-items:center;min-height:46px;padding:10px 0}
-.wiersze button::after{content:"";width:8px;height:8px;margin:-4px 2px 0 auto;border:solid #69716d;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s}
-.wiersze button[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
-.wiersze .pod{background:var(--mint);border-radius:12px;padding:6px 14px 8px;margin-bottom:12px}
-.wiersze .pod a{min-height:44px}
-.wiersze .pod li:first-child{border-top:0}
-.wiersze .pod .skrot a{padding:8px 0}
-.wiersze .pod b{-webkit-line-clamp:4}
-.wiersze .pod .all{display:inline-flex;align-items:center;color:var(--green);font-size:15px;font-weight:600;text-decoration:none}
-.wiersze .kw{display:flex;flex-wrap:wrap;gap:2px}
-.wiersze .kw i{width:10px;height:10px;border-radius:2px;background:#69b08d}
-.wiersze .n{text-align:right}
-.wiersze .max{font-weight:700}
-.kal-info{color:var(--muted);font-size:16px;margin-top:10px}
-/* Miejsce na wczytywany kalendarz, żeby strona nie skakała */
-.kal.czeka{min-height:551px}
-/* Telefon i tablet: zamiast słupków wiersze z datami */
-@media (max-width:899px){.os-w,.leg .tip-pc{display:none}.wiersze{display:block}.kal.czeka{min-height:640px}}
-@media (min-width:900px){.leg .tip-tel{display:none}}
+.os button:not(:disabled):hover,.os button[aria-expanded=true]{background:var(--mint)}
+.stos{height:110px;margin-bottom:7px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
+.stos i{width:var(--k);height:var(--k);background:#69b08d}
+.stos i.u{background:var(--green)}
+.dz{align-self:stretch;border-top:1px solid var(--ink);padding-top:6px;font-size:15px;line-height:1.2}
+.dz small{display:block;font-size:13px}
+.max .dz,.os button[aria-expanded=true] .dz{font-weight:700}
+.leg{margin-top:8px;font-size:15px;color:var(--muted)}
+.dnia{background:var(--mint);border-radius:0 0 8px 8px;padding:8px 20px 16px}
+.dnia h3{font-size:18px}
+.dnia ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 32px}
+.dnia li a{color:inherit;display:block;text-decoration:none;line-height:1.35}
+.dnia li a:hover b{text-decoration:underline}
+.dnia small{display:block;font-size:15px;color:var(--muted)}
+b.tyt{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* najnowsze akty i reszta serwisu */
+.dwie{display:flex;gap:72px;border-top:1px solid var(--ink);padding:32px 0 44px}
+.nowe{flex:1;min-width:0}
+.akty{list-style:none;margin:8px 0 6px;min-height:424px}
+.akty a{display:flex;gap:20px;padding:12px 10px;margin:0 -10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.akty a:hover{background:#eef4f0}
+.akty .p{flex:0 0 44px;color:var(--muted)}
+.akty b.tyt{flex:1;min-width:0}
+.akty .d{flex:0 0 165px;text-align:right;color:var(--muted);line-height:1.35;padding-top:2px}
+.akty .d small{display:block;font-size:14px}
+.wiecej{display:inline-flex;align-items:center;min-height:44px}
+.obok{flex:0 0 300px;padding-top:4px}
+.obok h3{font-size:19px;font-weight:700}
+.obok h3 a{display:inline-block;padding:4px 0}
+.obok p{margin-bottom:18px}
+
+/* pytania */
+#faq{border-top:1px solid var(--ink);padding:30px 0 52px}
+#faq h2{margin-bottom:8px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style-position:outside;margin-left:20px;padding:13px 0;font-weight:600;cursor:pointer}
+summary::marker{color:var(--green)}
+details>:not(summary){max-width:720px;margin:0 0 14px 20px}
+details ul,details ol{padding-left:22px}
+details li{margin-bottom:6px}
+
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:18px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+footer a{color:inherit}
+.linki{display:flex;flex-wrap:wrap;gap:0 20px}
+
+@media (max-width:899px){
+  .os-w,.leg{display:none}
+  .kal{padding:18px 0 20px}
+  #kal-t{font-size:20px}
+  .kal h2 a{color:var(--green);text-decoration:underline}
+  .dwie{flex-direction:column;gap:24px;padding:24px 0 20px}
+  .obok{flex:none}
+}
 @media (max-width:640px){
-  .hero{padding:32px 0 24px}
-  .hero .lead{font-size:16px}
-  .find{flex-direction:column;margin-top:18px}
-  .pole{flex:none}
+  .wrap{padding:0 18px}
+  .brand{font-size:19px}
+  .js .menu{display:block}
+  nav{flex-basis:100%;flex-wrap:wrap;gap:0 22px}
+  .js nav:not(.otwarte){display:none}
+  .js nav{flex-direction:column}
+  .hero{padding:24px 0 14px}
+  h1{font-size:30px;line-height:1.12;letter-spacing:-.015em}
+  .find{margin-top:16px}
+  .find input,.find button{height:52px;font-size:17px}
+  .find input{padding:0 14px}
+  .find button{padding:0 18px}
+  .podp{right:auto;width:calc(100vw - 36px)}
   .podp li span{display:none}
-  .find input{height:54px;font-size:17px;padding:0 16px}
-  .find button{height:52px;font-size:16px}
-  .eg a:last-child{display:none}
-  .eg{gap:0 18px;font-size:15px;margin-top:10px}
-  .kal{padding:26px 0 30px}
-  .kal-h h2{font-size:20px}
+  section h2:not(#kal-t){font-size:22px}
+  .akty{min-height:520px}
+  .akty a{flex-wrap:wrap;gap:0 6px;padding:11px 0;margin:0}
+  .akty b.tyt{order:-1;flex:0 0 100%}
+  .akty .p{flex:none;font-size:15px}
+  .akty .p::before{content:"poz. "}
+  .akty .p::after{content:","}
+  .akty .d{flex:1;text-align:left;font-size:15px;padding:0}
+  .akty .d small{display:inline;font-size:15px}
+  .akty .d small::before{content:", "}
+  .linki a{display:inline-flex;align-items:center;min-height:44px}
 }
-
-/* sections */
-section{padding:84px 0}
-.sec-head{max-width:640px;margin-bottom:44px}
-.para{color:var(--green);font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:.01em}
-h2{font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-.015em;margin-bottom:14px}
-.sec-head p{color:var(--muted);font-size:18px}
-.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.band .feature{background:var(--paper)}
-.ic{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:16px}
-.ic svg{width:22px;height:22px}
-.feature h3{font-size:18px;margin-bottom:6px}
-.feature p{color:var(--muted);font-size:15.5px}
-.features .feature{display:flex;flex-direction:column}.features .feature .more{margin-top:auto;padding-top:8px;align-self:flex-start}
-
-.feature .more{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;font-weight:600;font-size:15px;color:var(--green)}.feature .more svg{width:15px;height:15px;transition:transform .15s}.feature .more:hover svg{transform:translateX(2px)}
-
-/* AI */
-#ai{background:linear-gradient(180deg,#f3f8f5,#f6f9f7);border-bottom:1px solid var(--line)}
-@media (max-width:640px){#ai .btn{width:100%}}
-.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.ai-list{list-style:none;display:grid;gap:14px;margin:26px 0 30px}
-.ai-list li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
-.ai-list li span.n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--mint);color:var(--green);display:grid;place-items:center}
-.ai-list li span.n svg{width:16px;height:16px}
-.ai-list b{display:block;font-size:16.5px}
-.ai-list small{display:block;color:var(--muted);font-size:15px;line-height:1.5}
-.ai-card{background:#f4faf6;border:1px solid #cfe6da;border-radius:22px;padding:20px;box-shadow:0 30px 60px -30px rgba(0,81,48,.35),0 18px 36px -18px rgba(15,26,20,.14)}
-.ai-card .t{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
-.ai-card .t svg{width:20px;height:20px;color:var(--green)}
-.ai-card .act-t{font-size:13px;color:var(--muted);margin-bottom:8px}
-.ai-card h3{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6660;margin:12px 0 3px}
-.ai-card p,.ai-card li{font-size:14px;line-height:1.45}
-.ai-card ul{padding-left:18px}
-.ai-card li{margin:3px 0}
-.ai-card li::marker{color:var(--green)}
-.ai-card .qa{background:#fff;border:1px solid #cfe6da;border-radius:12px;margin-top:6px}
-.ai-card .qa .q{padding:9px 12px;font-size:14px;font-weight:600;line-height:1.4}
-.ai-card .note{font-size:12px;color:#646d68;margin-top:10px}
-.ai-card .ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #cfe6da}
-.ai-card .ask span{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600}
-.faq{max-width:760px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-weight:600;font-size:17px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;font-weight:400;color:var(--green);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);padding:0 0 18px;max-width:640px}
-details p+p,details ul+p,details ol+p{margin-top:-8px}
-details ul:not(.howto){color:var(--muted);max-width:640px;margin:-8px 0 18px;padding-left:20px;display:grid;gap:6px}
-details ul:not(.howto) li::marker{color:var(--green)}
-details li b{color:var(--ink);font-weight:600}
-/* FAQ: instrukcja w trzech krokach z małymi podglądami ekranu */
-.howto{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px;margin:-6px 0 18px}
-.howto li{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.howto .hv{height:96px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:12px;background:linear-gradient(180deg,#f3f8f5,#f6f9f7);border-bottom:1px solid var(--line)}
-.howto .ht{padding:12px 14px 14px;position:relative}
-.howto .hn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
-.howto b{display:block;font-size:14.5px;line-height:1.35;color:var(--ink)}
-.howto small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
-.howto svg{width:16px;height:16px;flex:none}
-.sbar{width:100%;max-width:190px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 10px;color:#6b7280;box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
-.sbar .url{flex:1;min-width:0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hit{color:var(--green)!important;box-shadow:0 0 0 3px var(--mint-2)}
-.sbar .hit{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint)}
-.sheet{width:100%;max-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;display:grid;gap:3px;box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
-.sheet .row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#6b7280;padding:6px 8px;border-radius:8px}
-.sheet .row.hit{background:var(--mint);font-weight:600}
-.sw{width:100%;max-width:200px;display:grid;gap:7px;justify-items:start}
-.sw .topic{font-size:11px;font-weight:600;color:var(--green);background:var(--mint);border-radius:999px;padding:3px 9px}
-.sw .row{width:100%;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 9px;font-size:11.5px;font-weight:600;color:var(--ink);box-shadow:0 6px 16px -10px rgba(15,26,20,.3)}
-.sw .row svg{color:var(--green)}
-.tog{margin-left:auto;width:30px;height:18px;border-radius:999px;background:var(--green);position:relative;flex:none}
-.tog::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff}
-@media (max-width:640px){
-  .howto{grid-template-columns:1fr;gap:8px}
-  .howto .hv{height:auto;min-height:84px;padding:14px 12px}
-  .howto .ht{padding:10px 14px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}
-  .howto .hn{margin:1px 0 0;grid-row:span 2}
-}
-
-.final{text-align:center;padding:90px 0}
-.final-card{background:var(--green);color:#fff;border-radius:28px;padding:64px 24px;position:relative;overflow:hidden}
-.final-card::before{content:"§";position:absolute;right:-20px;bottom:-110px;font-size:380px;line-height:1;color:rgba(255,255,255,.06)}
-.final-card h2{color:#fff;max-width:640px;margin:0 auto 14px}
-.final-card p{color:rgba(255,255,255,.8);font-size:18px;max-width:520px;margin:0 auto 28px}
-.final-card .btn-primary{background:#fff;color:var(--green)}
-.final-card .btn-primary:hover{background:var(--mint)}
-
-footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}
-.foot a{text-decoration:none}
-.foot a:hover{color:var(--green)}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
-.foot-links .soc{display:inline-flex;align-items:center;gap:7px}
-.foot-links .soc svg{width:16px;height:16px;flex:none}
-/* Stopka w jednej linii: na telefonie LinkedIn i GitHub jako same ikonki, mniejsze odstępy */
-@media (max-width:640px){.foot-links{gap:0 14px}.foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:24px}.foot-links .soc .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.foot-links .soc svg{width:18px;height:18px}}
-@media (max-width:480px){.foot-links{gap:0 10px;font-size:13px}}
-@media (max-width:389px){.foot-links{gap:0 8px}}
-@media (max-width:369px){.foot-links{gap:0 7px;font-size:12.5px}}
-@media (max-width:339px){.foot-links{gap:0 5px;font-size:11.5px}.foot-links .soc svg{width:16px;height:16px}}
-.disclaimer{font-size:13px;color:#646d68;max-width:760px}
-
-@media (max-width:960px){
-  .ai-grid{grid-template-columns:1fr;gap:40px}
-  .features{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  section{padding:60px 0}
-  .features{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:360px){h1{font-size:27px}.wrap{padding:0 16px}}
 </style>
 </head>
-<body id="top">
+<body>
 
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="ZmiennikPrawny – strona główna">
-      <img src="logo-128.webp" alt="" width="38" height="38"><span>ZmiennikPrawny</span>
-    </a>
-    <nav class="nav-links" aria-label="Główna nawigacja">
-      <a href="#funkcje">Funkcje</a>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="36" height="36">ZmiennikPrawny</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Główna nawigacja">
+      <a href="https://app.zmiennikprawny.pl/akty">Nowe akty</a>
+      <a href="https://app.zmiennikprawny.pl/kalendarz">Kalendarz</a>
+      <a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a>
       <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
-      <a href="#faq">FAQ</a>
-      <a class="open" href="https://app.zmiennikprawny.pl/"><span class="pc">Otwórz aplikację</span><span class="tel">Aplikacja</span></a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- WYSZUKIWARKA -->
   <section class="hero">
     <div class="wrap">
-      <h1>Wyszukaj ustawę i&nbsp;sprawdź, od&nbsp;kiedy obowiązuje</h1>
-      <p class="lead">Ustawy i&nbsp;rozporządzenia z&nbsp;Dziennika Ustaw. Za darmo i&nbsp;bez zakładania konta.</p>
+      <h1>Wyszukaj ustawę i&nbsp;sprawdź, od kiedy obowiązuje</h1>
       <!-- Bez JavaScriptu formularz otwiera aplikację z ?q=…; z JavaScriptem fraza idzie po #, więc nie trafia na serwer -->
       <form class="find" id="szukaj" action="https://app.zmiennikprawny.pl/" method="get" role="search">
-        <label class="vh" for="q">Tytuł, temat albo numer aktu</label>
         <div class="pole">
-          <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer aktu">
+          <label class="vh" for="q">Tytuł, temat albo numer aktu</label>
+          <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer">
           <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
         </div>
         <button type="submit">Szukaj</button>
       </form>
-      <div class="eg">Na przykład:
+      <div class="eg">Na przykład
+        <a href="https://app.zmiennikprawny.pl/#/szukaj/KSH">KSH</a>
         <a href="https://app.zmiennikprawny.pl/#/szukaj/VAT">VAT</a>
         <a href="https://app.zmiennikprawny.pl/#/szukaj/Karta%20Nauczyciela">Karta Nauczyciela</a>
-        <a href="https://app.zmiennikprawny.pl/#/szukaj/2026%20poz.%201745">2026 poz. 1745</a>
       </div>
     </div>
   </section>
 
-  <!-- CO I KIEDY WCHODZI W ŻYCIE -->
-  <section class="kal czeka" id="kalendarz" aria-labelledby="kal-t">
-    <div class="wrap">
+  <div class="wrap">
+    <section class="kal" id="kalendarz" aria-labelledby="kal-t">
       <div class="kal-h">
-        <h2 id="kal-t">Co wchodzi w&nbsp;życie w&nbsp;najbliższych tygodniach</h2>
-        <a href="https://app.zmiennikprawny.pl/kalendarz">Dodaj te daty do kalendarza</a>
+        <h2 id="kal-t"><a href="https://app.zmiennikprawny.pl/kalendarz">Co wkrótce wchodzi w&nbsp;życie</a></h2>
+        <a href="https://app.zmiennikprawny.pl/kalendarz">Dodaj daty do kalendarza</a>
       </div>
-      <p class="kal-info" id="kal-info">Ustawy i&nbsp;rozporządzenia, które wkrótce zaczną obowiązywać, są też <a href="https://app.zmiennikprawny.pl/kalendarz">na liście w&nbsp;aplikacji</a>.</p>
-      <div id="kal" hidden>
-        <div class="os-w"><div class="os" id="os"></div><div class="dnia" id="dnia" aria-live="polite"></div></div>
-        <ul class="wiersze" id="wiersze"></ul>
-        <div class="leg"><span><span class="tip-pc">Każdy kwadrat to jeden akt. Kliknij dzień, żeby zobaczyć, co się zmienia.</span><span class="tip-tel">Każdy kwadrat to jeden akt. Dotknij dnia, żeby zobaczyć listę.</span></span><span><b><i class="u"></i>ustawa</b><b><i></i>rozporządzenie</b><span>Dane: API Sejmu RP</span></span></div>
+      <div class="os-w">
+        <div class="os" id="os"></div>
+        <div class="dnia" id="dnia" aria-live="polite" hidden></div>
       </div>
-    </div>
-  </section>
+      <p class="leg">Jeden kwadrat to jeden akt. Ciemne to ustawy, jasne to rozporządzenia. Kliknij dzień, żeby zobaczyć listę.</p>
+    </section>
 
-  <!-- FUNKCJE -->
-  <section id="funkcje" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="para">§ 1. Funkcje</div>
-        <h2>Codziennie nowe akty. Każdy z&nbsp;datą wejścia w&nbsp;życie i&nbsp;linkiem do PDF.</h2>
-        <p>Otwierasz aplikację i widzisz, co opublikowano w ostatnich dniach – bez przeszukiwania ISAP.</p>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-          <h3>Nowe akty i wyszukiwarka</h3>
-          <p>Akty z ostatnich 30 dni, od najnowszych. Wpisz „podatku” albo „pracy” i zawęź listę do ustaw, rozporządzeń lub obwieszczeń.</p><a class="more" href="https://app.zmiennikprawny.pl/akty">Nowe akty<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-          <h3>Kiedy wchodzi w życie</h3>
-          <p>Data publikacji i wejścia w życie przy każdym akcie. Zakładka „Wkrótce” pokazuje, co zacznie obowiązywać w ciągu 14 dni, a kalendarz dodasz do Google, Apple lub Outlooka.</p><a class="more" href="https://app.zmiennikprawny.pl/kalendarz">Kalendarz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="https://app.zmiennikprawny.pl/vacatio-legis" style="margin-top:0">Monitor vacatio legis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-          <h3>Powiadomienia</h3>
-          <p>Obserwuj temat, np. „podatek”. Telefon lub komputer da znać o nowym akcie, a w poniedziałek może przyjść podsumowanie tygodnia.</p><a class="more" href="https://app.zmiennikprawny.pl/#/obserwowane">Wybierz tematy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-          <h3>Projekty ustaw</h3>
-          <p>Co jest w Sejmie, Senacie i u Prezydenta, zanim trafi do Dziennika Ustaw. Z etapem prac i opisem Kancelarii Sejmu.</p><a class="more" href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-          <h3>Egzamin na aplikację</h3>
-          <p>450 oficjalnych pytań z egzaminów wstępnych 2024–2026, z poprawną odpowiedzią i podstawą prawną.</p><a class="more" href="https://app.zmiennikprawny.pl/egzamin">Rozwiąż pytania<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="feature">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-          <h3>Na telefonie i komputerze</h3>
-          <p>Dodaj ZmiennikPrawny do ekranu początkowego na iPhonie albo Androidzie lub zainstaluj na komputerze jednym kliknięciem. Nic nie pobierasz ze sklepu.</p>
-        </div>
-      </div>
+    <div class="dwie">
+      <section class="nowe" aria-labelledby="nowe-t">
+        <h2 id="nowe-t">Ostatnio ogłoszone</h2>
+        <ul class="akty" id="akty"></ul>
+        <a class="wiecej" href="https://app.zmiennikprawny.pl/akty">Wszystkie nowe akty</a>
+      </section>
+      <section class="obok" aria-label="Pozostałe funkcje">
+        <h3><a href="https://app.zmiennikprawny.pl/#/obserwowane">Powiadomienia</a></h3>
+        <p>Wybierz temat, np. podatki. Telefon da znać, gdy pojawi się nowy akt.</p>
+        <h3><a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a></h3>
+        <p>Co jest w&nbsp;Sejmie, w&nbsp;Senacie i&nbsp;u&nbsp;Prezydenta.</p>
+        <h3><a href="https://app.zmiennikprawny.pl/egzamin">Egzamin na aplikację</a></h3>
+        <p>Oficjalne pytania z&nbsp;odpowiedzią i&nbsp;podstawą prawną.</p>
+        <h3><a href="https://app.zmiennikprawny.pl/vacatio-legis">Monitor vacatio legis</a></h3>
+        <p>Ile czasu dają nowe przepisy, zanim zaczną obowiązywać.</p>
+      </section>
     </div>
-  </section>
 
-  <!-- AI -->
-  <section id="ai">
-    <div class="wrap ai-grid">
-      <div>
-        <div class="para">§ 2. Wyjaśnienia AI</div>
-        <h2>Akt prawny prostym językiem.</h2>
-        <p class="lead" style="margin-bottom:0">Przy nowych aktach jedno kliknięcie: AI czyta jego oficjalny tekst i pisze, kogo dotyczy, co zmienia i co najczęściej budzi pytania.</p>
-        <ul class="ai-list">
-          <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Zawsze z przepisem</b><small>Każda zmiana ma odnośnik do artykułu albo paragrafu, więc łatwo ją sprawdzić w źródle.</small></span></li>
-          <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Daty prosto z ISAP</b><small>Data publikacji i wejścia w życie nie pochodzi od AI, tylko z oficjalnych danych Sejmu RP.</small></span></li>
-          <li><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Masz pytanie? Zapytaj dalej</b><small>Przycisk otwiera ChatGPT albo Google AI (Gemini) z gotowym pytaniem o ten konkretny akt.</small></span></li>
-        </ul>
-        <a class="btn btn-primary" href="https://app.zmiennikprawny.pl/#/DU/2026/1530">
-          Zobacz przykład
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="ai-card" aria-label="Przykładowe wyjaśnienie AI w aplikacji">
-        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></svg>Wyjaśnienie AI</div>
-        <div class="act-t">Dz.U. 2026 poz. 1530 · Rozporządzenie Ministra Cyfryzacji</div>
-        <h3>Czego dotyczy</h3>
-        <p>Akt określa szczegółowy wykaz danych, które przedsiębiorcy telekomunikacyjni muszą zatrzymywać, przechowywać, udostępniać i chronić, oraz wskazuje podmioty zwolnione z tych obowiązków.</p>
-        <h3>Kogo dotyczy</h3>
-        <p>Przedsiębiorcy telekomunikacyjni</p>
-        <h3>Najważniejsze zmiany</h3>
-        <ul>
-          <li>Określono dane niezbędne do identyfikacji użytkowników, urządzeń, czasu, rodzaju i lokalizacji połączeń w różnych usługach (załącznik)</li>
-          <li>Wyłączono z obowiązku przedsiębiorców świadczących usługi powiązane, rozpowszechniających programy lub świadczących określony dostęp hurtowy (§&nbsp;3)</li>
-        </ul>
-        <h3>Najczęstsze pytania</h3>
-        <div class="qa"><div class="q">Jakie moje dane mogą być zatrzymywane przez operatora?</div></div>
-        <div class="qa"><div class="q">Czy każdy przedsiębiorca telekomunikacyjny musi przechowywać moje dane?</div></div>
-        <p class="note">Wygenerowane przez AI na podstawie tekstu aktu. Może zawierać błędy i nie jest poradą prawną.</p>
-        <div class="ask"><span>Zapytaj ChatGPT ↗</span><span>Zapytaj Google AI ↗</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="para">§ 3. Pytania</div>
-        <h2>Najczęstsze pytania</h2>
-      </div>
-      <div class="faq">
-        <details><summary>Czy ZmiennikPrawny to oficjalny serwis?</summary><p>Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu.</p><p>Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF.</p></details>
-        <details><summary>Ile to kosztuje?</summary><p>Nic. Aplikacja jest darmowa i nie wymaga zakładania konta.</p></details>
-        <details><summary>Czy wyjaśnienia AI są wiarygodne?</summary><p>To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wyjaśnienia są dostępne dla aktów z ostatnich 90 dni i tych, które dopiero wejdą w życie. Wiążący jest zawsze tekst w Dzienniku Ustaw.</p></details>
-        <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek.</p><ul><li><b>W Twojej przeglądarce</b> zapisują się tylko motyw, obserwowane tematy, data ostatniej wizyty i postępy w nauce do egzaminu.</li><li><b>Po włączeniu powiadomień</b> na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis.</li><li><b>Statystyki odwiedzin</b> są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię.</li><li><b>Wyjaśnienia AI</b> powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych.</li></ul><p>Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach. Szczegóły opisuje <a href="/prywatnosc" style="color:var(--green)">polityka prywatności</a>.</p></details>
-        <details><summary>Jak dodać aplikację do telefonu i włączyć powiadomienia?</summary><p>Na iPhonie zajmuje to trzy kroki:</p><ol class="howto" aria-label="Instrukcja w trzech krokach"><li><div class="hv"><div class="sbar"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="url">app.zmiennikprawny.pl</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span></div></div><div class="ht"><span class="hn">1</span><b>Kliknij „Udostępnij”</b><small>w Safari; w iOS 26 najpierw „⋯”</small></div></li><li><div class="hv"><div class="sheet"><span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Dodaj zakładkę</span><span class="row hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Do ekranu początkowego</span></div></div><div class="ht"><span class="hn">2</span><b>Wybierz „Do ekranu początkowego”</b><small>ikona pojawi się obok innych aplikacji</small></div></li><li><div class="hv"><div class="sw"><span class="topic">podatek ×</span><span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Powiadomienia<i class="tog"></i></span></div></div><div class="ht"><span class="hn">3</span><b>Dodaj temat i włącz powiadomienia</b><small>w zakładce „Obserwowane”</small></div></li></ol><p>Na Androidzie otwórz aplikację w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Powiadomienia przychodzą także przy zamkniętej aplikacji, na iPhonie od iOS 16.4.</p></details>
-        <details><summary>Jak sprawdzić, czy ustawa została już opublikowana w Dzienniku Ustaw?</summary><p>Ustawa uchwalona przez Sejm trafia jeszcze do Senatu i do podpisu Prezydenta. Obowiązywać może dopiero po ogłoszeniu w Dzienniku Ustaw.</p><p>W zakładce „Najnowsze” widzisz akty ogłoszone w ostatnich 30 dniach, każdy z numerem pozycji, np. Dz.U. 2026 poz. 1611. Ta sama lista jest też na stronie <a href="https://app.zmiennikprawny.pl/akty">nowe akty z Dziennika Ustaw</a>. Ustawy, które są jeszcze w drodze, znajdziesz w zakładce „Projekty”.</p></details>
-        <details><summary>Czym jest ustawa zmieniająca (nowelizacja) i kiedy zaczyna obowiązywać?</summary><p>Nowelizacja to ustawa, która zmienia inną ustawę: dodaje, zmienia albo uchyla jej przepisy.</p><p>Wchodzi w życie w dniu wskazanym w jej przepisach końcowych. Jeśli ustawa go nie określa, zaczyna obowiązywać po 14 dniach od ogłoszenia. W aplikacji przy każdym akcie widzisz datę wejścia w życie, a w zakładce „Wkrótce” akty, które zaczną obowiązywać w ciągu 14 dni.</p></details>
-        <details><summary>Czym różni się tekst jednolity od tekstu ujednoliconego?</summary><p>Tekst jednolity to oficjalna wersja ustawy ze wszystkimi dotychczasowymi zmianami, ogłaszana w Dzienniku Ustaw jako obwieszczenie. Znajdziesz go w aplikacji w filtrze „Obwieszczenia”.</p><p>Tekst ujednolicony to wersja pomocnicza, przygotowywana np. w ISAP. Ułatwia czytanie, ale nie ma mocy prawnej.</p></details>
-        <details><summary>Skąd nazwa ZmiennikPrawny?</summary><p>To gra słów. „Zmiennik”, bo aplikacja pokazuje, co się zmienia, a przy okazji zastępuje Cię w przeglądaniu ISAP i Dziennika Ustaw – jak zmiennik, który przejmuje za Ciebie dyżur. „Prawny”, bo chodzi o zmiany w prawie.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="final">
-    <div class="wrap">
-      <div class="final-card">
-        <h2>Sprawdź, co nowego w&nbsp;prawie.</h2>
-        <p>Otwórz ZmiennikPrawny i zobacz najnowsze akty z Dziennika Ustaw.</p>
-        <a class="btn btn-primary" href="https://app.zmiennikprawny.pl/">Otwórz aplikację</a>
-      </div>
-    </div>
-  </section>
+    <section id="faq" aria-labelledby="faq-t">
+      <h2 id="faq-t">Pytania</h2>
+      <details><summary>Czy ZmiennikPrawny to oficjalny serwis?</summary><p>Nie. To niezależna aplikacja. Dane pochodzą z publicznego API Sejmu RP: akty z systemu ELI, czyli te same, które widzisz w ISAP, a projekty ustaw z danych o procesie legislacyjnym, z opisami Kancelarii Sejmu.</p><p>Moc prawną ma wyłącznie tekst opublikowany w Dzienniku Ustaw, dlatego przy każdym akcie jest link do oficjalnego PDF.</p></details>
+      <details><summary>Ile to kosztuje?</summary><p>Nic. Aplikacja jest darmowa i nie wymaga zakładania konta.</p></details>
+      <details><summary>Czy wyjaśnienia AI są wiarygodne?</summary><p>To pomoc w szybkim zrozumieniu aktu, a nie porada prawna. AI opiera się wyłącznie na oficjalnym tekście aktu i przy każdej zmianie podaje przepis, więc łatwo to sprawdzić. Daty pochodzą bezpośrednio z ISAP, nie z AI. Wyjaśnienia są dostępne dla aktów z ostatnich 90 dni i tych, które dopiero wejdą w życie. Wiążący jest zawsze tekst w Dzienniku Ustaw.</p></details>
+      <details><summary>Czy aplikacja zbiera moje dane?</summary><p>Nie zakładasz konta i nie podajesz żadnych danych. Strona i aplikacja nie używają ciasteczek.</p><ul><li><b>W Twojej przeglądarce</b> zapisują się tylko motyw, obserwowane tematy, data ostatniej wizyty i postępy w nauce do egzaminu.</li><li><b>Po włączeniu powiadomień</b> na serwer trafia adres subskrypcji z przeglądarki i lista tematów, bez imienia i e-maila. Wyłączenie powiadomień usuwa ten wpis.</li><li><b>Statystyki odwiedzin</b> są anonimowe (Cloudflare Web Analytics) i nie identyfikują Cię.</li><li><b>Wyjaśnienia AI</b> powstają wyłącznie z publicznego tekstu aktu, bez Twoich danych.</li></ul><p>Jak każdy serwer, hosting może technicznie zapisywać adresy IP w logach. Szczegóły opisuje <a href="/prywatnosc">polityka prywatności</a>.</p></details>
+      <details><summary>Jak dodać aplikację do telefonu i włączyć powiadomienia?</summary><p>Na iPhonie:</p><ol><li>W Safari kliknij „Udostępnij” (w iOS 26 najpierw „⋯”).</li><li>Wybierz „Do ekranu początkowego”.</li><li>Otwórz aplikację z nowej ikony, w zakładce „Obserwowane” dodaj temat, np. „podatek”, i włącz powiadomienia.</li></ol><p>Na Androidzie otwórz aplikację w Chrome i w menu wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Powiadomienia przychodzą także przy zamkniętej aplikacji, na iPhonie od iOS 16.4.</p></details>
+      <details><summary>Jak sprawdzić, czy ustawa została już opublikowana w Dzienniku Ustaw?</summary><p>Ustawa uchwalona przez Sejm trafia jeszcze do Senatu i do podpisu Prezydenta. Obowiązywać może dopiero po ogłoszeniu w Dzienniku Ustaw.</p><p>W zakładce „Najnowsze” widzisz akty ogłoszone w ostatnich 30 dniach, każdy z numerem pozycji, np. Dz.U. 2026 poz. 1611. Ta sama lista jest też na stronie <a href="https://app.zmiennikprawny.pl/akty">nowe akty z Dziennika Ustaw</a>. Ustawy, które są jeszcze w drodze, znajdziesz w zakładce „Projekty”.</p></details>
+      <details><summary>Czym jest ustawa zmieniająca (nowelizacja) i kiedy zaczyna obowiązywać?</summary><p>Nowelizacja to ustawa, która zmienia inną ustawę: dodaje, zmienia albo uchyla jej przepisy.</p><p>Wchodzi w życie w dniu wskazanym w jej przepisach końcowych. Jeśli ustawa go nie określa, zaczyna obowiązywać po 14 dniach od ogłoszenia. W aplikacji przy każdym akcie widzisz datę wejścia w życie, a w zakładce „Wkrótce” akty, które zaczną obowiązywać w ciągu 14 dni.</p></details>
+      <details><summary>Czym różni się tekst jednolity od tekstu ujednoliconego?</summary><p>Tekst jednolity to oficjalna wersja ustawy ze wszystkimi dotychczasowymi zmianami, ogłaszana w Dzienniku Ustaw jako obwieszczenie. Znajdziesz go w aplikacji w filtrze „Obwieszczenia”.</p><p>Tekst ujednolicony to wersja pomocnicza, przygotowywana np. w ISAP. Ułatwia czytanie, ale nie ma mocy prawnej.</p></details>
+      <details><summary>Skąd nazwa ZmiennikPrawny?</summary><p>To gra słów. „Zmiennik”, bo aplikacja pokazuje, co się zmienia, a przy okazji zastępuje Cię w przeglądaniu ISAP i Dziennika Ustaw – jak zmiennik, który przejmuje za Ciebie dyżur. „Prawny”, bo chodzi o zmiany w prawie.</p></details>
+    </section>
+  </div>
 </main>
 
 <footer id="kontakt">
   <div class="wrap" data-nosnippet>
-    <div class="foot">
-      <a class="brand" href="#top"><img src="logo-128.webp" alt="" width="38" height="38">ZmiennikPrawny</a>
-      <div class="foot-links">
-        <a href="https://app.zmiennikprawny.pl/">Aplikacja</a>
-        <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
-        <a href="/prywatnosc">Prywatność</a>
-        <a href="/regulamin">Regulamin</a>
-        <a href="https://www.linkedin.com/company/zmiennikprawny-pl/" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span></a>
-        <a href="https://github.com/piowerb/ZmiennikPrawny" target="_blank" rel="noopener" class="soc" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4 18.3 4.3 18.3 4.3c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span class="t">GitHub</span></a>
-      </div>
+    <p>Autor: Piotr Werbowy. Serwis nieoficjalny, nie udziela porad prawnych.<br>Wiążący jest tekst w&nbsp;Dzienniku Ustaw.</p>
+    <div class="linki">
+      <span id="mail">kontakt [at] zmiennikprawny.pl</span>
+      <a href="/jak-powstal">Jak powstał</a>
+      <a href="/prywatnosc">Prywatność</a>
+      <a href="/regulamin">Regulamin</a>
+      <a href="https://github.com/piowerb/ZmiennikPrawny" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/company/zmiennikprawny-pl/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <p class="disclaimer">ZmiennikPrawny nie jest serwisem Sejmu RP ani Rządowego Centrum Legislacji. Informacje w aplikacji mają charakter pomocniczy i nie stanowią porady prawnej. Wiążące są wyłącznie teksty aktów opublikowane w Dzienniku Ustaw RP.</p>
-    <p class="disclaimer" style="margin-top:10px">© <span id="y">2026</span> ZmiennikPrawny · Autor: Piotr Werbowy (<a href="https://github.com/piowerb">@piowerb</a>) · Toruń, Polska · <a href="/jak-powstal">Jak powstał projekt</a> · <span id="mail">kontakt [at] zmiennikprawny.pl</span></p>
   </div>
 </footer>
 
 <script>
-document.getElementById('y').textContent=new Date().getFullYear();
+document.querySelector('.menu').onclick=e=>e.target.setAttribute('aria-expanded',document.getElementById('menu').classList.toggle('otwarte'));
 // Adres e-mail składany dopiero w przeglądarce – boty czytające sam kod HTML go nie zobaczą.
 (()=>{const m=document.getElementById('mail');if(!m)return;const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);})();
 const APP='https://app.zmiennikprawny.pl';
@@ -543,71 +343,76 @@ const APP='https://app.zmiennikprawny.pl';
   lista.addEventListener('click',e=>{const li=e.target.closest('li');if(li)opcje[[...lista.children].indexOf(li)]();});
   document.getElementById('szukaj').addEventListener('submit',e=>{e.preventDefault();szukaj();});
 })();
-// Kalendarz: ustawy i rozporządzenia, które wejdą w życie w ciągu 28 dni. Lista nadchodzących aktów
-// z usługi ZmiennikaPrawnego + najnowsze ogłoszone z API Sejmu (tak samo jak zakładka „Wkrótce” w aplikacji).
+// Kalendarz (28 dni) i najnowsze akty: lista nadchodzących z usługi ZmiennikaPrawnego + świeżo ogłoszone z API Sejmu
 (()=>{
-  const $=id=>document.getElementById(id), sec=$('kalendarz'), info=$('kal-info'), DNI=28;
+  const $=id=>document.getElementById(id), os=$('os'), panel=$('dnia'), DNI=28;
   const MIES=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
   const KROTKO=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'], TYDZ=['nd','pn','wt','śr','cz','pt','sb'];
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const kilka=n=>n%10>=2&&n%10<=4&&(n%100<12||n%100>14);
   const akty=n=>n===1?'1 akt':n+(kilka(n)?' akty':' aktów');
   const ustawa=a=>/^ustawa/i.test(a.type||a.title);
-  const krotki=t=>t.replace(/\s+z dnia \d{1,2} \S+ \d{4} r\.\s*/,' ').replace(/ - /g,' – ').replace(/\s+/g,' ').trim();
+  const pomocniczy=a=>/^(obwieszczenie|ogłoszenie|komunikat)/i.test(a.type||a.title);
+  // „Rozporządzenie Ministra X z dnia … w sprawie Y” → „Rozporządzenie w sprawie Y”, „Ustawa z dnia … o zmianie ustawy o Z” → „Zmiana ustawy o Z”
+  const krotki=t=>t.replace(/\s+z dnia \d{1,2} \S+ \d{4} r\.\s*/,' ').replace(/^(Rozporządzenie) .+? (?=(w sprawie|zmieniające|uchylające|o) )/,'$1 ')
+    .replace(/^(Ustawa o zmianie ustawy|Rozporządzenie zmieniające rozporządzenie)(?=\s)/,x=>x[0]==='U'?'Zmiana ustawy':'Zmiana rozporządzenia').replace(/oraz niektórych innych ustaw$/,'i innych ustaw').replace(/ - /g,' – ').replace(/\s+/g,' ').trim();
+  const link=a=>APP+'/akt/'+(+a.year)+'/'+(+a.pos);
+  const data=a=>String(a.entryIntoForce||'').slice(0,10);
+  const dzien=i=>new Date(Date.parse(dzis+'T12:00:00Z')+i*864e5).toISOString().slice(0,10);
   const dzis=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
-  const dni=Array.from({length:DNI},(_,i)=>{const d=new Date(Date.parse(dzis+'T12:00:00Z')+i*864e5);
-    return {iso:d.toISOString().slice(0,10),n:d.getUTCDate(),m:d.getUTCMonth(),t:d.getUTCDay(),i,akty:[]};});
-  const nazwa=d=>d.n+' '+MIES[d.m];
+  const dni=Array.from({length:DNI},(_,i)=>{const d=new Date(dzien(i)+'T12:00:00Z');
+    return {iso:dzien(i),n:d.getUTCDate(),m:d.getUTCMonth(),t:d.getUTCDay(),i,akty:[]};});
+  const naglowek=d=>(d.i===0?'Dziś':d.i===1?'Jutro':d.n+' '+MIES[d.m])+(kilka(d.akty.length)?' wchodzą':' wchodzi')+' w\u00a0życie '+akty(d.akty.length);
 
   function uklad(){ // wielkość kwadratów dopasowana do szerokości kolumny i najwyższego słupka
-    const w=$('os').clientWidth/DNI-3, max=Math.max(...dni.map(d=>d.akty.length));
+    const w=os.clientWidth/DNI-3, max=Math.max(...dni.map(d=>d.akty.length));
     if(w<=0)return;
-    let k=6.5, kol=1;
-    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=160)break;}
-    dni.forEach(d=>{const s=$('os').children[d.i].firstElementChild;s.style.setProperty('--k',k+'px');s.style.setProperty('--w',(Math.min(kol,Math.max(1,d.akty.length))*(k+1)-1+.3)+'px');});
+    let k=5.5, kol=1;
+    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=110)break;}
+    dni.forEach(d=>{const s=os.children[d.i].querySelector('.stos');s.style.setProperty('--k',k+'px');s.style.setProperty('--w',(Math.min(kol,Math.max(1,d.akty.length))*(k+1)-1+.3)+'px');});
   }
-  const lista=d=>'<ul class="skrot">'+d.akty.slice(0,3).map(a=>'<li><a href="'+APP+'/akt/'+(+a.year)+'/'+(+a.pos)+'"><small>Dz.U. '+(+a.year)+' poz. '+(+a.pos)+'</small><b>'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
-  const wszystkie=d=>d.akty.length>3?'<a class="all" href="'+APP+'/kalendarz/'+d.iso+'">Zobacz wszystkie ('+d.akty.length+')</a>':'';
-  function pokaz(i){
-    const d=dni[i], p=$('dnia');
-    [...$('os').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-    p.innerHTML='<div class="kal-h"><h3>'+(i?'':'Dziś, ')+nazwa(d)+' <span>'+(kilka(d.akty.length)?'wchodzą':'wchodzi')+' w życie '+akty(d.akty.length)+'</span></h3>'+wszystkie(d)+'</div>'+lista(d);
-    p.className='dnia'+(i===0?' lewy':i===DNI-1?' prawy':'');
+  function pokaz(b){
+    const otw=b.getAttribute('aria-expanded')!=='true', d=dni[[...os.children].indexOf(b)];
+    os.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded',false));
+    b.setAttribute('aria-expanded',otw);panel.hidden=!otw;
+    if(otw)panel.innerHTML='<div class="kal-h"><h3>'+naglowek(d)+'</h3><a href="'+APP+'/kalendarz/'+d.iso+'">Cała lista</a></div><ul>'+
+      d.akty.slice(0,3).map(a=>'<li><a href="'+link(a)+'"><small>Dz.U. '+(+a.year)+' poz. '+(+a.pos)+'</small><b class="tyt">'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
   }
-  const kwadraty=d=>d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+' title="'+esc(krotki(a.title))+'"></i>').join('');
-  function rysuj(wszystko){
+  function kalendarz(wszystko){
     const po=new Map(dni.map(d=>[d.iso,d]));
-    wszystko.forEach(a=>{const d=po.get(String(a.entryIntoForce||'').slice(0,10));if(d&&a.title&&!/^(obwieszczenie|ogłoszenie|komunikat)/i.test(a.type||a.title))d.akty.push(a);});
+    wszystko.forEach(a=>{const d=po.get(data(a));if(d&&a.title&&!pomocniczy(a))d.akty.push(a);});
     dni.forEach(d=>d.akty.sort((a,b)=>ustawa(b)-ustawa(a)||b.year-a.year||b.pos-a.pos));
-    const zAktami=dni.filter(d=>d.akty.length);
-    if(!zAktami.length)return false;
-    const top=zAktami.reduce((a,b)=>b.akty.length>a.akty.length?b:a);
-    $('os').innerHTML=dni.map(d=>'<button type="button"'+(d.n===1?' class="pierwszy"':'')+(d.akty.length?'':' disabled')+' aria-label="'+nazwa(d)+': '+(d.akty.length?akty(d.akty.length):'brak aktów')+'"><span class="stos">'+kwadraty(d)+'</span><span class="dz">'+d.n+'<small>'+(d.i===0?'dziś':d.n===1?KROTKO[d.m]:TYDZ[d.t])+'</small></span></button>').join('');
-    $('os').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pokaz([...$('os').children].indexOf(b));};
-    const wiersze=zAktami.slice(0,8);
-    $('wiersze').innerHTML=wiersze.map((d,i)=>'<li><button type="button" aria-expanded="false" aria-controls="pod-'+i+'"'+(d===top?' class="max"':'')+'><span>'+(d.i===0?'Dziś':d.i===1?'Jutro':nazwa(d))+'</span><span class="kw" aria-hidden="true">'+kwadraty(d)+'</span><span class="n">'+d.akty.length+'<span class="vh"> '+akty(d.akty.length).replace(/^\d+ /,'')+'</span></span></button><div class="pod" id="pod-'+i+'" hidden></div></li>').join('');
-    $('wiersze').onclick=e=>{const b=e.target.closest('button');if(!b)return;const li=b.parentElement,pod=li.lastElementChild,otw=pod.hidden;
-      if(otw&&!pod.innerHTML){const d=wiersze[[...$('wiersze').children].indexOf(li)];pod.innerHTML=lista(d)+wszystkie(d);}
-      pod.hidden=!otw;b.setAttribute('aria-expanded',otw);};
-    info.hidden=true; $('kal').hidden=false; sec.classList.remove('czeka');
-    uklad(); pokaz(top.i); addEventListener('resize',uklad);
+    const top=dni.reduce((a,b)=>b.akty.length>a.akty.length?b:a);
+    if(!top.akty.length)return false;
+    $('kal-t').innerHTML='<a href="'+APP+'/kalendarz/'+top.iso+'">'+naglowek(top)+'</a>';
+    os.innerHTML=dni.map(d=>'<button type="button"'+(d===top?' class="max"':'')+(d.akty.length?' aria-expanded="false" aria-controls="dnia"':' disabled')+'><span class="vh">'+d.n+' '+MIES[d.m]+': '+(d.akty.length?akty(d.akty.length):'brak aktów')+'</span><span class="stos">'+
+      d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+'></i>').join('')+'</span><span class="dz" aria-hidden="true">'+d.n+'<small>'+(d.i===0?'dziś':d.n===1?KROTKO[d.m]:TYDZ[d.t])+'</small></span></button>').join('');
+    os.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pokaz(b);};
+    uklad();addEventListener('resize',uklad);
     return true;
   }
-  const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),6000);
+  function termin(a){
+    const iso=data(a), [r,m,d]=iso.split('-').map(Number);
+    if(!iso)return '';
+    const kiedy=iso<=dzis?'już obowiązuje':iso===dzien(1)?'od jutra':'od '+d+' '+MIES[m-1]+(iso>dzien(180)?' '+r:'');
+    return kiedy+(/w [żz]ycie/i.test(a.comments||'')?'<small>część w innym terminie</small>':'');
+  }
+  const nowe=lista=>{$('akty').innerHTML=lista.filter(a=>a.title&&!pomocniczy(a)).sort((a,b)=>b.year-a.year||b.pos-a.pos).slice(0,6)
+    .map(a=>'<li><a href="'+link(a)+'"><span class="p">'+(+a.pos)+'</span><b class="tyt">'+esc(krotki(a.title))+'</b><span class="d">'+termin(a)+'</span></a></li>').join('');};
+
+  const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
     try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return (await r.json())[pole]||[];}finally{clearTimeout(t);}};
-  const od=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
-  info.textContent='Wczytuję daty…';
+  const sejm='https://api.sejm.gov.pl/eli/acts/search?publisher=DU&limit=500&zp='+location.host;
+  const swieze=pobierz(sejm+'&pubDateFrom='+dzien(-30),'items');
+  const blad=()=>{$('akty').style.minHeight=0;$('akty').innerHTML='<li>Nie udało się teraz wczytać listy. Spróbuj odświeżyć stronę.</li>';};
+  swieze.then(l=>l.length?nowe(l):blad(),blad);
   // Akty z bardzo długim vacatio legis (np. ustawa z 2023 r. obowiązująca od 2027 r.) wchodzą w życie zwykle
   // pierwszego dnia miesiąca, a lista nadchodzących sięga ok. 13 miesięcy wstecz – stąd osobne pytanie o ten dzień
-  const pierwszy=dni.find(d=>d.n===1), sejm='https://api.sejm.gov.pl/eli/acts/search?publisher=DU&limit=500&zp='+location.host;
-  Promise.allSettled([pobierz('https://ai.zmiennikprawny.pl/upcoming','acts'),
-    pobierz(sejm+'&pubDateFrom='+od,'items'),
-    pierwszy?pobierz(sejm+'&dateEffect='+pierwszy.iso,'items'):[]])
+  const pierwszy=dni.find(d=>d.n===1);
+  Promise.allSettled([pobierz('https://ai.zmiennikprawny.pl/upcoming','acts'),swieze,pierwszy?pobierz(sejm+'&dateEffect='+pierwszy.iso,'items'):[]])
   .then(w=>{
     const razem=new Map(w.flatMap(x=>x.status==='fulfilled'?x.value:[]).map(a=>[a.ELI,a]));
-    if(rysuj([...razem.values()]))return;
-    sec.classList.remove('czeka');
-    info.innerHTML='Nie udało się teraz wczytać dat. Pełna lista jest <a href="'+APP+'/kalendarz">na stronie kalendarza</a>.';
+    if(!kalendarz([...razem.values()]))document.querySelectorAll('.os-w,.leg').forEach(x=>x.hidden=true);
   });
 })();
 </script>

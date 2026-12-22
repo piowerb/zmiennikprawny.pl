@@ -44,7 +44,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
 .btn:hover{background:var(--green-hover)}
 main{padding:28px 0 64px}
-.kicker{color:var(--green);font-weight:700;font-size:17px;margin-bottom:8px}
 .doctabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e9efeb;margin-bottom:26px;max-width:440px}
 .doctabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;white-space:nowrap}
 .doctabs a:hover{color:var(--ink)}
@@ -65,15 +64,6 @@ p+p{margin-top:10px}
 ul,ol{padding-left:22px}
 li{margin:5px 0}
 li::marker{color:var(--green)}
-.box{background:var(--mint);border-radius:14px;padding:14px 18px;margin:14px 0}
-.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--white)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{background:#f1f5f2;font-weight:600}
-tr:last-child td{border-bottom:0}
-th+th,td+td{border-left:1px solid var(--line)}
-td:first-child{font-weight:600;color:var(--ink);background:#f6f9f7}
-tbody tr:hover td{background:#f6f9f7}
 footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);padding:30px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 .ft-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .ft-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
@@ -104,19 +94,6 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 .btn .short{display:none}
 @media (max-width:374px){.wrap{padding:0 16px}.brand{font-size:15.5px}.btn{padding:0 12px;font-size:13.5px}}
 @media (max-width:359px){.btn .long{display:none}.btn .short{display:inline}}
-/* Na telefonie tabela zamienia się w karty – nic nie przewija się w bok */
-@media (max-width:640px){
-  .tbl{border:0;background:none;overflow:visible}
-  table{min-width:0}
-  thead{display:none}
-  table,tbody,tr,td{display:block;width:100%}
-  tr{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px}
-  td{border-bottom:1px solid #e9efeb;padding:8px 0;border-left:0!important;background:none!important}
-  tr td:last-child{border-bottom:0}
-  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-  td:first-child{font-weight:700;font-size:16px}
-  td:first-child::before{display:none}
-}
 </style>
 </head>
 <body>

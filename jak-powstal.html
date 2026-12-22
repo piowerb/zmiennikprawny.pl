@@ -28,7 +28,6 @@
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
-.btn.big{min-height:48px;padding:0 22px;font-size:16px}
 section .btn{color:#fff}
 :root{--green:#005130;--green-hover:#003d24;--mint:#e6f4ed;--paper:#f6f9f7;--white:#fff;--ink:#0f1a14;--muted:#5b6660;--line:#e0e6e2;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,12 +46,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop
 .btn:hover{background:var(--green-hover)}
 main{padding:28px 0 64px}
 .kicker{color:var(--green);font-weight:700;font-size:17px;margin-bottom:8px}
-.doctabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e9efeb;margin-bottom:26px;max-width:440px}
-.doctabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;white-space:nowrap}
-.doctabs a:hover{color:var(--ink)}
-.doctabs a[aria-current="page"]{background:var(--white);color:var(--green);box-shadow:0 1px 3px rgba(15,26,20,.12)}
-.doctabs svg{width:16px;height:16px;flex:none}
-@media (max-width:360px){.doctabs a{font-size:13.5px;gap:5px;padding:0 6px}.doctabs svg{width:14px;height:14px}}
 h1{font-size:clamp(32px,5vw,44px);line-height:1.1;letter-spacing:-.015em;margin-bottom:14px}
 .lead{font-size:18px;color:var(--muted);margin-bottom:8px}
 .meta{font-size:14px;color:var(--muted);margin-bottom:34px}
@@ -71,14 +64,6 @@ li::marker{color:var(--green)}
 h3{font-size:19px;line-height:1.3;margin:22px 0 8px}
 sup.ref{font-size:.72em;line-height:0}sup.ref a{text-decoration:none}
 .przypisy{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.przypisy li{font-size:14px;overflow-wrap:anywhere}.przypisy li:target{background:var(--mint);border-radius:6px}
-.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--white)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{background:#f1f5f2;font-weight:600}
-tr:last-child td{border-bottom:0}
-th+th,td+td{border-left:1px solid var(--line)}
-td:first-child{font-weight:600;color:var(--ink);background:#f6f9f7}
-tbody tr:hover td{background:#f6f9f7}
 footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);padding:30px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 .ft-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .ft-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px}
@@ -109,19 +94,6 @@ footer{margin-top:8px;border-top:1px solid var(--line);background:var(--white);p
 .btn .short{display:none}
 @media (max-width:374px){.wrap{padding:0 16px}.brand{font-size:15.5px}.btn{padding:0 12px;font-size:13.5px}}
 @media (max-width:359px){.btn .long{display:none}.btn .short{display:inline}}
-/* Na telefonie tabela zamienia się w karty – nic nie przewija się w bok */
-@media (max-width:640px){
-  .tbl{border:0;background:none;overflow:visible}
-  table{min-width:0}
-  thead{display:none}
-  table,tbody,tr,td{display:block;width:100%}
-  tr{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px}
-  td{border-bottom:1px solid #e9efeb;padding:8px 0;border-left:0!important;background:none!important}
-  tr td:last-child{border-bottom:0}
-  td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-  td:first-child{font-weight:700;font-size:16px}
-  td:first-child::before{display:none}
-}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak powstał ZmiennikPrawny","inLanguage":"pl","datePublished":"2026-12-14","author":{"@type":"Person","name":"Piotr Werbowy","url":"https://www.linkedin.com/in/piotrwerbowy","alumniOf":[{"@type":"CollegeOrUniversity","name":"Uniwersytet Mikołaja Kopernika w Toruniu"},{"@type":"HighSchool","name":"Zespół Szkół Łączności im. Obrońców Poczty Polskiej w Gdańsku"}]},"publisher":{"@type":"Organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/"},"mainEntityOfPage":"https://zmiennikprawny.pl/jak-powstal","image":"https://zmiennikprawny.pl/og-image.png"}</script>
 </head>

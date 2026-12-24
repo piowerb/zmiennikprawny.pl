@@ -87,6 +87,7 @@ summary:hover{color:var(--green)}
 .toc a{display:block;padding:6px 0;color:var(--muted);text-decoration:none}
 .toc a:hover{color:var(--green);text-decoration:underline}
 .box{margin-top:24px;padding:20px 24px;border-radius:10px;background:var(--soft)}
+.dok .box+p{margin-top:24px}
 sup.ref{font-size:.72em;line-height:0}
 sup.ref a{text-decoration:none}
 .dok section .przypisy{margin-top:16px;font-size:15px;color:var(--muted);overflow-wrap:anywhere}

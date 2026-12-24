@@ -19,80 +19,33 @@
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zmiennikprawny.pl/og-image.png">
-<meta name="theme-color" content="#005130">
+<meta name="theme-color" content="#ffffff">
 <meta name="application-name" content="ZmiennikPrawny">
 <meta name="apple-mobile-web-app-title" content="ZmiennikPrawny">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
-section .btn{color:#fff}
-:root{--green:#005130;--green-hover:#003d24;--mint:#e6f4ed;--paper:#fff;--white:#fff;--ink:#0f1a14;--muted:#5b6660;--line:#e0e6e2;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-*{-webkit-tap-highlight-color:transparent}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--green)}
-:focus-visible{outline:3px solid #7fc7a4;outline-offset:2px;border-radius:6px}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.01em}
-.brand img{width:34px;height:34px;border-radius:10px;flex:none}
-.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
-.btn:hover{background:var(--green-hover)}
-main{padding:28px 0 64px}
-.kicker{color:var(--green);font-weight:700;font-size:17px;margin-bottom:8px}
-h1{font-size:clamp(32px,5vw,44px);line-height:1.1;letter-spacing:-.015em;margin-bottom:14px}
-.lead{font-size:18px;color:var(--muted);margin-bottom:8px}
-.meta{font-size:14px;color:var(--muted);margin-bottom:34px}
-.toc{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:36px;font-size:15px}
-.toc b{display:block;margin-bottom:6px}
-.toc ol{padding-left:20px;columns:2;column-gap:28px}
-@media (max-width:560px){.toc ol{columns:1}}
-section{margin-top:34px;scroll-margin-top:84px}
-h2{font-size:24px;line-height:1.25;margin-bottom:10px}
-p,li{font-size:16px}
-p+p{margin-top:10px}
-ul,ol{padding-left:22px}
-li{margin:5px 0}
-li::marker{color:var(--green)}
-.box{background:var(--mint);border-radius:14px;padding:14px 18px;margin:14px 0}
-h3{font-size:19px;line-height:1.3;margin:22px 0 8px}
-sup.ref{font-size:.72em;line-height:0}sup.ref a{text-decoration:none}
-.przypisy{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.przypisy li{font-size:14px;overflow-wrap:anywhere}.przypisy li:target{background:var(--mint);border-radius:6px}
-html{touch-action:pan-y;overscroll-behavior:none;overflow-x:clip}
-body{overflow-x:clip}
-footer{margin-top:8px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 64px;padding-top:28px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-footer p{max-width:520px;font-size:15px}
-footer p+p{margin-top:8px}
-footer b{color:var(--ink)}
-.linki{display:flex;gap:0 clamp(20px,8vw,48px)}
-.linki ul{list-style:none;padding:0}
-.linki li{margin:0 0 4px;font-size:15px}
-.linki a{color:inherit;text-decoration:none}
-.linki a:hover{text-decoration:underline}
-@media (max-width:430px){.brand{font-size:16.5px;gap:9px}.brand img{width:32px;height:32px}.btn{padding:0 14px;font-size:14px}}
-.btn .short{display:none}
-@media (max-width:374px){.wrap{padding:0 16px}.brand{font-size:15.5px}.btn{padding:0 12px;font-size:13.5px}}
-@media (max-width:359px){.btn .long{display:none}.btn .short{display:inline}}
-</style>
+<link rel="stylesheet" href="/styl.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jak powstał ZmiennikPrawny","inLanguage":"pl","datePublished":"2026-12-14","author":{"@type":"Person","name":"Piotr Werbowy","url":"https://www.linkedin.com/in/piotrwerbowy","alumniOf":[{"@type":"CollegeOrUniversity","name":"Uniwersytet Mikołaja Kopernika w Toruniu"},{"@type":"HighSchool","name":"Zespół Szkół Łączności im. Obrońców Poczty Polskiej w Gdańsku"}]},"publisher":{"@type":"Organization","name":"ZmiennikPrawny","url":"https://zmiennikprawny.pl/"},"mainEntityOfPage":"https://zmiennikprawny.pl/jak-powstal","image":"https://zmiennikprawny.pl/og-image.png"}</script>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="/"><img src="logo-128.webp" alt="" width="34" height="34"><span>ZmiennikPrawny</span></a>
-  <a class="btn" href="https://app.zmiennikprawny.pl/"><span class="long">Otwórz aplikację</span><span class="short">Aplikacja</span></a>
-</div></header>
-<main><div class="wrap">
-<p class="kicker">Case study</p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="32" height="32">ZmiennikPrawny</a>
+    <nav class="menu" aria-label="Główna nawigacja">
+      <a href="https://app.zmiennikprawny.pl/akty">Nowe akty</a>
+      <a href="https://app.zmiennikprawny.pl/kalendarz">Kalendarz</a>
+      <a href="https://app.zmiennikprawny.pl/projekty">Projekty<span>&nbsp;ustaw</span></a>
+      <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap dok">
+<div class="tresc">
 <h1>Jak powstał ZmiennikPrawny</h1>
 <p class="lead">Studiuję prawo na Uniwersytecie Mikołaja Kopernika w Toruniu, a wcześniej ukończyłem technikum w Zespole Szkół Łączności im. Obrońców Poczty Polskiej w Gdańsku, na kierunku technik informatyk. Mam zdaną kwalifikację EE.09: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych. ZmiennikPrawny zbudowałem sam: od pomysłu, przez kod i serwer, po regulamin i politykę prywatności. Opisuję tu, jaki problem rozwiązuje, jakie decyzje podjąłem i czego się przy tym nauczyłem.</p>
-<p class="meta">Piotr Werbowy · grudzień 2026</p>
+<p class="meta">Piotr Werbowy, grudzień 2026</p>
 <nav class="toc" aria-label="Spis treści"><b>Spis treści</b><ol>
 <li><a href="#problem">Problem</a></li><li><a href="#rozwiazanie">Rozwiązanie</a></li><li><a href="#prawo">Decyzje prawne</a></li><li><a href="#technika">Decyzje techniczne</a></li><li><a href="#nauka">Czego się nauczyłem</a></li><li><a href="#dalej">Co dalej</a></li></ol></nav>
 
@@ -151,7 +104,8 @@ footer b{color:var(--ink)}
 </ol>
 <div class="box">Masz pytanie, uwagę albo pomysł na współpracę? Napisz: <span class="mail">kontakt [at] zmiennikprawny.pl</span> albo znajdź mnie na <a href="https://www.linkedin.com/in/piotrwerbowy">LinkedInie</a>.</div>
 <p style="margin-top:22px"><a class="btn" href="https://app.zmiennikprawny.pl/">Otwórz aplikację</a></p></section>
-</div></main>
+</div>
+</main>
 <footer id="kontakt">
   <div class="wrap" data-nosnippet>
     <div>

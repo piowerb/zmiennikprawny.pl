@@ -6,7 +6,7 @@
 <title>ZmiennikPrawny – nowe ustawy z Dziennika Ustaw na bieżąco</title>
 <meta name="description" content="Nowe ustawy, rozporządzenia i nowelizacje z Dziennika Ustaw RP w jednym miejscu: daty wejścia w życie, powiadomienia i projekty ustaw. Za darmo, bez konta.">
 <link rel="canonical" href="https://zmiennikprawny.pl/">
-<meta name="theme-color" content="#005130">
+<meta name="theme-color" content="#ffffff">
 <meta name="application-name" content="ZmiennikPrawny">
 <meta name="apple-mobile-web-app-title" content="ZmiennikPrawny">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -37,188 +37,175 @@
 ]}
 </script>
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/styl.css">
 <style>
-@font-face{font-family:"Hanken Grotesk";src:url(/fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--green:#005130;--ink:#14211b;--muted:#4d5c54;--line:#dbe3de;--mint:#e6f4ed;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-/* Strona jest sztywna: przewija się tylko w pionie, bez przesuwania na boki i bez powiększania palcami */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y;overscroll-behavior:none;overflow-x:clip}
-body{font:17px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #7fc7a4;outline-offset:2px;border-radius:4px}
-.wrap{max-width:1128px;margin:0 auto;padding:0 24px}
-[hidden]{display:none!important}
-.os-w{min-height:165px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* nagłówek */
-header{padding-top:env(safe-area-inset-top)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:20px;text-decoration:none}
-.brand img{display:block;width:36px;height:36px;border-radius:10px}
-.menu{display:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--green);font:inherit;cursor:pointer}
-#menu{display:flex;gap:26px}
-#menu a{display:flex;align-items:center;min-height:44px;text-decoration:none}
-#menu a:hover{text-decoration:underline}
-
 /* wyszukiwarka */
-.hero{background:var(--green);color:#fff;padding:44px 0 30px}
-h1{font-weight:700;font-size:46px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.find{display:flex;gap:8px;margin-top:20px}
-.pole{position:relative;flex:1;min-width:0}
-.find input,.find button{height:56px;border:0;border-radius:8px;font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}
-.find input{display:block;width:100%;padding:0 18px;background:#fff;color:var(--ink)}
-.find input::placeholder{color:#69716d;opacity:1}
-.find button{flex:none;padding:0 30px;background:#bfe3d0;color:#00331e;font-weight:700;cursor:pointer}
-.find button:hover{background:#d6f0e3}
-.podp{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;list-style:none;padding:6px;border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 12px 32px -8px rgba(0,30,18,.45)}
-.podp li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:11px 12px;border-radius:5px;line-height:1.35;cursor:pointer}
+.hero{padding:72px 0 64px}
+h1{max-width:1000px;font-size:72px;line-height:1.04;letter-spacing:-.035em}
+.find{position:relative;display:flex;gap:6px;max-width:760px;margin-top:40px;padding:6px;border:1px solid #7b8a82;border-radius:16px;background:#fff;transition:border-color var(--ruch),box-shadow var(--ruch)}
+.find:hover{border-color:var(--ink)}
+.find:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--mint)}
+.find input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:19px;outline:none;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#69736d;opacity:1}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none}
+.find button{flex:none;padding:0 28px;border:0;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background var(--ruch),transform var(--ruch)}
+.find button:hover{background:var(--green-2)}
+.find button:active{transform:scale(.98)}
+.podp{position:absolute;z-index:20;top:calc(100% + 8px);left:-1px;right:-1px;padding:6px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 16px 40px -12px rgba(20,33,27,.28)}
+.podp li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 16px;border-radius:10px;line-height:1.35;cursor:pointer}
 .podp li span{flex:none;color:var(--muted);font-size:15px}
-.podp li[aria-selected=true]{background:var(--mint)}
+.podp li[aria-selected=true]{background:var(--soft)}
 .podp li.reszta{color:var(--green);font-weight:600}
-.eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:6px}
-.eg a{display:flex;align-items:center;min-height:44px;color:#fff}
+.eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:12px;color:var(--muted)}
+.eg a{display:flex;align-items:center;min-height:44px}
 
-/* kalendarz: jeden kwadrat to jeden akt */
-section h2{font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.01em}
-.kal{padding:28px 0 32px}
-.kal-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
-.kal-h>a{display:flex;align-items:center;min-height:44px}
-h2 a{color:inherit;text-decoration:none}
-h2 a:hover{text-decoration:underline}
-.kal-info{color:var(--muted)}
-.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));margin-top:4px}
-.os button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;padding:8px 0 6px;border-radius:6px 6px 0 0;background:none;color:inherit;font:inherit;cursor:pointer}
-.os button:disabled{cursor:default;color:var(--muted)}
-.os button:not(:disabled):hover,.os button[aria-expanded=true]{background:var(--mint)}
-.stos{height:110px;margin-bottom:7px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0)}
-.stos i{width:var(--k);height:var(--k);background:#69b08d}
-.stos i.u{background:var(--green)}
-.dz{align-self:stretch;border-top:1px solid var(--ink);padding-top:6px;font-size:15px;line-height:1.2}
+/* Tablica: wybrany dzień i wykres 28 dni. Jeden kwadrat to jeden akt. */
+.tablica{background:var(--green);color:#fff;padding:64px 0 40px}
+.tablica a{color:inherit}
+.tablica :focus-visible{outline-color:#fff}
+.gora{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 64px;align-items:start;min-height:288px}
+#kal-t{font-size:28px;line-height:1.25;letter-spacing:-.015em}
+#kal-t a{display:block;text-decoration:none}
+#kal-t a:hover .ile{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#kal-t .data{display:block;margin-bottom:12px;font-size:88px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.dnia li a{display:flex;gap:4px 24px;padding:14px 0;border-top:1px solid rgba(255,255,255,.22);line-height:1.4;text-decoration:none}
+.dnia li a:hover .tyt{text-decoration:underline}
+.dnia small{flex:none;width:88px;font-size:15px;line-height:1.6;color:var(--na-zieleni)}
+.dnia .cala{font-weight:600}
+.tyt{font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gora:has([hidden]){min-height:0}
+.zmiana{animation:zmiana .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes zmiana{from{opacity:0;transform:translateY(6px)}}
+.os{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));min-height:168px;margin-top:8px}
+.os>*{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;padding:8px 0 0;border:0;border-radius:10px 10px 0 0;background:none;color:var(--na-zieleni);font:inherit;transition:background var(--ruch)}
+.os button{color:#fff;cursor:pointer}
+.os button:hover{background:rgba(255,255,255,.08)}
+.os [aria-pressed=true]{background:rgba(255,255,255,.14)}
+.stos{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:1px;width:var(--w,0);height:112px;margin-bottom:8px}
+.stos i{width:var(--k);height:var(--k);background:var(--kwadrat)}
+.stos i.u{background:#fff}
+.dz{align-self:stretch;padding:8px 0 10px;border-top:1px solid rgba(255,255,255,.4);font-size:15px;line-height:1.25;text-align:center}
 .dz small{display:block;font-size:13px}
-.max .dz,.os button[aria-expanded=true] .dz{font-weight:700}
-.leg{margin-top:8px;font-size:15px;color:var(--muted)}
-.dnia{background:var(--mint);border-radius:0 0 8px 8px;padding:8px 20px 16px}
-.dnia h3{font-size:18px}
-.dnia ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 32px}
-.dnia li a{color:inherit;display:block;text-decoration:none;line-height:1.35}
-.dnia li a:hover b{text-decoration:underline}
-.dnia small{display:block;font-size:15px;color:var(--muted)}
-b.tyt{font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[aria-pressed=true] .dz{border-color:#fff;font-weight:600}
+.kraniec{display:none}
+.pod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;margin-top:16px;color:var(--na-zieleni);font-size:15px}
+.pod a{display:flex;align-items:center;min-height:44px;color:#fff}
 
-/* najnowsze akty i reszta serwisu */
-.dwie{display:flex;gap:72px;border-top:1px solid var(--ink);padding:32px 0 44px}
-.nowe{flex:1;min-width:0}
-.akty{list-style:none;margin:8px 0 6px;min-height:424px}
-.akty a{display:flex;gap:20px;padding:12px 10px;margin:0 -10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.akty a:hover{background:#eef4f0}
-.akty .p{flex:0 0 44px;color:var(--muted)}
-.akty b.tyt{flex:1;min-width:0}
-.akty .d{flex:0 0 165px;text-align:right;color:var(--muted);line-height:1.35;padding-top:2px}
-.akty .d small{display:block;font-size:14px}
-.wiecej{display:inline-flex;align-items:center;min-height:44px}
-.obok{flex:0 0 300px;padding-top:4px}
-.obok h3{font-size:19px;font-weight:700}
-.obok h3 a{display:inline-block;padding:4px 0}
-.obok p{margin-bottom:18px}
+/* sekcje: tytuł w lewej kolumnie, treść w prawej */
+.uklad{display:grid;grid-template-columns:var(--bok) minmax(0,1fr);gap:24px 64px;padding-top:88px}
+.uklad:last-child{padding-bottom:104px}
+.uklad h2{font-size:28px;line-height:1.2;letter-spacing:-.018em}
+.wiecej{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+.akty{min-height:470px}
+.akty a,.dalej h3 a{color:inherit;text-decoration:none}
+.akty a{display:flex;gap:4px 24px;margin:0 -16px;padding:16px;border-radius:10px;line-height:1.45;transition:background var(--ruch)}
+.akty li{border-top:1px solid var(--line)}
+.akty li:last-child{border-bottom:1px solid var(--line)}
+.akty .blad{padding:16px 0}
+.akty a:hover,.dalej li:hover{background:var(--soft)}
+.akty .d{flex:0 0 176px;font-weight:600}
+.akty .d.juz{font-weight:400;color:var(--muted)}
+.akty .d small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--muted)}
+.akty .tyt{flex:1;-webkit-line-clamp:3}
+.akty .p{flex:0 0 72px;padding-top:2px;text-align:right;font-size:15px;color:var(--muted)}
+.dalej li{position:relative;display:flex;align-items:baseline;gap:4px 24px;margin:0 -16px;padding:18px 48px 18px 16px;border-radius:10px;transition:background var(--ruch)}
+.dalej li::before{content:"";position:absolute;top:0;left:16px;right:16px;border-top:1px solid var(--line)}
+.dalej li::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform var(--ruch)}
+.dalej li:hover::after{transform:translateX(3px) rotate(45deg)}
+.dalej h3{flex:0 0 232px;font-size:17px}
+.dalej h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:10px}
+.dalej h3 a:focus-visible{outline:none}
+.dalej h3 a:focus-visible::after{outline:3px solid var(--green);outline-offset:-3px}
+.dalej p{color:var(--muted)}
 
 /* pytania */
-#faq{border-top:1px solid var(--ink);padding:30px 0 52px}
-.kafle{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 14px}
-.kafle div{border:1px solid #b9c9c0;border-radius:8px;padding:18px 20px}
-.kafle h3{font-size:19px;line-height:1.3;margin-bottom:4px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style-position:outside;margin-left:20px;padding:13px 0;font-weight:600;cursor:pointer}
-summary::marker{color:var(--green)}
-.instr{padding:4px 0 20px}
-.tel{display:inline-flex;border:1px solid var(--green);border-radius:8px;overflow:hidden}
-.tel button{min-height:44px;padding:0 22px;border:0;background:#fff;color:var(--green);font:inherit;cursor:pointer}
-.tel button[aria-pressed=true]{background:var(--green);color:#fff;font-weight:700}
-.kroki{list-style:none;counter-reset:k;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:18px 0 14px}
-.kroki svg{display:block;width:100%;height:auto;border-radius:8px;background:var(--mint)}
-.kroki p{position:relative;padding-left:24px;margin-top:10px;line-height:1.4}
-.kroki p::before{counter-increment:k;content:counter(k) ".";position:absolute;left:0;font-weight:700;color:var(--green)}
+.pyt{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;margin-bottom:40px}
+.pyt h3{margin-bottom:4px;font-size:17px}
+.pyt p{color:var(--muted)}
+.instr{padding:4px 0 28px}
+.tel{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:#e8edea}
+.tel button{min-height:44px;min-width:104px;padding:0 20px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:background var(--ruch)}
+.tel button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(20,33,27,.18)}
+.kroki{counter-reset:k;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:24px 0 16px}
+.kroki svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--soft)}
+.kroki p{position:relative;padding-left:22px;margin-top:12px;font-size:15px;line-height:1.45}
+.kroki p::before{counter-increment:k;content:counter(k) ".";position:absolute;left:0;font-weight:600}
 .kroki text{font-size:12.5px;font-weight:600;fill:#fff}
 .kroki text.gr{fill:var(--ink)}
 .kroki text.ma{font-size:10.8px}
 .ob{fill:#fff;stroke:var(--ink);stroke-width:2.5}
 .sz,.sza,.li,.pl,.zi{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.sz{stroke:#dbe3de;stroke-width:6}
+.sz{stroke:#dfe5e1;stroke-width:6}
 .sza{stroke:#93a69b;stroke-width:3}
-.li{stroke:#dbe3de;stroke-width:2}
-.szp{fill:#dbe3de}
+.li{stroke:#dfe5e1;stroke-width:2}
+.szp{fill:#dfe5e1}
 .tl{fill:var(--green)}
 .zi{stroke:#fff;stroke-width:3}
 .zp{fill:#fff}
-rect.zp{fill:#69b08d}
+rect.zp{fill:var(--kwadrat)}
 .pl{stroke:#fff;stroke-width:3}
 .gr+.pl{stroke:var(--green)}
-dl{max-width:720px;margin:2px 0 18px 20px}
-dt{font-weight:600;margin-top:12px}
+dl{padding-bottom:28px}
+dt{margin-top:20px;font-weight:600}
+dt:first-child{margin-top:0}
+dd{max-width:680px;color:var(--muted)}
 
-footer{border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 64px;padding-top:28px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-footer p{max-width:520px}
-footer p+p{margin-top:8px}
-footer b{color:var(--ink)}
-.linki{display:flex;gap:0 clamp(20px,8vw,48px)}
-.linki ul{list-style:none;padding:0}
-.linki li{margin:0 0 4px}
-.linki a{color:inherit;text-decoration:none}
-.linki a:hover{text-decoration:underline}
-
-@media (max-width:899px){
-  .os-w,.leg{display:none}
-  .kal{padding:18px 0 20px}
-  #kal-t{font-size:20px}
-  .kal h2 a{color:var(--green);text-decoration:underline}
-  .dwie{flex-direction:column;gap:24px;padding:24px 0 20px}
-  .obok{flex:none}
+@media (max-width:999px){
+  .hero{padding:48px 0}
+  h1{font-size:clamp(36px,9.6vw,60px)}
+  /* Wykres stoi zaraz pod datą, a lista pod nim: gdy zmienia się dzień, wykres nie ucieka spod palca */
+  .tablica .wrap{display:flex;flex-direction:column}
+  .gora{display:contents}
+  .dnia,.pod{order:1}
+  #kal-t .data{font-size:clamp(44px,15vw,88px)}
+  .dnia{min-height:288px;margin-top:28px}
+  .uklad{grid-template-columns:1fr;gap:16px;padding-top:64px}
+  .uklad:last-child{padding-bottom:72px}
+  .wiecej{margin-top:0}
 }
-@media (max-width:640px){
-  .kafle{grid-template-columns:1fr;gap:10px}
-  .kafle div{padding:14px 16px}
-  .kroki{grid-template-columns:1fr 1fr;gap:18px 14px}
-  .wrap{padding:0 18px}
-  .brand{font-size:19px}
-  .js .menu{display:block}
-  #menu{flex-basis:100%;flex-wrap:wrap;gap:0 22px}
-  .js #menu:not(.otwarte){display:none}
-  .js #menu{flex-direction:column}
-  .hero{padding:24px 0 14px}
-  h1{font-size:30px;line-height:1.12;letter-spacing:-.015em}
-  .find{margin-top:16px}
-  .find input,.find button{height:52px;font-size:17px}
-  .find input{padding:0 14px}
+@media (max-width:699px){
+  .hero{padding:24px 0 32px}
+  h1{letter-spacing:-.03em}
+  .find{margin-top:24px}
+  .find input{height:48px;padding:0 10px 0 12px;font-size:17px}
   .find button{padding:0 18px}
-  .podp{right:auto;width:calc(100vw - 36px)}
+  .podp li{padding:12px}
   .podp li span{display:none}
-  section h2:not(#kal-t){font-size:22px}
-  .akty{min-height:520px}
-  .akty a{flex-wrap:wrap;gap:0 6px;padding:11px 0;margin:0}
-  .akty b.tyt{order:-1;flex:0 0 100%}
-  .akty .p{flex:none;font-size:15px}
-  .akty .p::before{content:"poz. "}
-  .akty .p::after{content:","}
-  .akty .d{flex:1;text-align:left;font-size:15px;padding:0}
-  .akty .d small{display:inline;font-size:15px}
-  .akty .d small::before{content:", "}
+  .eg{gap:0 14px;margin-top:4px;font-size:15px}
+  .tablica{padding:40px 0 24px}
+  #kal-t{font-size:21px}
+  #kal-t .data{margin-bottom:8px}
+  .dnia li a{flex-direction:column}
+  .dnia small{width:auto;line-height:1.4}
+  /* Na wąskim ekranie dzień wybiera się dotknięciem albo przesunięciem palca po wykresie */
+  .os{min-height:142px;margin-top:12px}
+  .os>*{border-radius:4px 4px 0 0}
+  .dz{height:0;padding:0;overflow:hidden}
+  [aria-pressed=true] .dz{border-top-width:3px;margin-top:-2px}
+  .stos{margin-bottom:6px}
+  .kraniec{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;color:var(--na-zieleni)}
+  .akty{min-height:560px}
+  .akty a{flex-wrap:wrap;gap:2px 0;padding:14px 16px}
+  .akty .tyt{order:-1;flex:0 0 100%}
+  .akty .d,.akty .p{flex:none;padding:0;font-size:15px}
+  .akty .d small{display:none}
+  .akty .p::before{content:",\00a0"}
+  .dalej li{flex-direction:column;padding:16px 48px 16px 16px}
+  .dalej h3{flex:none}
+  .pyt{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
+  .kroki{grid-template-columns:1fr 1fr;gap:24px 16px}
 }
-@media (max-width:360px){h1{font-size:27px}.wrap{padding:0 16px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="36" height="36">ZmiennikPrawny</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Główna nawigacja">
+    <a class="brand" href="/"><img src="/logo-128.webp" alt="" width="32" height="32">ZmiennikPrawny</a>
+    <nav class="menu" aria-label="Główna nawigacja">
       <a href="https://app.zmiennikprawny.pl/akty">Nowe akty</a>
       <a href="https://app.zmiennikprawny.pl/kalendarz">Kalendarz</a>
-      <a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a>
+      <a href="https://app.zmiennikprawny.pl/projekty">Projekty<span>&nbsp;ustaw</span></a>
       <a href="https://app.zmiennikprawny.pl/egzamin">Egzamin</a>
     </nav>
   </div>
@@ -227,15 +214,13 @@ footer b{color:var(--ink)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Wyszukaj ustawę i&nbsp;sprawdź, od kiedy obowiązuje</h1>
+      <h1>Wyszukaj ustawę i&nbsp;sprawdź, od&nbsp;kiedy obowiązuje</h1>
       <!-- Bez JavaScriptu formularz otwiera aplikację z ?q=…; z JavaScriptem fraza idzie po #, więc nie trafia na serwer -->
       <form class="find" id="szukaj" action="https://app.zmiennikprawny.pl/" method="get" role="search">
-        <div class="pole">
-          <label class="vh" for="q">Tytuł, temat albo numer aktu</label>
-          <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer">
-          <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
-        </div>
+        <label class="vh" for="q">Tytuł, temat albo numer aktu</label>
+        <input id="q" name="q" type="search" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Tytuł, temat albo numer">
         <button type="submit">Szukaj</button>
+        <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
       </form>
       <div class="eg">Na przykład
         <a href="https://app.zmiennikprawny.pl/#/szukaj/KSH">KSH</a>
@@ -245,40 +230,46 @@ footer b{color:var(--ink)}
     </div>
   </section>
 
-  <div class="wrap">
-    <section class="kal" id="kalendarz" aria-labelledby="kal-t">
-      <div class="kal-h">
+  <section class="tablica" id="kalendarz" aria-labelledby="kal-t">
+    <div class="wrap">
+      <div class="gora">
         <h2 id="kal-t"><a href="https://app.zmiennikprawny.pl/kalendarz">Co wkrótce wchodzi w&nbsp;życie</a></h2>
-        <a href="https://app.zmiennikprawny.pl/kalendarz">Dodaj daty do kalendarza</a>
+        <ul class="dnia" id="dnia"></ul>
       </div>
       <div class="os-w">
-        <div class="os" id="os"></div>
-        <div class="dnia" id="dnia" aria-live="polite" hidden></div>
+        <div class="os" id="os" role="group" aria-label="Najbliższe 28 dni"></div>
+        <p class="kraniec" id="kraniec" aria-hidden="true"></p>
       </div>
-      <p class="leg">Jeden kwadrat to jeden akt. Ciemne to ustawy, jasne to rozporządzenia. Kliknij dzień, żeby zobaczyć listę.</p>
+      <div class="pod">
+        <p class="leg">Jeden kwadrat to jeden akt. Białe to ustawy, jasnozielone to rozporządzenia. Wybierz dzień, żeby zobaczyć listę.</p>
+        <a href="https://app.zmiennikprawny.pl/kalendarz">Dodaj daty do kalendarza</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="uklad" aria-labelledby="nowe-t">
+      <div>
+        <h2 id="nowe-t">Ostatnio ogłoszone</h2>
+        <a class="wiecej" href="https://app.zmiennikprawny.pl/akty">Wszystkie nowe akty</a>
+      </div>
+      <ul class="akty" id="akty"></ul>
     </section>
 
-    <div class="dwie">
-      <section class="nowe" aria-labelledby="nowe-t">
-        <h2 id="nowe-t">Ostatnio ogłoszone</h2>
-        <ul class="akty" id="akty"></ul>
-        <a class="wiecej" href="https://app.zmiennikprawny.pl/akty">Wszystkie nowe akty</a>
-      </section>
-      <section class="obok" aria-label="Pozostałe funkcje">
-        <h3><a href="https://app.zmiennikprawny.pl/#/obserwowane">Powiadomienia</a></h3>
-        <p>Wybierz temat, np. podatki. Telefon da znać, gdy pojawi się nowy akt.</p>
-        <h3><a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a></h3>
-        <p>Co jest w&nbsp;Sejmie, w&nbsp;Senacie i&nbsp;u&nbsp;Prezydenta.</p>
-        <h3><a href="https://app.zmiennikprawny.pl/egzamin">Egzamin na aplikację</a></h3>
-        <p>Oficjalne pytania z&nbsp;odpowiedzią i&nbsp;podstawą prawną.</p>
-        <h3><a href="https://app.zmiennikprawny.pl/vacatio-legis">Monitor vacatio legis</a></h3>
-        <p>Ile czasu dają nowe przepisy, zanim zaczną obowiązywać.</p>
-      </section>
-    </div>
+    <section class="uklad" aria-labelledby="app-t">
+      <h2 id="app-t">W&nbsp;aplikacji</h2>
+      <ul class="dalej">
+        <li><h3><a href="https://app.zmiennikprawny.pl/#/obserwowane">Powiadomienia</a></h3><p>Wybierz temat, np. podatki. Telefon da znać, gdy pojawi się nowy akt.</p></li>
+        <li><h3><a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a></h3><p>Co jest w&nbsp;Sejmie, w&nbsp;Senacie i&nbsp;u&nbsp;Prezydenta.</p></li>
+        <li><h3><a href="https://app.zmiennikprawny.pl/egzamin">Egzamin na aplikację</a></h3><p>Oficjalne pytania z&nbsp;odpowiedzią i&nbsp;podstawą prawną.</p></li>
+        <li><h3><a href="https://app.zmiennikprawny.pl/vacatio-legis">Monitor vacatio legis</a></h3><p>Ile czasu dają nowe przepisy, zanim zaczną obowiązywać.</p></li>
+      </ul>
+    </section>
 
-    <section id="faq" aria-labelledby="faq-t">
+    <section class="uklad" id="faq" aria-labelledby="faq-t">
       <h2 id="faq-t">Pytania</h2>
-      <div class="kafle">
+      <div>
+      <div class="pyt">
         <div><h3>Czy to oficjalny serwis?</h3><p>Nie. Jest niezależny, a dane pochodzą z&nbsp;API Sejmu.</p></div>
         <div><h3>Ile to kosztuje?</h3><p>Nic. Nie trzeba też zakładać konta.</p></div>
         <div><h3>Czy AI się nie myli?</h3><p>Może się mylić, dlatego przy zmianach jest numer przepisu, a&nbsp;obok link do oficjalnego tekstu.</p></div>
@@ -300,6 +291,7 @@ footer b{color:var(--ink)}
           <dt>Skąd nazwa ZmiennikPrawny?</dt><dd>Pokazuje zmiany w prawie i zastępuje Cię w przeglądaniu Dziennika Ustaw, jak zmiennik na dyżurze.</dd>
         </dl>
       </details>
+      </div>
     </section>
   </div>
 </main>
@@ -328,7 +320,6 @@ footer b{color:var(--ink)}
 <script>
 // iPhone nie zawsze słucha „touch-action”, więc gest powiększania blokujemy też tutaj
 document.addEventListener('gesturestart',e=>e.preventDefault());
-document.querySelector('.menu').onclick=e=>e.target.setAttribute('aria-expanded',document.getElementById('menu').classList.toggle('otwarte'));
 // Adres e-mail składany dopiero w przeglądarce – boty czytające sam kod HTML go nie zobaczą.
 (()=>{const m=document.getElementById('mail');if(!m)return;const e=['kontakt',['zmiennikprawny','pl'].join('.')].join('\x40');const a=document.createElement('a');a.href='mai'+'lto:'+e;a.textContent=e;m.replaceWith(a);})();
 const APP='https://app.zmiennikprawny.pl';
@@ -389,7 +380,7 @@ const APP='https://app.zmiennikprawny.pl';
 })();
 // Kalendarz (28 dni) i najnowsze akty: lista nadchodzących z usługi ZmiennikaPrawnego + świeżo ogłoszone z API Sejmu
 (()=>{
-  const $=id=>document.getElementById(id), os=$('os'), panel=$('dnia'), DNI=28;
+  const $=id=>document.getElementById(id), os=$('os'), tytul=$('kal-t'), panel=$('dnia'), DNI=28;
   const MIES=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
   const KROTKO=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'], TYDZ=['nd','pn','wt','śr','cz','pt','sb'];
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -406,33 +397,45 @@ const APP='https://app.zmiennikprawny.pl';
   const dzis=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
   const dni=Array.from({length:DNI},(_,i)=>{const d=new Date(dzien(i)+'T12:00:00Z');
     return {iso:dzien(i),n:d.getUTCDate(),m:d.getUTCMonth(),t:d.getUTCDay(),i,akty:[]};});
-  const naglowek=d=>(d.i===0?'Dziś':d.i===1?'Jutro':d.n+' '+MIES[d.m])+(kilka(d.akty.length)?' wchodzą':' wchodzi')+' w\u00a0życie '+akty(d.akty.length);
+  const nazwaDnia=d=>d.i===0?'Dziś':d.i===1?'Jutro':d.n+' '+MIES[d.m];
+  const wchodzi=n=>(kilka(n)?'wchodzą':'wchodzi')+' w\u00a0życie '+akty(n).replace(' ','\u00a0');
 
   function uklad(){ // wielkość kwadratów dopasowana do szerokości kolumny i najwyższego słupka
     const w=os.clientWidth/DNI-3, max=Math.max(...dni.map(d=>d.akty.length));
     if(w<=0)return;
-    let k=5.5, kol=1;
-    for(;k>=2;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=110)break;}
+    let k=6, kol=1;
+    for(;k>=1.5;k-=.5){kol=Math.max(1,Math.floor((w+1)/(k+1)));if(Math.ceil(max/kol)*(k+1)<=112)break;}
     dni.forEach(d=>{const s=os.children[d.i].querySelector('.stos');s.style.setProperty('--k',k+'px');s.style.setProperty('--w',(Math.min(kol,Math.max(1,d.akty.length))*(k+1)-1+.3)+'px');});
   }
-  function pokaz(b){
-    const otw=b.getAttribute('aria-expanded')!=='true', d=dni[[...os.children].indexOf(b)];
-    os.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded',false));
-    b.setAttribute('aria-expanded',otw);panel.hidden=!otw;
-    if(otw)panel.innerHTML='<div class="kal-h"><h3>'+naglowek(d)+'</h3><a href="'+APP+'/kalendarz/'+d.iso+'">Cała lista</a></div><ul>'+
-      d.akty.slice(0,3).map(a=>'<li><a href="'+link(a)+'"><small>Dz.U. '+(+a.year)+' poz. '+(+a.pos)+'</small><b class="tyt">'+esc(krotki(a.title))+'</b></a></li>').join('')+'</ul>';
+  // Tablica pokazuje zawsze jeden dzień: na początku ten, w którym zmienia się najwięcej, potem wybrany na wykresie
+  let wybrany=null;
+  function pokaz(d,ruch=true){
+    if(d===wybrany)return;
+    wybrany=d;
+    const adres=APP+'/kalendarz/'+d.iso, klasa=ruch?' class="zmiana"':'';
+    dni.forEach(x=>{if(x.akty.length)os.children[x.i].setAttribute('aria-pressed',x===d);});
+    tytul.innerHTML='<a href="'+adres+'"'+klasa+'><span class="data">'+nazwaDnia(d)+'</span> <span class="ile">'+wchodzi(d.akty.length)+'</span></a>';
+    panel.innerHTML=d.akty.slice(0,3).map(a=>'<li'+klasa+'><a href="'+link(a)+'"><small>'+(+a.year===+dzis.slice(0,4)?'':(+a.year)+' ')+'poz. '+(+a.pos)+'</small><b class="tyt">'+esc(krotki(a.title))+'</b></a></li>').join('')+
+      (d.akty.length>3?'<li'+klasa+'><a class="cala" href="'+adres+'">Cała lista</a></li>':'');
   }
   function kalendarz(wszystko){
     const po=new Map(dni.map(d=>[d.iso,d]));
     wszystko.forEach(a=>{const d=po.get(data(a));if(d&&a.title&&!pomocniczy(a))d.akty.push(a);});
     dni.forEach(d=>d.akty.sort((a,b)=>ustawa(b)-ustawa(a)||b.year-a.year||b.pos-a.pos));
-    const top=dni.reduce((a,b)=>b.akty.length>a.akty.length?b:a);
-    if(!top.akty.length)return false;
-    $('kal-t').innerHTML='<a href="'+APP+'/kalendarz/'+top.iso+'">'+naglowek(top)+'</a>';
-    os.innerHTML=dni.map(d=>'<button type="button"'+(d===top?' class="max"':'')+(d.akty.length?' aria-expanded="false" aria-controls="dnia"':' disabled')+'><span class="vh">'+d.n+' '+MIES[d.m]+': '+(d.akty.length?akty(d.akty.length):'brak aktów')+'</span><span class="stos">'+
-      d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+'></i>').join('')+'</span><span class="dz" aria-hidden="true">'+d.n+'<small>'+(d.i===0?'dziś':d.n===1?KROTKO[d.m]:TYDZ[d.t])+'</small></span></button>').join('');
-    os.onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pokaz(b);};
+    const pelne=dni.filter(d=>d.akty.length);
+    if(!pelne.length)return false;
+    os.innerHTML=dni.map(d=>{const el=d.akty.length?'button':'div';
+      return '<'+el+(d.akty.length?' type="button" aria-pressed="false"><span class="vh">'+d.n+' '+MIES[d.m]+', '+akty(d.akty.length)+'</span':' aria-hidden="true"')+'><span class="stos">'+
+        d.akty.map(a=>'<i'+(ustawa(a)?' class="u"':'')+'></i>').join('')+'</span><span class="dz" aria-hidden="true">'+d.n+'<small>'+(d.i===0?'dziś':d.n===1?KROTKO[d.m]:TYDZ[d.t])+'</small></span></'+el+'>';}).join('');
+    const koniec=dni[DNI-1];
+    $('kraniec').innerHTML='<span>dziś</span><span>'+koniec.n+' '+MIES[koniec.m]+'</span>';
     uklad();addEventListener('resize',uklad);
+    pokaz(pelne.reduce((a,b)=>b.akty.length>a.akty.length?b:a),false);
+    // Dotknięcie obok słupka i przesunięcie palca wybierają najbliższy dzień, w którym coś się zmienia
+    const najblizszy=x=>{const r=os.getBoundingClientRect(), i=(x-r.left)/r.width*DNI-.5;return pelne.reduce((a,b)=>Math.abs(b.i-i)<Math.abs(a.i-i)?b:a);};
+    os.addEventListener('click',e=>{const b=e.target.closest('button');pokaz(e.detail===0&&b?dni[[...os.children].indexOf(b)]:najblizszy(e.clientX));});
+    os.addEventListener('pointermove',e=>{if(e.pointerType==='touch')pokaz(najblizszy(e.clientX),false);});
+    tytul.setAttribute('aria-live','polite');
     return true;
   }
   function termin(a){
@@ -442,13 +445,13 @@ const APP='https://app.zmiennikprawny.pl';
     return kiedy+(/w [żz]ycie/i.test(a.comments||'')?'<small>część w innym terminie</small>':'');
   }
   const nowe=lista=>{$('akty').innerHTML=lista.filter(a=>a.title&&!pomocniczy(a)).sort((a,b)=>b.year-a.year||b.pos-a.pos).slice(0,6)
-    .map(a=>'<li><a href="'+link(a)+'"><span class="p">'+(+a.pos)+'</span><b class="tyt">'+esc(krotki(a.title))+'</b><span class="d">'+termin(a)+'</span></a></li>').join('');};
+    .map(a=>'<li><a href="'+link(a)+'"><span class="d'+(data(a)<=dzis?' juz':'')+'">'+termin(a)+'</span><b class="tyt">'+esc(krotki(a.title))+'</b><span class="p">poz. '+(+a.pos)+'</span></a></li>').join('');};
 
   const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
     try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return (await r.json())[pole]||[];}finally{clearTimeout(t);}};
   const sejm='https://api.sejm.gov.pl/eli/acts/search?publisher=DU&limit=500&zp='+location.host;
   const swieze=pobierz(sejm+'&pubDateFrom='+dzien(-30),'items');
-  const blad=()=>{$('akty').style.minHeight=0;$('akty').innerHTML='<li>Nie udało się teraz wczytać listy. Spróbuj odświeżyć stronę.</li>';};
+  const blad=()=>{$('akty').style.minHeight=0;$('akty').innerHTML='<li class="blad">Nie udało się teraz wczytać listy. Spróbuj odświeżyć stronę.</li>';};
   swieze.then(l=>l.length?nowe(l):blad(),blad);
   // Akty z bardzo długim vacatio legis (np. ustawa z 2023 r. obowiązująca od 2027 r.) wchodzą w życie zwykle
   // pierwszego dnia miesiąca, a lista nadchodzących sięga ok. 13 miesięcy wstecz – stąd osobne pytanie o ten dzień
@@ -456,7 +459,7 @@ const APP='https://app.zmiennikprawny.pl';
   Promise.allSettled([pobierz('https://ai.zmiennikprawny.pl/upcoming','acts'),swieze,pierwszy?pobierz(sejm+'&dateEffect='+pierwszy.iso,'items'):[]])
   .then(w=>{
     const razem=new Map(w.flatMap(x=>x.status==='fulfilled'?x.value:[]).map(a=>[a.ELI,a]));
-    if(!kalendarz([...razem.values()]))document.querySelectorAll('.os-w,.leg').forEach(x=>x.hidden=true);
+    if(!kalendarz([...razem.values()]))document.querySelectorAll('.os-w,.leg,.dnia').forEach(x=>x.hidden=true);
   });
 
   // Instrukcja powiadomień: iPhone albo Android

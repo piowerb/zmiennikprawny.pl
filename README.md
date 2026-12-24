@@ -46,24 +46,39 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 ## ℹ️ Co jest na stronie
 
 - **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`. Podczas pisania pojawiają się podpowiedzi z krótkiej listy popularnych ustaw (także po skrótach, np. „KC”, „VAT”); lista jest w kodzie strony, więc samo pisanie niczego nie wysyła
-- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt, a kliknięcie dnia otwiera podgląd pierwszych aktów z linkiem do pełnej listy. Na telefonie zamiast wykresu jest link do dnia, w którym zmienia się najwięcej
+- **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt. Duża data pokazuje dzień, w którym zmienia się najwięcej, a wybranie innego dnia (kliknięcie, klawiatura albo przesunięcie palca po wykresie) zmienia datę i listę pierwszych aktów
 - **Ostatnio ogłoszone** – sześć najnowszych ustaw i rozporządzeń ze skróconym tytułem i datą, od której obowiązują
-- **Najczęstsze pytania** – także w danych strukturalnych
+- **Pytania** – krótkie odpowiedzi i obrazkowa instrukcja włączenia powiadomień na iPhonie i Androidzie; także w danych strukturalnych
 - **Bez ręcznej aktualizacji** – daty, liczby i listy strona pobiera przy każdym otwarciu
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)
 - **SEO** – dane strukturalne (WebSite, Organization, WebApplication, FAQPage), Open Graph, `sitemap.xml`, `robots.txt`
-- **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, z przełącznikiem pokazującym, na której stronie jesteś
-- **Stopka** – czym jest serwis, skąd są dane i co jest wiążące, do tego autor, kontakt, dokumenty, GitHub i LinkedIn
+- **Dokumenty** – [polityka prywatności](https://zmiennikprawny.pl/prywatnosc) i [regulamin](https://zmiennikprawny.pl/regulamin) w tym samym wyglądzie co strona główna, na komputerze ze spisem treści obok tekstu
+- **Stopka** – czym jest serwis, skąd są dane i co jest wiążące, do tego kontakt, dokumenty, GitHub i LinkedIn
 - **Sztywny układ** – strona przewija się tylko w pionie, bez przesuwania na boki i powiększania palcami; tekst można powiększyć w ustawieniach przeglądarki
 - **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 
+## 🎨 System projektowy
+
+Strona, aplikacja i publiczne strony aktów mają jeden wygląd. Reguły są w pliku `styl.css`, a style samej strony głównej w `index.html`.
+
+| Element | Zasada |
+|---|---|
+| Kolor | biel, atrament `#14211b`, jedna szarość `#55635b`, jedna linia `#dfe5e1`, jedna zieleń `#005130`; czerwień tylko dla błędu i weta |
+| Zielona powierzchnia | zawsze mówi, kiedy coś wchodzi w życie; nie służy do ozdoby |
+| Pismo | na urządzeniach Apple systemowe (San Francisco), wszędzie indziej Hanken Grotesk; tekst 17 px, podpisy 15 px, tytuły 21–72 px |
+| Odstępy | wielokrotności 4 px, treść najwyżej 1160 px szerokości |
+| Listy | linie i typografia zamiast kart i cieni; dzień po lewej, akty po prawej |
+| Zaokrąglenia | 10 px na tym, co można kliknąć, 16 px na tablicy z datą |
+| Ruch | 0,18–0,28 s, tylko w odpowiedzi na działanie; wyłącza się przy ustawieniu „ogranicz ruch” |
+| Dostępność | kontrast co najmniej 4,5:1, widoczny fokus, przyciski główne co najmniej 44 px, obsługa klawiaturą |
+
 ## 🛠 Technologia
 
 | Element | Rozwiązanie |
 |---|---|
-| Strona | statyczne pliki HTML (`index.html`, `prywatnosc.html`, `regulamin.html`) z wbudowanym CSS i JS |
+| Strona | statyczne pliki HTML ze wspólnym arkuszem `styl.css`, bez budowania |
 | Biblioteki | brak – czysty HTML, CSS i JavaScript |
 | Czcionka | Hanken Grotesk (licencja SIL OFL) z własnego serwera, 22 KB – bez Google Fonts, więc bez przesyłania danych do Google |
 | Statystyki | Cloudflare Web Analytics (bez ciasteczek) |
@@ -74,6 +89,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 
 ```
 index.html            strona główna
+styl.css              wspólny system projektowy strony i dokumentów
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
 regulamin-2026-12-11.html  poprzednia wersja regulaminu (archiwum, noindex)

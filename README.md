@@ -98,7 +98,7 @@ jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)
 fonts/                czcionka Hanken Grotesk (tylko potrzebne znaki) i jej licencja
 logo.png              logo (pełny rozmiar, m.in. do danych strukturalnych)
-logo-128.webp         lekka wersja logo w nagłówku (4 KB zamiast 23 KB)
+logo-96.webp         lekka wersja logo w nagłówku
 favicon.ico           ikona karty przeglądarki
 favicon-48.png        ikona karty przeglądarki (PNG)
 apple-touch-icon.png  ikona na ekran główny iPhone'a

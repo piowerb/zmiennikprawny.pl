@@ -27,8 +27,8 @@ ul,ol{list-style:none}
 /* nagłówek */
 header{padding-top:env(safe-area-inset-top)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;min-height:64px;color:var(--ink);font-weight:600;letter-spacing:-.01em;text-decoration:none}
-.brand img{display:block;width:32px;height:32px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:12px;min-height:76px;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:-.015em;text-decoration:none}
+.brand img{display:block;width:44px;height:44px;border-radius:11px}
 .menu{display:flex;gap:32px}
 .menu a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none;transition:color var(--ruch)}
 .menu a:hover{color:var(--green);text-decoration:underline}
@@ -115,8 +115,8 @@ td:first-child{font-weight:600}
 }
 @media (max-width:699px){
   .wrap{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-  .brand{min-height:52px}
-  .brand img{width:30px;height:30px}
+  .brand{min-height:60px;font-size:19px}
+  .brand img{width:40px;height:40px;border-radius:10px}
   .menu{flex-basis:100%;justify-content:space-between;gap:8px}
   .menu a{white-space:nowrap}
   .dok{padding-top:24px;padding-bottom:64px}

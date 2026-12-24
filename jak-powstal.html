@@ -44,16 +44,28 @@
 <main class="wrap dok">
 <div class="tresc">
 <h1>Jak powstał ZmiennikPrawny</h1>
-<p class="lead">Studiuję prawo na Uniwersytecie Mikołaja Kopernika w Toruniu, a wcześniej ukończyłem technikum w Zespole Szkół Łączności im. Obrońców Poczty Polskiej w Gdańsku, na kierunku technik informatyk. Mam zdaną kwalifikację EE.09: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych. ZmiennikPrawny zbudowałem sam: od pomysłu, przez kod i serwer, po regulamin i politykę prywatności. Opisuję tu, jaki problem rozwiązuje, jakie decyzje podjąłem i czego się przy tym nauczyłem.</p>
+<p class="lead">Jaki problem rozwiązuje ZmiennikPrawny, kto go zrobił, jakie decyzje podjąłem i czego się przy tym nauczyłem.</p>
 <p class="meta">Piotr Werbowy, grudzień 2026</p>
 <nav class="toc" aria-label="Spis treści"><b>Spis treści</b><ol>
-<li><a href="#problem">Problem</a></li><li><a href="#rozwiazanie">Rozwiązanie</a></li><li><a href="#prawo">Decyzje prawne</a></li><li><a href="#technika">Decyzje techniczne</a></li><li><a href="#nauka">Czego się nauczyłem</a></li><li><a href="#dalej">Co dalej</a></li></ol></nav>
+<li><a href="#autor">O autorze</a></li><li><a href="#problem">Problem</a></li><li><a href="#rozwiazanie">Rozwiązanie</a></li><li><a href="#prawo">Decyzje prawne</a></li><li><a href="#technika">Decyzje techniczne</a></li><li><a href="#nauka">Czego się nauczyłem</a></li><li><a href="#dalej">Co dalej</a></li></ol></nav>
 
-<section id="problem"><h2><span data-nosnippet>1. Problem</span></h2>
+<section id="autor"><h2><span data-nosnippet>1. O autorze</span></h2>
+<p>Nazywam się Piotr Werbowy. Studiuję prawo na Uniwersytecie Mikołaja Kopernika w Toruniu, a wcześniej ukończyłem technikum w Zespole Szkół Łączności im. Obrońców Poczty Polskiej w Gdańsku, na kierunku technik informatyk. Mam zdaną kwalifikację EE.09: programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych.</p>
+<p>ZmiennikPrawny zbudowałem sam: od pomysłu, przez kod i serwer, po regulamin i politykę prywatności.</p>
+<h3>Od prototypu do dziś</h3>
+<ul>
+<li><b>Przed wrześniem 2025:</b> prototyp, czyli mały program na Maca napisany w Pythonie, który co około 10 minut sprawdzał nowe akty.</li>
+<li><b>Wrzesień 2025:</b> początek prac nad aplikacją w przeglądarce.</li>
+<li><b>Listopad 2025:</b> pierwsza publiczna wersja i pierwsze opinie użytkowników.</li>
+<li><b>Maj 2026:</b> pierwsza stabilna wersja.</li>
+<li><b>Jesień 2026:</b> wyjaśnienia AI, projekty ustaw, powiadomienia i kalendarz wejść w życie.</li>
+</ul></section>
+
+<section id="problem"><h2><span data-nosnippet>2. Problem</span></h2>
 <p>Nowe przepisy ukazują się w Dzienniku Ustaw niemal codziennie. W 2026 roku do początku grudnia ogłoszono w nim ponad 1600 aktów: ustaw, rozporządzeń i obwieszczeń.</p>
 <p>Oficjalne źródła je publikują, ale nie odpowiadają na pytania, które zadaje każdy: <i>czy to mnie dotyczy, co się zmienia i od kiedy</i>. Systemy informacji prawnej, które to robią, są płatne i projektowane dla kancelarii. Między „jest w Dzienniku Ustaw” a „wiem, co to dla mnie znaczy” była luka.</p></section>
 
-<section id="rozwiazanie"><h2><span data-nosnippet>2. Rozwiązanie</span></h2>
+<section id="rozwiazanie"><h2><span data-nosnippet>3. Rozwiązanie</span></h2>
 <p>ZmiennikPrawny zbiera nowe akty w jednym miejscu i pokazuje to, co najważniejsze:</p>
 <ul>
 <li>nowe akty z ostatnich 30 dni, z datą ogłoszenia i datą wejścia w życie;</li>
@@ -67,7 +79,7 @@
 </ul>
 <p>Wszystko za darmo i bez zakładania konta. Zasada przewodnia: ZmiennikPrawny ma być <b>zmiennikiem</b> – kimś, kto na bieżąco przekaże, co się zmieniło – a nie nauczycielem prawa.</p></section>
 
-<section id="prawo"><h2><span data-nosnippet>3. Decyzje prawne</span></h2>
+<section id="prawo"><h2><span data-nosnippet>4. Decyzje prawne</span></h2>
 <p>Jako student prawa traktowałem tę część równie poważnie jak kod.</p>
 <ul>
 <li><b>Informacja, nie porada prawna.</b> Każde wyjaśnienie jest oznaczone jako wygenerowane przez AI, a daty pochodzą zawsze z danych Sejmu, nigdy z modelu. Przy każdym akcie jest link do jego tekstu, bo moc prawną ma wyłącznie Dziennik Ustaw.</li>
@@ -76,7 +88,7 @@
 <li><b>AI z ograniczeniami.</b> Model dostaje polecenie, by nie zgadywał: jeśli czegoś nie ma w tekście aktu, ma to pominąć. Do kodeksów, w których numer artykułu nic nie mówi, dodałem wskazówki, żeby nie mylił np. rodzajów spółek.</li>
 </ul></section>
 
-<section id="technika"><h2><span data-nosnippet>4. Decyzje techniczne</span></h2>
+<section id="technika"><h2><span data-nosnippet>5. Decyzje techniczne</span></h2>
 <ul>
 <li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie i komputerze (PWA), hostowana na Vercelu.</li>
 <li><b>Dane</b> z oficjalnego API Sejmu RP (standard ELI) – bez kopiowania i bez pośredników.</li>
@@ -86,7 +98,7 @@
 <li><b>Szybkość:</b> strona główna to zwykły HTML bez reklam i ciasteczek, więc szybko ładuje się także na telefonie.</li>
 </ul></section>
 
-<section id="nauka"><h2><span data-nosnippet>5. Czego się nauczyłem</span></h2>
+<section id="nauka"><h2><span data-nosnippet>6. Czego się nauczyłem</span></h2>
 <ul>
 <li><b>Jak prawo wygląda „od środka” systemu:</b> sygnatury, identyfikatory ELI, różnica między datą aktu, ogłoszenia i wejścia w życie, vacatio legis, akty zmieniające i teksty jednolite.</li>
 <li><b>Prawo nowych technologii w praktyce:</b> RODO, świadczenie usług drogą elektroniczną, odpowiedzialność za treści tworzone przez AI – nie na egzaminie, tylko przy własnym produkcie.</li>
@@ -94,7 +106,7 @@
 <li><b>Najwięcej dało usuwanie, a nie dodawanie.</b> Większość poprawek polegała na tym, że coś znikało z ekranu.</li>
 </ul></section>
 
-<section id="dalej"><h2><span data-nosnippet>6. Co dalej</span></h2>
+<section id="dalej"><h2><span data-nosnippet>7. Co dalej</span></h2>
 <p>ZmiennikPrawny działa i aktualizuje się sam. Rozwijam go spokojnie, przy okazji nowych pomysłów i uwag od użytkowników. Kod jest publiczny na <a href="https://github.com/piowerb/ZmiennikPrawny">GitHubie</a>.</p>
 <h3>W katalogach LegalTech</h3>
 <p>ZmiennikPrawny został ujęty w CodeX TechIndex, międzynarodowym katalogu technologii prawniczych prowadzonym przez Stanford Center for Legal Informatics (CodeX) przy Stanford Law School<sup class="ref"><a href="#przypis-1">[1]</a></sup>, oraz w zestawieniu polskich narzędzi LegalTech awesome-legaltech-pl<sup class="ref"><a href="#przypis-2">[2]</a></sup>.</p>

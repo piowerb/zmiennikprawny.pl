@@ -117,7 +117,7 @@ td:first-child{font-weight:600}
   .wrap{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
   .brand{min-height:60px;font-size:19px}
   .brand img{width:40px;height:40px;border-radius:10px}
-  .menu{flex-basis:100%;justify-content:space-between;gap:8px}
+  .menu{flex-basis:100%;gap:40px}
   .menu a{white-space:nowrap}
   .dok{padding-top:24px;padding-bottom:64px}
   .dok h1{font-size:34px}
@@ -125,5 +125,7 @@ td:first-child{font-weight:600}
   .dok h2{font-size:24px}
   .dok section{margin-top:44px}
 }
-@media (max-width:359px){.menu a{font-size:14px}.menu span{display:none}}
+@media (max-width:479px){.menu{justify-content:space-between;gap:8px}}
+@media (max-width:429px){.menu span{display:none}}
+@media (max-width:359px){.menu a{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

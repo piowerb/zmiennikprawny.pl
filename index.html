@@ -167,20 +167,19 @@ dt:first-child{margin-top:0}
 dd{max-width:680px;color:var(--muted)}
 
 .szer{display:none!important}
-/* Szeroki ekran: nagłówek w jednym wierszu i wyszukiwarka na całą szerokość */
+/* Szeroki ekran: nagłówek w jednym wierszu, wyszukiwarka na środku */
 @media (min-width:1100px){
-  .hero{padding:80px 0 56px}
+  .hero{padding:56px 0 48px;text-align:center}
   h1{max-width:none;font-size:min(4.15vw,48px);line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
-  .find{max-width:none;margin-top:36px;padding:8px;border-radius:20px}
-  .find input{height:64px;padding:0 20px;border-radius:12px;font-size:24px}
-  .find button{padding:0 44px;border-radius:12px;font-size:19px}
-  .podp li{padding:14px 20px;font-size:19px}
-  .eg{gap:0 28px;margin-top:14px}
+  .find{margin:28px auto 0;text-align:left}
+  .find input{height:56px}
+  .find button{padding:0 32px}
+  .eg{justify-content:center;gap:0 24px}
   .szer{display:flex!important}
 }
 @media (max-width:999px){
   .hero{padding:48px 0}
-  h1{font-size:clamp(36px,9.6vw,60px)}
+  h1{font-size:min(7vw,60px)}
   #kal-t{min-height:calc(clamp(44px,15vw,88px) + 48px)}
   /* Wykres stoi zaraz pod datą, a lista pod nim: gdy zmienia się dzień, wykres nie ucieka spod palca */
   .tablica .wrap{display:flex;flex-direction:column}
@@ -192,15 +191,16 @@ dd{max-width:680px;color:var(--muted)}
   .uklad:last-child{padding-bottom:72px}
   .wiecej{margin-top:0}
 }
+@media (max-width:479px){h1{font-size:clamp(34px,9.6vw,46px)}}
 @media (max-width:699px){
-  .hero{padding:24px 0 32px}
+  .hero{padding:32px 0 36px}
   h1{letter-spacing:-.03em}
-  .find{margin-top:24px}
+  .find{margin-top:28px}
   .find input{height:48px;padding:0 10px 0 12px;font-size:17px}
   .find button{padding:0 18px}
   .podp li{padding:12px}
   .podp li span{display:none}
-  .eg{gap:0 14px;margin-top:4px;font-size:15px}
+  .eg{gap:0 20px;margin-top:8px;font-size:15px}
   .tablica{padding:40px 0 24px}
   #kal-t{font-size:21px}
   #kal-t .data{margin-bottom:8px}
@@ -224,6 +224,7 @@ dd{max-width:680px;color:var(--muted)}
   .pyt{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
   .kroki{grid-template-columns:1fr 1fr;gap:24px 16px}
 }
+@supports (font:-apple-system-body){h1{letter-spacing:-.02em!important}#kal-t .data{letter-spacing:-.028em}}
 </style>
 </head>
 <body>
@@ -257,7 +258,6 @@ dd{max-width:680px;color:var(--muted)}
         <a href="https://app.zmiennikprawny.pl/#/szukaj/Karta%20Nauczyciela">Karta Nauczyciela</a>
         <a class="szer" href="https://app.zmiennikprawny.pl/#/szukaj/Kodeks%20pracy">Kodeks pracy</a>
         <a class="szer" href="https://app.zmiennikprawny.pl/#/szukaj/Prawo%20budowlane">Prawo budowlane</a>
-        <a class="szer" href="https://app.zmiennikprawny.pl/#/szukaj/Prawo%20o%20ruchu%20drogowym">Prawo o&nbsp;ruchu drogowym</a>
       </div>
     </div>
   </section>

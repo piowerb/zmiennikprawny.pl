@@ -65,7 +65,7 @@
 
 <section id="problem"><h2><span data-nosnippet>2. Problem</span></h2>
 <p>Nowe przepisy ukazują się w Dzienniku Ustaw niemal codziennie. W 2026 roku do początku grudnia ogłoszono w nim ponad 1600 aktów: ustaw, rozporządzeń i obwieszczeń.</p>
-<p>Oficjalne źródła je publikują, ale nie odpowiadają na pytania, które zadaje każdy: <i>czy to mnie dotyczy, co się zmienia i od kiedy</i>. Systemy informacji prawnej, które to robią, są płatne i projektowane dla kancelarii. Między „jest w Dzienniku Ustaw” a „wiem, co to dla mnie znaczy” była luka.</p></section>
+<p>Oficjalne źródła je publikują, ale nie odpowiadają na pytania, które zadaje każdy: <i>czy to mnie dotyczy, co się zmienia i od kiedy</i>. Systemy informacji prawnej, które to robią, są płatne i projektowane dla kancelarii. Brakowało prostego i darmowego miejsca, które łączy jedno z drugim.</p></section>
 
 <section id="rozwiazanie"><h2><span data-nosnippet>3. Rozwiązanie</span></h2>
 <p>ZmiennikPrawny zbiera nowe akty w jednym miejscu i pokazuje to, co najważniejsze:</p>
@@ -81,12 +81,12 @@
 <li>monitor vacatio legis: co miesiąc, ile ustaw i rozporządzeń weszło w życie szybciej niż po standardowych 14 dniach, z danymi do pobrania;</li>
 <li>publiczne strony aktów, kanały RSS i widżet, który można wkleić na stronę kancelarii czy koła naukowego.</li>
 </ul>
-<p>Wszystko za darmo i bez zakładania konta. Zasada przewodnia: ZmiennikPrawny ma być <b>zmiennikiem</b> – kimś, kto na bieżąco przekaże, co się zmieniło – a nie nauczycielem prawa.</p></section>
+<p>Wszystko za darmo i bez zakładania konta. Zasada przewodnia: ZmiennikPrawny ma być <b>zmiennikiem</b>, czyli kimś, kto na bieżąco przekaże, co się zmieniło, a nie nauczycielem prawa.</p></section>
 
 <section id="prawo"><h2><span data-nosnippet>4. Decyzje prawne</span></h2>
-<p>Jako student prawa traktowałem tę część równie poważnie jak kod.</p>
+<p>Tę część przygotowałem sam, jako student prawa.</p>
 <ul>
-<li><b>Informacja, nie porada prawna.</b> Każde wyjaśnienie jest oznaczone jako wygenerowane przez AI, a daty pochodzą zawsze z danych Sejmu, nigdy z modelu. Przy każdym akcie jest link do jego tekstu, bo moc prawną ma wyłącznie Dziennik Ustaw.</li>
+<li><b>Informacja, nie porada prawna.</b> Każde wyjaśnienie jest oznaczone jako wygenerowane przez AI, a daty pochodzą z danych Sejmu i z tekstu aktu, a nie z modelu. Przy każdym akcie jest link do jego tekstu, bo moc prawną ma wyłącznie Dziennik Ustaw.</li>
 <li><b>Prywatność już na etapie projektowania</b> (art. 25 RODO). Nie ma kont ani ciasteczek. Obserwowane tematy zostają w przeglądarce. Po włączeniu powiadomień na serwer trafia tylko adres subskrypcji i lista tematów, a samo powiadomienie przychodzi puste – telefon dopiero potem pyta serwer, co pokazać.</li>
 <li><b>Regulamin według ustawy o świadczeniu usług drogą elektroniczną</b>: lista usług, wymagania techniczne, reklamacje i zmiany ogłaszane z 7-dniowym wyprzedzeniem.</li>
 <li><b>AI z ograniczeniami.</b> Model dostaje polecenie, by nie zgadywał: jeśli czegoś nie ma w tekście aktu, ma to pominąć. Każdy numer przepisu, na który powołuje się wyjaśnienie, program sprawdza potem w tekście aktu, a AI jeszcze raz porównuje gotowe zdania z ustawą i usuwa podejrzane. Do kodeksów, w których numer artykułu nic nie mówi, dodałem wskazówki, żeby nie mylił np. rodzajów spółek.</li>
@@ -106,9 +106,9 @@
 <section id="nauka"><h2><span data-nosnippet>6. Czego się nauczyłem</span></h2>
 <ul>
 <li><b>Jak prawo wygląda „od środka” systemu:</b> sygnatury, identyfikatory ELI, różnica między datą aktu, ogłoszenia i wejścia w życie, vacatio legis, akty zmieniające i teksty jednolite.</li>
-<li><b>Prawo nowych technologii w praktyce:</b> RODO, świadczenie usług drogą elektroniczną, odpowiedzialność za treści tworzone przez AI – nie na egzaminie, tylko przy własnym produkcie.</li>
-<li><b>AI dobrze streszcza, źle zgaduje.</b> Najwięcej pracy wymagało nie samo streszczanie, tylko pilnowanie, żeby model nie dopowiadał rzeczy, których nie ma w tekście.</li>
-<li><b>Najwięcej dało usuwanie, a nie dodawanie.</b> Większość poprawek polegała na tym, że coś znikało z ekranu.</li>
+<li><b>Prawo nowych technologii w praktyce:</b> RODO, świadczenie usług drogą elektroniczną, odpowiedzialność za treści tworzone przez AI. Na własnym produkcie łatwiej to zrozumieć.</li>
+<li><b>AI zależy od tekstu, który dostanie.</b> Część błędów w wyjaśnieniach brała się z uszkodzonego tekstu. Gotowe narzędzie do PDF-ów gubiło spacje i z „po dniu 31 grudnia” robiło „podniu 31 grudnia”, a model rozumiał to jako „do 31 grudnia”. Teraz akty czyta program, który napisałem do porównywania przepisów.</li>
+<li><b>Usuwanie pomaga bardziej niż dodawanie.</b> Większość poprawek polegała na tym, że coś znikało z ekranu.</li>
 </ul></section>
 
 <section id="dalej"><h2><span data-nosnippet>7. Co dalej</span></h2>

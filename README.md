@@ -56,6 +56,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **Stopka** – czym jest serwis, skąd są dane i co jest wiążące, do tego kontakt, dokumenty, GitHub i LinkedIn
 - **Sztywny układ** – strona przewija się tylko w pionie, bez przesuwania na boki i powiększania palcami; tekst można powiększyć w ustawieniach przeglądarki
 - **Jak powstał** – case study projektu: problem, decyzje prawne i techniczne, wnioski
+- **Karty z podglądem** – prawdziwy przepis przed zmianą i po niej oraz wykres zmian ustawy o PIT. Dane przychodzą z aplikacji (`/przyklad.json`); gdy jej nie ma, zostaje stały przykład zapisany w kodzie strony
 - **Prywatność** – zero ciasteczek; jedyny zewnętrzny skrypt to anonimowe statystyki odwiedzin Cloudflare Web Analytics (bez ciasteczek i bez identyfikowania użytkownika). FAQ wyjaśnia też, co trafia na serwer po włączeniu powiadomień w aplikacji (tylko adres subskrypcji i tematy), a pełne zasady opisuje polityka prywatności
 - **Dostępność** – kontrast tekstu i kolejność nagłówków zgodne z WCAG (Lighthouse)
 

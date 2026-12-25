@@ -98,26 +98,51 @@ h1{max-width:1000px;font-size:72px;line-height:1.04;letter-spacing:-.035em}
 .uklad h2{font-size:28px;line-height:1.2;letter-spacing:-.018em}
 .wiecej{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
 .akty{min-height:470px}
-.akty a,.dalej h3 a{color:inherit;text-decoration:none}
+.akty a{color:inherit;text-decoration:none}
 .akty a{display:flex;gap:4px 24px;margin:0 -16px;padding:16px;border-radius:10px;line-height:1.45;transition:background var(--ruch)}
 .akty li{border-top:1px solid var(--line)}
 .akty li:last-child{border-bottom:1px solid var(--line)}
 .akty .blad{padding:16px 0}
-.akty a:hover,.dalej li:hover{background:var(--soft)}
+.akty a:hover{background:var(--soft)}
 .akty .d{flex:0 0 176px;font-weight:600}
 .akty .d.juz{font-weight:400;color:var(--muted)}
 .akty .d small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--muted)}
 .akty .tyt{flex:1;-webkit-line-clamp:3}
 .akty .p{flex:0 0 72px;padding-top:2px;text-align:right;font-size:15px;color:var(--muted)}
-.dalej li{position:relative;display:flex;align-items:baseline;gap:4px 24px;margin:0 -16px;padding:18px 48px 18px 16px;border-radius:10px;transition:background var(--ruch)}
-.dalej li::before{content:"";position:absolute;top:0;left:16px;right:16px;border-top:1px solid var(--line)}
-.dalej li::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform var(--ruch)}
-.dalej li:hover::after{transform:translateX(3px) rotate(45deg)}
-.dalej h3{flex:0 0 232px;font-size:17px}
-.dalej h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:10px}
-.dalej h3 a:focus-visible{outline:none}
-.dalej h3 a:focus-visible::after{outline:3px solid var(--green);outline-offset:-3px}
-.dalej p{color:var(--muted)}
+
+/* karty z podglądem funkcji */
+.pokaz{padding-top:88px}
+.pokaz h2{font-size:28px;line-height:1.2;letter-spacing:-.018em}
+.pokaz ul{display:grid;grid-template-columns:7fr 5fr;gap:20px;margin-top:24px}
+.pokaz li{position:relative;display:flex;flex-direction:column;padding:28px 28px 0;border-radius:16px;background:var(--soft);overflow:hidden;transition:background var(--ruch)}
+.pokaz li:hover{background:var(--mint)}
+.pokaz .duza{grid-row:span 2}
+.pokaz h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.pokaz h3 a{color:inherit;text-decoration:none}
+.pokaz h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:16px}
+.pokaz h3 a:focus-visible{outline:none}
+.pokaz h3 a:focus-visible::after{outline:3px solid var(--green);outline-offset:-3px}
+.pokaz h3+p{margin-top:4px;color:var(--muted)}
+.okno{display:flex;flex:1;flex-direction:column;margin-top:28px;padding:24px 24px 0;border-radius:14px 14px 0 0;background:#fff}
+.okno>p:first-child,.por b{font-size:15px;color:var(--muted)}
+.okno .art{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.por{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:20px 0 24px}
+.por b{display:block;margin-bottom:4px;font-weight:400}
+.por p{padding-top:14px}
+.por p+p{padding:14px 16px;border-radius:10px;background:var(--soft)}
+del{color:var(--muted);text-decoration-thickness:1px}
+ins{border-radius:3px;background:#c9e6d8;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.okno .ile{margin-top:auto;padding:16px 0 20px;border-top:1px solid var(--line);color:var(--muted)}
+.pow{display:flex;gap:12px;margin:24px 0 28px;padding:14px 16px;border-radius:14px;background:#fff;font-size:15px;line-height:1.4}
+.pow img{flex:none}
+.pow b{display:block;font-weight:600}
+.pow span{margin-left:auto;color:var(--muted)}
+.his{margin-top:24px}
+.his svg{display:block;width:100%;height:auto}
+.his rect{fill:var(--kwadrat)}
+.his .potem{fill:var(--green)}
+.his p{display:flex;justify-content:space-between;padding:8px 0 20px;border-top:1px solid #b9c5be;font-size:15px;color:var(--muted)}
+.takze{margin-top:20px;color:var(--muted)}
 
 /* pytania */
 .pyt{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;margin-bottom:40px}
@@ -188,6 +213,9 @@ dd{max-width:680px;color:var(--muted)}
   .uklad{grid-template-columns:1fr;gap:16px;padding-top:64px}
   .uklad:last-child{padding-bottom:72px}
   .wiecej{margin-top:0}
+  .pokaz{padding-top:64px}
+  .pokaz ul{grid-template-columns:1fr 1fr;gap:16px}
+  .pokaz .duza{grid-row:auto;grid-column:1/-1}
 }
 @media (max-width:479px){h1{font-size:clamp(34px,9.6vw,46px)}}
 @media (max-width:699px){
@@ -217,8 +245,13 @@ dd{max-width:680px;color:var(--muted)}
   .akty .d,.akty .p{flex:none;padding:0;font-size:15px}
   .akty .d small{display:none}
   .akty .p::before{content:",\00a0"}
-  .dalej li{flex-direction:column;padding:16px 48px 16px 16px}
-  .dalej h3{flex:none}
+  .pokaz ul{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .pokaz li{padding:22px 20px 0}
+  .okno{margin-top:20px;padding:20px 18px 0}
+  .por{grid-template-columns:1fr;gap:12px;margin:12px 0 20px}
+  .por p{padding-top:0}
+  .pow{margin:20px 0 22px}
+  .takze{line-height:1.9}
   .pyt{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
   .kroki{grid-template-columns:1fr 1fr;gap:24px 16px}
 }
@@ -284,14 +317,35 @@ dd{max-width:680px;color:var(--muted)}
       <ul class="akty" id="akty"></ul>
     </section>
 
-    <section class="uklad" aria-labelledby="app-t">
-      <h2 id="app-t">W&nbsp;aplikacji</h2>
-      <ul class="dalej">
-        <li><h3><a href="https://app.zmiennikprawny.pl/#/obserwowane">Powiadomienia</a></h3><p>Wybierz temat, np. podatki. Telefon da znać, gdy pojawi się nowy akt.</p></li>
-        <li><h3><a href="https://app.zmiennikprawny.pl/projekty">Projekty ustaw</a></h3><p>Co jest w&nbsp;Sejmie, w&nbsp;Senacie i&nbsp;u&nbsp;Prezydenta.</p></li>
-        <li><h3><a href="https://app.zmiennikprawny.pl/egzamin">Egzamin na aplikację</a></h3><p>Oficjalne pytania z&nbsp;odpowiedzią i&nbsp;podstawą prawną.</p></li>
-        <li><h3><a href="https://app.zmiennikprawny.pl/vacatio-legis">Monitor vacatio legis</a></h3><p>Ile czasu dają nowe przepisy, zanim zaczną obowiązywać.</p></li>
+    <section class="pokaz" aria-labelledby="app-t">
+      <h2 id="app-t">Co tu sprawdzisz</h2>
+      <!-- Przykład i wykres są aktualizowane z aplikacji (/przyklad.json); to, co niżej, zostaje prawdziwe także bez niej -->
+      <ul>
+        <li class="duza">
+          <h3><a id="por-a" href="https://app.zmiennikprawny.pl/ustawa/kodeks-spolek-handlowych/porownanie">Stare i&nbsp;nowe brzmienie obok siebie</a></h3>
+          <p>Od razu widzisz, które słowa znikają, a&nbsp;które dochodzą.</p>
+          <div class="okno">
+            <p id="por-u">Kodeks spółek handlowych</p>
+            <p class="art" id="por-p">Art. 130 pkt 5</p>
+            <div class="por">
+              <p><b id="por-t">Przed zmianą</b><span id="por-s">5) wysokość kapitału zakładowego, sposób jego <del>zebrania,</del> wartość nominalną akcji i ich <del>liczbę ze wskazaniem, czy akcje są imienne, czy na okaziciela;</del></span></p>
+              <p><b id="por-d">Od 18 lutego 2027</b><span id="por-n">5) wysokość kapitału zakładowego, sposób jego <ins>zebrania oraz</ins> wartość nominalną akcji i ich <ins>liczbę;</ins></span></p>
+            </div>
+            <p class="ile" id="por-i">Tego dnia zmienia się 30 artykułów</p>
+          </div>
+        </li>
+        <li>
+          <h3><a href="https://app.zmiennikprawny.pl/#/obserwowane">Powiadomienie o&nbsp;zmianie</a></h3>
+          <p>Wybierasz ustawę albo temat, bez konta.</p>
+          <div class="pow" aria-hidden="true"><img src="/logo-144.webp" alt="" width="38" height="38" loading="lazy"><div><b>Nowy akt: PIT</b>Ustawa o&nbsp;osobistych kontach inwestycyjnych</div><span>9:12</span></div>
+        </li>
+        <li>
+          <h3><a href="https://app.zmiennikprawny.pl/ustawa/pit">Historia każdej zmiany</a></h3>
+          <p>Ustawę o&nbsp;PIT zmieniano już <span id="his-n">ponad&nbsp;400</span>&nbsp;razy.</p>
+          <div class="his" aria-hidden="true"><svg id="his" viewBox="0 0 400 84"><rect x="0.0" y="76.1" width="7.8" height="7.9" rx="2"/><rect x="10.8" y="70.9" width="7.8" height="13.1" rx="2"/><rect x="21.6" y="73.5" width="7.8" height="10.5" rx="2"/><rect x="32.4" y="78.8" width="7.8" height="5.2" rx="2"/><rect x="43.2" y="76.1" width="7.8" height="7.9" rx="2"/><rect x="54.1" y="63.0" width="7.8" height="21.0" rx="2"/><rect x="64.9" y="65.6" width="7.8" height="18.4" rx="2"/><rect x="75.7" y="57.8" width="7.8" height="26.2" rx="2"/><rect x="86.5" y="70.9" width="7.8" height="13.1" rx="2"/><rect x="97.3" y="57.8" width="7.8" height="26.2" rx="2"/><rect x="108.1" y="47.2" width="7.8" height="36.8" rx="2"/><rect x="118.9" y="57.8" width="7.8" height="26.2" rx="2"/><rect x="129.7" y="36.8" width="7.8" height="47.2" rx="2"/><rect x="140.5" y="42.0" width="7.8" height="42.0" rx="2"/><rect x="151.4" y="55.1" width="7.8" height="28.9" rx="2"/><rect x="162.2" y="52.5" width="7.8" height="31.5" rx="2"/><rect x="173.0" y="68.2" width="7.8" height="15.8" rx="2"/><rect x="183.8" y="42.0" width="7.8" height="42.0" rx="2"/><rect x="194.6" y="60.4" width="7.8" height="23.6" rx="2"/><rect x="205.4" y="44.6" width="7.8" height="39.4" rx="2"/><rect x="216.2" y="63.0" width="7.8" height="21.0" rx="2"/><rect x="227.0" y="57.8" width="7.8" height="26.2" rx="2"/><rect x="237.8" y="60.4" width="7.8" height="23.6" rx="2"/><rect x="248.6" y="47.2" width="7.8" height="36.8" rx="2"/><rect x="259.5" y="15.8" width="7.8" height="68.2" rx="2"/><rect x="270.3" y="34.1" width="7.8" height="49.9" rx="2"/><rect x="281.1" y="26.2" width="7.8" height="57.8" rx="2"/><rect x="291.9" y="21.0" width="7.8" height="63.0" rx="2"/><rect x="302.7" y="31.5" width="7.8" height="52.5" rx="2"/><rect x="313.5" y="28.9" width="7.8" height="55.1" rx="2"/><rect x="324.3" y="0.0" width="7.8" height="84.0" rx="2"/><rect x="335.1" y="31.5" width="7.8" height="52.5" rx="2"/><rect x="345.9" y="52.5" width="7.8" height="31.5" rx="2"/><rect x="356.8" y="52.5" width="7.8" height="31.5" rx="2"/><rect x="367.6" y="39.4" width="7.8" height="44.6" rx="2"/><rect x="378.4" y="65.6" width="7.8" height="18.4" rx="2" class="potem"/><rect x="389.2" y="81.4" width="7.8" height="2.6" rx="2" class="potem"/></svg><p><span>1992</span><span id="his-k">2028</span></p></div>
+        </li>
       </ul>
+      <p class="takze">Są też <a href="https://app.zmiennikprawny.pl/projekty">projekty ustaw</a>, <a href="https://app.zmiennikprawny.pl/egzamin">pytania z&nbsp;egzaminu na aplikację</a> i&nbsp;<a href="https://app.zmiennikprawny.pl/vacatio-legis">monitor vacatio legis</a>.</p>
     </section>
 
     <section class="uklad" id="faq" aria-labelledby="faq-t">
@@ -497,6 +551,25 @@ const APP='https://app.zmiennikprawny.pl';
     const razem=new Map(w.flatMap(x=>x.status==='fulfilled'?x.value:[]).map(a=>[a.ELI,a]));
     if(!kalendarz([...razem.values()]))document.querySelectorAll('.os-w,.leg,.dnia').forEach(x=>x.hidden=true);
   });
+
+  // Karty: przepis, który dopiero się zmieni, i liczba zmian ustawy o PIT
+  fetch(APP+'/przyklad.json').then(r=>r.ok?r.json():Promise.reject()).then(({comparison:c,history:h})=>{
+    if(c){
+      const [r,m,d]=c.date.split('-').map(Number), gorne=t=>esc(t).replace(/\^(\d+)/g,'<sup>$1</sup>');
+      const slowa=(l,z)=>l.map(([t,x])=>x?'<'+z+'>'+esc(t)+'</'+z+'>':esc(t)).join(' ');
+      $('por-a').href=APP+'/ustawa/'+c.slug+'/porownanie';
+      $('por-u').textContent=c.law;$('por-p').innerHTML='Art. '+gorne(c.art+' '+c.path);
+      $('por-t').textContent='Teraz';$('por-d').textContent='Od '+d+' '+MIES[m-1]+' '+r;
+      $('por-s').innerHTML=slowa(c.before,'del');$('por-n').innerHTML=slowa(c.after,'ins');
+      $('por-i').textContent='Tego dnia zmienia się '+(c.articles===1?'1 artykuł':c.articles+(kilka(c.articles)?' artykuły':' artykułów'));
+    }
+    const razem=h.years.reduce((s,y)=>s+y[0],0);
+    if(razem<400)return;
+    const max=Math.max(...h.years.map(y=>y[0]+y[1])), k=400/h.years.length;
+    const slupek=(i,dol,n,klasa)=>n?'<rect x="'+(i*k).toFixed(1)+'" y="'+(84-(dol+n)/max*84).toFixed(1)+'" width="'+(k-3).toFixed(1)+'" height="'+(n/max*84).toFixed(1)+'" rx="2"'+klasa+'/>':'';
+    $('his').innerHTML=h.years.map(([n,p],i)=>slupek(i,0,n,'')+slupek(i,n,p,' class="potem"')).join('');
+    $('his-n').textContent=razem;$('his-k').textContent=h.from+h.years.length-1;
+  }).catch(()=>{});
 
   // Instrukcja powiadomień: iPhone albo Android
   const telefony = document.querySelectorAll('[data-tel]');

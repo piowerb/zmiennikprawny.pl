@@ -59,6 +59,7 @@
 <li><b>Listopad 2025:</b> pierwsza publiczna wersja i pierwsze opinie użytkowników.</li>
 <li><b>Maj 2026:</b> pierwsza stabilna wersja.</li>
 <li><b>Jesień 2026:</b> wyjaśnienia AI, projekty ustaw, powiadomienia i kalendarz wejść w życie.</li>
+<li><b>Grudzień 2026:</b> historia zmian najważniejszych ustaw oraz stare i nowe brzmienie przepisów obok siebie.</li>
 </ul></section>
 
 <section id="problem"><h2><span data-nosnippet>2. Problem</span></h2>
@@ -70,7 +71,9 @@
 <ul>
 <li>nowe akty z ostatnich 30 dni, z datą ogłoszenia i datą wejścia w życie;</li>
 <li>zakładkę „Wkrótce” – co wchodzi w życie w najbliższych dwóch tygodniach;</li>
-<li>obserwowane tematy, powiadomienia push i podsumowanie tygodnia;</li>
+<li>stare i nowe brzmienie przepisów obok siebie, np. <a href="https://app.zmiennikprawny.pl/ustawa/kodeks-spolek-handlowych/porownanie">w Kodeksie spółek handlowych</a>, z zaznaczonymi różnicami i dniem, od którego działa nowa wersja;</li>
+<li>historię zmian 37 najważniejszych ustaw: co się ostatnio zmieniło i co się dopiero zmieni;</li>
+<li>obserwowane tematy i ustawy, powiadomienia push i podsumowanie tygodnia;</li>
 <li>projekty ustaw, nad którymi pracuje Sejm, z etapem prac;</li>
 <li>wyjaśnienia AI prostym językiem: czego dotyczy akt, kogo, co się zmienia – z przepisem w nawiasie przy każdej zmianie i odpowiedzi;</li>
 <li>kalendarz wejść w życie do subskrypcji w Google, Apple lub Outlooku, który sam się aktualizuje;</li>
@@ -93,6 +96,7 @@
 <li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie i komputerze (PWA), hostowana na Vercelu.</li>
 <li><b>Dane</b> z oficjalnego API Sejmu RP (standard ELI) – bez kopiowania i bez pośredników.</li>
 <li><b>Serwer</b> na Cloudflare Workers, na darmowym planie. Każdy akt jest streszczany przez AI tylko raz, a potem wyjaśnienie trafia do pamięci; dzienny limit chroni przed kosztami. Ten sam serwer składa listę projektów ustaw i aktów „Wkrótce” oraz wysyła powiadomienia.</li>
+<li><b>Porównanie przepisów</b> powstaje bez AI. Program czyta z PDF-u Kancelarii Sejmu oznaczenia zmian, a najnowsze ustawy nanosi sam: rozumie polecenia typu „otrzymuje brzmienie” albo „wyrazy … zastępuje się wyrazami …”. Na 841 sprawdzonych zmianach wynik w 97% był identyczny z wersją Kancelarii. Gdy polecenia nie da się wykonać na pewno, strona pokazuje jego treść, zamiast zgadywać.</li>
 <li><b>Powiadomienia Web Push</b> z podpisem VAPID napisanym od podstaw, bez zewnętrznych bibliotek.</li>
 <li><b>Strony aktów dla wyszukiwarek</b> generowane na serwerze, z danymi strukturalnymi schema.org (Legislation), mapą witryny i kanałami RSS.</li>
 <li><b>Szybkość:</b> strona główna to zwykły HTML bez reklam i ciasteczek, więc szybko ładuje się także na telefonie.</li>

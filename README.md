@@ -29,6 +29,7 @@
 
 <p align="center">
   <img src="docs/screenshot-desktop.png" alt="Strona zmiennikprawny.pl na komputerze" width="100%">
+  <img src="docs/screenshot-karty.png" alt="Karty z podglądem: stare i nowe brzmienie przepisu, powiadomienie i wykres zmian ustawy o PIT" width="100%">
 </p>
 
 <p align="center">

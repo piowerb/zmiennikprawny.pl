@@ -58,6 +58,7 @@ h1{max-width:1000px;font-size:72px;line-height:1.04;letter-spacing:-.035em}
 .podp li.reszta{color:var(--green);font-weight:600}
 .eg{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:12px;color:var(--muted)}
 .eg a{display:flex;align-items:center;min-height:44px}
+.bez{margin-top:4px;color:var(--muted);font-size:15px}
 
 /* Tablica: wybrany dzień i wykres 28 dni. Jeden kwadrat to jeden akt. */
 .tablica{background:var(--green);color:#fff;padding:64px 0 40px}
@@ -120,6 +121,7 @@ h1{max-width:1000px;font-size:72px;line-height:1.04;letter-spacing:-.035em}
 .pokaz h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
 .pokaz h3 a{color:inherit;text-decoration:none}
 .pokaz h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:16px}
+.pokaz li>p a{position:relative;z-index:2}
 .pokaz h3 a:focus-visible{outline:none}
 .pokaz h3 a:focus-visible::after{outline:3px solid var(--green);outline-offset:-3px}
 .pokaz h3+p{margin-top:4px;color:var(--muted)}
@@ -286,10 +288,11 @@ dd{max-width:680px;color:var(--muted)}
         <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
       </form>
       <div class="eg">Na przykład
-        <a href="https://app.zmiennikprawny.pl/#/szukaj/Kodeks%20pracy">Kodeks pracy</a>
-        <a href="https://app.zmiennikprawny.pl/#/szukaj/VAT">VAT</a>
-        <a href="https://app.zmiennikprawny.pl/#/szukaj/KSH">KSH</a>
+        <a href="https://app.zmiennikprawny.pl/ustawa/kodeks-pracy">Kodeks pracy</a>
+        <a href="https://app.zmiennikprawny.pl/ustawa/vat">VAT</a>
+        <a href="https://app.zmiennikprawny.pl/ustawa/kodeks-spolek-handlowych">KSH</a>
       </div>
+      <p class="bez">Za darmo, bez konta. Dane z&nbsp;API Sejmu.</p>
     </div>
   </section>
 
@@ -325,7 +328,7 @@ dd{max-width:680px;color:var(--muted)}
       <ul>
         <li class="duza">
           <h3><a id="por-a" href="https://app.zmiennikprawny.pl/ustawa/kodeks-spolek-handlowych/porownanie">Stare i&nbsp;nowe brzmienie obok siebie</a></h3>
-          <p>Od razu widzisz, które słowa znikają, a&nbsp;które dochodzą.</p>
+          <p>Od razu widzisz, które słowa znikają, a&nbsp;które dochodzą. W&nbsp;<a href="https://app.zmiennikprawny.pl/jak-sprawdzamy">97% z&nbsp;841 sprawdzonych zmian</a> wynik był identyczny z&nbsp;wersją Kancelarii Sejmu.</p>
           <div class="okno">
             <p id="por-u">Kodeks spółek handlowych</p>
             <p class="art" id="por-p">Art. 130 pkt 5</p>

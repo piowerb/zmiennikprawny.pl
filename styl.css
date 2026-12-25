@@ -25,10 +25,12 @@ ul,ol{list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* nagłówek */
-header{padding-top:env(safe-area-inset-top)}
+/* logo i menu zostają na górze ekranu przy przewijaniu */
+html{scroll-padding-top:calc(65px + env(safe-area-inset-top))}
+header{position:sticky;z-index:20;top:0;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;min-height:76px;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:-.015em;text-decoration:none}
-.brand img{display:block;width:44px;height:44px;border-radius:11px}
+.brand{display:flex;align-items:center;gap:12px;min-height:64px;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:-.015em;text-decoration:none}
+.brand img{display:block;width:40px;height:40px;border-radius:10px}
 .menu{display:flex;gap:32px}
 .menu a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-decoration:none;transition:color var(--ruch)}
 .menu a:hover{color:var(--green);text-decoration:underline}
@@ -102,7 +104,7 @@ td:first-child{font-weight:600}
 @media (min-width:1000px){
   .dok .tresc{display:grid;grid-template-columns:var(--bok) minmax(0,720px);column-gap:64px;align-items:start}
   .dok .tresc>*,.dalszy>*{grid-column:2}
-  .dok .toc{grid-column:1;grid-row:1/span 60;position:sticky;top:32px;margin-top:4px}
+  .dok .toc{grid-column:1;grid-row:1/span 60;position:sticky;top:97px;margin-top:4px}
   /* oś jak w przebiegu prac nad ustawą: zielona do miejsca, w którym jest czytelnik (spis.js) */
   .toc.os li{position:relative;padding-left:24px}
   .toc.os li::before{content:"";position:absolute;left:5px;top:17px;bottom:-17px;width:2px;background:var(--line);transition:background var(--ruch)}
@@ -123,13 +125,11 @@ td:first-child{font-weight:600}
   .tbl td:first-child{font-size:17px}
   .tbl td:first-child::before{display:none}
 }
+@media (max-width:899px){.menu{gap:22px}.menu span{display:none}}
 @media (max-width:699px){
   .wrap{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-  /* logo i menu zostają na górze ekranu przy przewijaniu */
   html{scroll-padding-top:calc(98px + env(safe-area-inset-top))}
-  header{position:sticky;z-index:20;top:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   .brand{min-height:52px;padding-top:4px;font-size:19px}
-  .brand img{width:40px;height:40px;border-radius:10px}
   .menu{flex-basis:100%;gap:32px}
   .menu a{white-space:nowrap}
   .dok{padding-top:24px;padding-bottom:64px}

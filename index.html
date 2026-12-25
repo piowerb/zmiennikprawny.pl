@@ -385,12 +385,13 @@ dd{max-width:680px;color:var(--muted)}
 <footer id="kontakt">
   <div class="wrap" data-nosnippet>
     <div>
-      <p><b>ZmiennikPrawny</b> to niezależny serwis, niezwiązany z&nbsp;Sejmem ani rządem. Dane o&nbsp;aktach pochodzą z&nbsp;API Sejmu.</p>
+      <p><b>ZmiennikPrawny</b> to niezależny serwis, niezwiązany z&nbsp;Sejmem ani rządem. Dane o&nbsp;aktach pochodzą z&nbsp;API Sejmu<span id="stan"></span>.</p>
       <p>Informacje nie są poradą prawną. Moc prawną ma wyłącznie tekst ogłoszony w&nbsp;Dzienniku Ustaw.</p>
     </div>
     <nav class="linki" aria-label="Więcej">
       <ul>
         <li><a href="/jak-powstal">Jak powstał</a></li>
+        <li><a href="https://app.zmiennikprawny.pl/jak-sprawdzamy">Jak sprawdzamy</a></li>
         <li><a href="https://app.zmiennikprawny.pl/vacatio-legis">Vacatio legis</a></li>
         <li><a href="https://app.zmiennikprawny.pl/dla-stron">Widżet i RSS</a></li>
         <li><a href="https://github.com/piowerb/ZmiennikPrawny" target="_blank" rel="noopener">GitHub</a></li>
@@ -547,6 +548,8 @@ const APP='https://app.zmiennikprawny.pl';
   const swieze=pobierz(sejm+'&pubDateFrom='+dzien(-30),'items');
   const blad=()=>{$('akty').style.minHeight=0;$('akty').innerHTML='<li class="blad">Nie udało się teraz wczytać listy. Spróbuj odświeżyć stronę.</li>';};
   swieze.then(l=>l.length?nowe(l):blad(),blad);
+  // Stopka: godzina pobrania danych, tylko gdy naprawdę przyszły
+  swieze.then(l=>{if(l.length)$('stan').textContent=', ostatnio pobrane dziś o\u00a0'+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});},()=>{});
   // Akty z bardzo długim vacatio legis (np. ustawa z 2023 r. obowiązująca od 2027 r.) wchodzą w życie zwykle
   // pierwszego dnia miesiąca, a lista nadchodzących sięga ok. 13 miesięcy wstecz – stąd osobne pytanie o ten dzień
   const pierwszy=dni.find(d=>d.n===1);

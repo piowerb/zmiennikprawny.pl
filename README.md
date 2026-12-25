@@ -92,9 +92,11 @@ Strona, aplikacja i publiczne strony aktów mają jeden wygląd. Reguły są w p
 ```
 index.html            strona główna
 styl.css              wspólny system projektowy strony i dokumentów
+spis.js               oś w spisie treści dokumentów: pokazuje, w której części jest czytelnik
 prywatnosc.html       polityka prywatności (adres /prywatnosc)
 regulamin.html        regulamin (adres /regulamin)
-regulamin-2026-12-11.html  poprzednia wersja regulaminu (archiwum, noindex)
+regulamin-2026-12-21.html  poprzednia wersja regulaminu (archiwum, noindex)
+regulamin-2026-12-11.html  starsza wersja regulaminu (archiwum, noindex)
 regulamin-2026-12-03.html  starsza wersja regulaminu (archiwum, noindex)
 jak-powstal.html      case study projektu (adres /jak-powstal)
 nauka.html            przekierowanie starego adresu /nauka (noindex)

@@ -103,6 +103,15 @@ td:first-child{font-weight:600}
   .dok .tresc{display:grid;grid-template-columns:var(--bok) minmax(0,720px);column-gap:64px;align-items:start}
   .dok .tresc>*,.dalszy>*{grid-column:2}
   .dok .toc{grid-column:1;grid-row:1/span 60;position:sticky;top:32px;margin-top:4px}
+  /* oś jak w przebiegu prac nad ustawą: zielona do miejsca, w którym jest czytelnik (spis.js) */
+  .toc.os li{position:relative;padding-left:24px}
+  .toc.os li::before{content:"";position:absolute;left:5px;top:17px;bottom:-17px;width:2px;background:var(--line);transition:background var(--ruch)}
+  .toc.os li:last-child::before{content:none}
+  .toc.os li::after{content:"";box-sizing:border-box;position:absolute;left:0;top:11px;width:12px;height:12px;border:2px solid #93a69b;border-radius:50%;background:#fff;transition:background var(--ruch),border-color var(--ruch)}
+  .toc.os .byl::before{background:var(--green)}
+  .toc.os .byl::after{border-color:var(--green)}
+  .toc.os .jest::after{border-color:var(--green);background:var(--green)}
+  .toc.os [aria-current]{color:var(--ink);font-weight:600}
 }
 /* Na telefonie tabela zamienia się w listę, więc nic nie przewija się w bok */
 @media (max-width:760px){

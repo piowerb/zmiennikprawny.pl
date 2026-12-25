@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styl.css">
+<script src="/spis.js" defer></script>
 </head>
 <body>
 <header>
@@ -44,10 +45,10 @@
 <div class="tresc">
 <nav class="doctabs" aria-label="Dokumenty"><a href="/prywatnosc">Prywatność</a><a href="/regulamin" aria-current="page">Regulamin</a></nav>
 <h1>Regulamin</h1>
-<p class="lead">Zasady korzystania z ZmiennikaPrawnego. Wszystkie funkcje są bezpłatne i nie wymagają zakładania konta.</p>
-<!-- Google ma pokazywać w wynikach krótki opis z góry, a nie nagłówki paragrafów -->
+<p class="lead">Zasady korzystania ze ZmiennikaPrawnego. Wszystkie funkcje są bezpłatne i nie wymagają zakładania konta.</p>
+<!-- Google ma pokazywać w wynikach krótki opis z góry, a nie nagłówki paragrafów -->
 <div class="dalszy" data-nosnippet>
-<p class="meta">Obowiązuje od 21 grudnia 2026 r. Do 20 grudnia obowiązuje <a href="/regulamin-2026-12-11">poprzednia wersja</a>.</p>
+<p class="meta">Opublikowany 25 grudnia 2026 r., obowiązuje od 2 stycznia 2027 r. Do 1 stycznia 2027 r. obowiązuje <a href="/regulamin-2026-12-21">poprzednia wersja</a>. Zmieniły się § 2, 3 i 5: doszły nowe funkcje, opis automatycznej kontroli wyjaśnień AI i zasady dotyczące porównań przepisów.</p>
 <nav class="toc" aria-label="Spis treści"><b>Spis treści</b><ol>
 <li><a href="#p1">Postanowienia ogólne</a></li><li><a href="#p2">Usługi</a></li><li><a href="#p3">Charakter informacji</a></li><li><a href="#p4">Wymagania techniczne</a></li><li><a href="#p5">Zagrożenia i dane w urządzeniu</a></li><li><a href="#p6">Rozpoczęcie i zakończenie korzystania</a></li><li><a href="#p7">Zasady korzystania</a></li><li><a href="#p8">Reklamacje</a></li><li><a href="#p9">Prawa autorskie</a></li><li><a href="#p10">Postanowienia końcowe</a></li></ol></nav>
 <section id="p1"><h2>§ 1. Postanowienia ogólne</h2>
@@ -61,13 +62,16 @@
 <section id="p2"><h2>§ 2. Usługi</h2>
 <p>Usługodawca udostępnia drogą elektroniczną następujące usługi:</p>
 <ol>
-<li>przeglądanie, wyszukiwanie i filtrowanie aktów prawnych ogłoszonych w Dzienniku Ustaw w ostatnich 30 dniach;</li>
-<li>publiczne strony poszczególnych aktów oraz listy aktów według miesięcy i tematów;</li>
-<li>zestawienie aktów, które wchodzą w życie w ciągu najbliższych 14 dni;</li>
-<li>obserwowanie wybranych tematów, także z gotowych zestawów, zapisywanych w Twojej przeglądarce;</li>
-<li>powiadomienia push o nowych aktach z obserwowanych tematów oraz, dla chętnych, podsumowanie tygodnia;</li>
-<li>pliki kalendarza z datą wejścia aktu w życie;</li>
-<li>kanały RSS i widżet z listą nowych aktów do osadzenia na innych stronach internetowych;</li>
+<li>przeglądanie, wyszukiwanie i filtrowanie aktów prawnych ogłoszonych w Dzienniku Ustaw w ostatnich 30 dniach oraz wyszukiwanie starszych aktów po tytule lub numerze pozycji;</li>
+<li>publiczne strony poszczególnych aktów oraz listy aktów według miesięcy i tematów;</li>
+<li>strony najważniejszych ustaw z historią zmian, zapowiedzianymi nowelizacjami i linkiem do aktualnego tekstu;</li>
+<li>porównanie obecnego i nowego brzmienia przepisów wybranych ustaw;</li>
+<li>zestawienie aktów, które wchodzą w życie w ciągu najbliższych 14 dni, i listy aktów wchodzących w życie wybranego dnia;</li>
+<li>obserwowanie wybranych tematów, także z gotowych zestawów, i wybranych ustaw, zapisywanych w Twojej przeglądarce;</li>
+<li>powiadomienia push o nowych aktach z obserwowanych tematów i ustaw oraz, dla chętnych, podsumowanie tygodnia;</li>
+<li>pliki kalendarza z datą wejścia aktu w życie i kalendarz do subskrypcji, który sam się aktualizuje;</li>
+<li>comiesięczne zestawienie aktów, które weszły w życie szybciej niż po 14 dniach od ogłoszenia (monitor vacatio legis), z danymi do pobrania;</li>
+<li>kanały RSS i widżet z listą nowych aktów do osadzenia na innych stronach internetowych;</li>
 <li>wyjaśnienia aktów prostym językiem, tworzone automatycznie przez sztuczną inteligencję, wraz z odpowiedziami na najczęstsze pytania;</li>
 <li>przegląd projektów ustaw w toku prac legislacyjnych wraz z ich przebiegiem;</li>
 <li>naukę z pytaniami z egzaminów wstępnych na aplikację adwokacką i radcowską, z poprawnymi odpowiedziami i podstawą prawną;</li>
@@ -78,7 +82,8 @@
 <ol>
 <li>Dane o aktach i projektach pochodzą z publicznego API Sejmu RP. Serwis nie jest serwisem Sejmu RP ani Rządowego Centrum Legislacji.</li>
 <li>Informacje w Serwisie mają charakter pomocniczy. Nie stanowią porady prawnej ani pomocy prawnej. Moc prawną ma wyłącznie tekst aktu ogłoszony w Dzienniku Ustaw, do którego Serwis zawsze podaje link.</li>
-<li>Wyjaśnienia AI powstają automatycznie na podstawie tekstu aktu, bez sprawdzenia przez człowieka, i mogą zawierać błędy. Każde wyjaśnienie jest oznaczone jako wygenerowane przez AI. Daty publikacji i wejścia w życie pochodzą z danych Sejmu, a nie z AI.</li>
+<li>Wyjaśnienia AI powstają automatycznie na podstawie tekstu aktu. Nowe wyjaśnienia są przed pokazaniem automatycznie porównywane z tym tekstem, ale człowiek nie sprawdza każdego z nich, więc mogą zawierać błędy. Każde wyjaśnienie jest oznaczone jako napisane przez AI. Daty publikacji i wejścia w życie nie pochodzą z AI, tylko z danych Sejmu i tekstu aktu.</li>
+<li>Porównanie brzmienia przepisów przygotowuje program na podstawie tekstów udostępnianych przez Sejm. Porównanie ma charakter poglądowy: nie jest tekstem jednolitym i może nie obejmować wszystkich zmian.</li>
 <li>Pytania w części „Nauka” pochodzą z egzaminów z poprzednich lat. Odpowiedzi są zgodne ze stanem prawnym na dzień danego egzaminu i mogą być nieaktualne, jeśli przepisy zmieniły się później.</li>
 <li>Usługodawca dba o poprawność i aktualność danych, ale ich dostępność zależy od zewnętrznego źródła. Przed podjęciem decyzji prawnej sprawdź tekst w Dzienniku Ustaw albo skonsultuj się z adwokatem lub radcą prawnym.</li>
 </ol></section>
@@ -93,7 +98,7 @@
 <section id="p5"><h2>§ 5. Zagrożenia i dane zapisywane w urządzeniu</h2>
 <ol>
 <li>Korzystanie z internetu wiąże się z typowymi zagrożeniami, takimi jak złośliwe oprogramowanie czy fałszywe strony podszywające się pod znane serwisy. Usługodawca zaleca aktualną przeglądarkę i system oraz sprawdzanie, czy adres strony to zmiennikprawny.pl lub app.zmiennikprawny.pl.</li>
-<li>Aplikacja zapisuje w pamięci przeglądarki (localStorage) motyw, obserwowane tematy, ustawienie podsumowania tygodnia, datę ostatniej wizyty i postępy w nauce. Po włączeniu powiadomień przeglądarka instaluje service worker, który odbiera i wyświetla powiadomienia. Służą one wyłącznie działaniu funkcji Serwisu i można je usunąć w ustawieniach przeglądarki.</li>
+<li>Aplikacja zapisuje w pamięci przeglądarki (localStorage) obserwowane tematy i ustawy, ustawienie podsumowania tygodnia, datę ostatniej wizyty i postępy w nauce. Po włączeniu powiadomień przeglądarka instaluje service worker, który odbiera i wyświetla powiadomienia. Służą one wyłącznie działaniu funkcji Serwisu i można je usunąć w ustawieniach przeglądarki.</li>
 <li>Serwis nie używa plików cookies.</li>
 </ol></section>
 
@@ -113,7 +118,7 @@
 <section id="p8"><h2>§ 8. Reklamacje</h2>
 <ol>
 <li>Reklamacje i uwagi dotyczące działania Serwisu możesz zgłaszać na adres <span class="mail">kontakt [at] zmiennikprawny.pl</span>.</li>
-<li>W zgłoszeniu opisz problem i, jeśli to możliwe, podaj adres podstrony, urządzenie i przeglądarkę.</li>
+<li>W zgłoszeniu opisz problem i, jeśli to możliwe, podaj adres podstrony, urządzenie i przeglądarkę.</li>
 <li>Usługodawca odpowiada na reklamację w ciągu 14 dni od jej otrzymania, na adres e-mail, z którego została wysłana.</li>
 </ol></section>
 
@@ -121,16 +126,16 @@
 <ol>
 <li>Teksty aktów prawnych i urzędowe dokumenty nie są przedmiotem prawa autorskiego.</li>
 <li>Pytania egzaminacyjne i wykazy prawidłowych odpowiedzi pochodzą z materiałów Ministerstwa Sprawiedliwości opublikowanych w serwisie gov.pl na licencji CC BY-SA 4.0.</li>
-<li>Kod, wygląd i nazwa Serwisu należą do Usługodawcy. Ich kopiowanie i wykorzystywanie we własnych projektach wymaga jego zgody.</li>
-<li>Widżet i kanały RSS możesz bezpłatnie osadzać na swoich stronach i używać w swoich narzędziach, bez zmieniania ich treści i z zachowaniem informacji o źródle. Zgoda ta nie obejmuje sugerowania, że Usługodawca współpracuje z Tobą lub poleca Twoje usługi.</li>
+<li>Kod, wygląd i nazwa Serwisu należą do Usługodawcy. Ich kopiowanie i wykorzystywanie we własnych projektach wymaga jego zgody.</li>
+<li>Widżet i kanały RSS możesz bezpłatnie osadzać na swoich stronach i używać w swoich narzędziach, bez zmieniania ich treści i z zachowaniem informacji o źródle. Zgoda ta nie obejmuje sugerowania, że Usługodawca współpracuje z Tobą lub poleca Twoje usługi.</li>
 </ol></section>
 
 <section id="p10"><h2>§ 10. Postanowienia końcowe</h2>
 <ol>
 <li>Zasady przetwarzania danych osobowych opisuje <a href="/prywatnosc">Polityka prywatności</a>.</li>
 <li>Usługodawca może zmienić Regulamin z ważnych przyczyn, w szczególności przy zmianie przepisów lub funkcji Serwisu. Nowa wersja zostanie opublikowana w Serwisie co najmniej 7 dni przed wejściem w życie.</li>
-<li>W sprawach nieuregulowanych stosuje się prawo polskie. Regulamin nie ogranicza praw konsumentów wynikających z bezwzględnie obowiązujących przepisów.</li>
-<li>Regulamin obowiązuje od 21 grudnia 2026 r.</li>
+<li>W sprawach nieuregulowanych stosuje się prawo polskie. Regulamin nie ogranicza praw konsumentów wynikających z bezwzględnie obowiązujących przepisów.</li>
+<li>Regulamin obowiązuje od 2 stycznia 2027 r.</li>
 </ol></section>
 </div>
 </div>

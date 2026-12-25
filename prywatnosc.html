@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styl.css">
+<script src="/spis.js" defer></script>
 </head>
 <body>
 <header>
@@ -59,7 +60,7 @@
 <div class="tbl"><table>
 <thead><tr><th>Kiedy</th><th>Jakie dane</th><th>Cel</th><th>Podstawa prawna</th><th>Jak długo</th></tr></thead>
 <tbody>
-<tr><td data-label="Kiedy">Włączasz powiadomienia o nowych aktach</td><td data-label="Jakie dane">Adres subskrypcji wygenerowany przez Twoją przeglądarkę, lista obserwowanych tematów (najwyżej 20) i informacja, czy chcesz dostawać podsumowanie tygodnia</td><td data-label="Cel">Wysyłanie powiadomień, gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, a jeśli je włączysz – podsumowania tygodnia w poniedziałek</td><td data-label="Podstawa prawna">Zgoda (art. 6 ust. 1 lit. a RODO), wyrażona przełącznikiem w aplikacji i w oknie przeglądarki</td><td data-label="Jak długo">Do wyłączenia powiadomień, usunięcia wszystkich tematów albo wygaśnięcia subskrypcji w przeglądarce</td></tr>
+<tr><td data-label="Kiedy">Włączasz powiadomienia o nowych aktach</td><td data-label="Jakie dane">Adres subskrypcji wygenerowany przez Twoją przeglądarkę, lista obserwowanych tematów i ustaw (najwyżej 20) i informacja, czy chcesz dostawać podsumowanie tygodnia</td><td data-label="Cel">Wysyłanie powiadomień, gdy w Dzienniku Ustaw pojawi się akt z Twojego tematu, a jeśli je włączysz – podsumowania tygodnia w poniedziałek</td><td data-label="Podstawa prawna">Zgoda (art. 6 ust. 1 lit. a RODO), wyrażona przełącznikiem w aplikacji i w oknie przeglądarki</td><td data-label="Jak długo">Do wyłączenia powiadomień, usunięcia wszystkich tematów albo wygaśnięcia subskrypcji w przeglądarce</td></tr>
 <tr><td data-label="Kiedy">Otwierasz stronę, aplikację, stronę aktu lub widżet osadzony na innej stronie</td><td data-label="Jakie dane">Adres IP, data i godzina, adres podstrony, typ przeglądarki (logi serwerów)</td><td data-label="Cel">Działanie i bezpieczeństwo serwisu, ochrona przed nadużyciami, np. limit zapytań</td><td data-label="Podstawa prawna">Prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO)</td><td data-label="Jak długo">Krótkoterminowo, według zasad dostawców hostingu</td></tr>
 <tr><td data-label="Kiedy">Odwiedzasz stronę lub aplikację</td><td data-label="Jakie dane">Zbiorcze statystyki odwiedzin (Cloudflare Web Analytics), bez ciasteczek i bez identyfikowania Cię</td><td data-label="Cel">Wiedza o tym, jak serwis jest używany, i jego rozwój</td><td data-label="Podstawa prawna">Prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO)</td><td data-label="Jak długo">W formie zbiorczej</td></tr>
 <tr><td data-label="Kiedy">Piszesz do mnie e-mail</td><td data-label="Jakie dane">Adres e-mail, treść wiadomości i dane, które sam podasz</td><td data-label="Cel">Odpowiedź i prowadzenie korespondencji</td><td data-label="Podstawa prawna">Prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO)</td><td data-label="Jak długo">Do zakończenia sprawy, a potem do upływu terminu przedawnienia ewentualnych roszczeń</td></tr>
@@ -69,7 +70,7 @@
 
 <section id="urzadzenie"><h2>3. Co zostaje tylko na Twoim urządzeniu</h2>
 <p>Strona i aplikacja nie używają plików cookies. Aplikacja zapisuje w pamięci Twojej przeglądarki (localStorage) trzy rzeczy:</p>
-<ul><li>listę obserwowanych tematów i ustawienie podsumowania tygodnia,</li><li>datę ostatniej wizyty, żeby oznaczyć akty, które pojawiły się od tego czasu,</li><li>postępy w nauce: opanowane pytania i pytania do powtórki, liczbę odpowiedzi, dni nauki (do serii dni), wybrane filtry i rozpoczęty test, żeby można było do niego wrócić.</li></ul>
+<ul><li>listę obserwowanych tematów i ustaw oraz ustawienie podsumowania tygodnia,</li><li>datę ostatniej wizyty, żeby oznaczyć akty, które pojawiły się od tego czasu,</li><li>postępy w nauce: opanowane pytania i pytania do powtórki, liczbę odpowiedzi, dni nauki (do serii dni), wybrane filtry i rozpoczęty test, żeby można było do niego wrócić.</li></ul>
 <p>Te informacje nie są do mnie wysyłane, z wyjątkiem tematów po włączeniu powiadomień. Po włączeniu powiadomień przeglądarka instaluje też tzw. service worker, czyli mały skrypt, który odbiera powiadomienia i pokazuje je na ekranie. Wszystko to jest niezbędne do działania funkcji, z których korzystasz, i możesz to usunąć, czyszcząc dane strony w ustawieniach przeglądarki.</p></section>
 
 <section id="odbiorcy"><h2>4. Odbiorcy danych</h2>

@@ -49,7 +49,7 @@ To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + Typ
 - **Wyszukiwarka** – pole na górze strony otwiera wyniki od razu w aplikacji. Fraza trafia do adresu po znaku `#` (`/#/szukaj/…`), więc nie jest wysyłana na serwer aplikacji; bez JavaScriptu działa zwykły formularz z `?q=…`. Podczas pisania pojawiają się podpowiedzi z krótkiej listy popularnych ustaw (także po skrótach, np. „KC”, „VAT”); lista jest w kodzie strony, więc samo pisanie niczego nie wysyła
 - **Kalendarz zmian na żywo** – co wchodzi w życie w ciągu najbliższych 28 dni: każdy kwadrat to jeden akt. Duża data pokazuje dzień, w którym zmienia się najwięcej, a wybranie innego dnia (kliknięcie, klawiatura albo przesunięcie palca po wykresie) zmienia datę i listę pierwszych aktów
 - **Co Cię dotyczy?** – sześć zestawów (np. pracownik, najemca), które otwierają w aplikacji wybór tematów do obserwowania
-- **Ostatnio ogłoszone ustawy** – sześć najnowszych ustaw: zdanie o tym, co się zmienia, skrócony tytuł i data, od której obowiązują
+- **Ostatnio ogłoszone ustawy** – sześć najnowszych ustaw (na telefonie cztery): zdanie o tym, co się zmienia, skrócony tytuł i data, od której obowiązują
 - **Pytania** – krótkie odpowiedzi i obrazkowa instrukcja włączenia powiadomień na iPhonie i Androidzie; także w danych strukturalnych
 - **Bez ręcznej aktualizacji** – daty, liczby i listy strona pobiera przy każdym otwarciu
 - **Responsywność** – pełne dopasowanie do telefonów, w tym iPhone'ów z notchem (safe areas)

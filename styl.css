@@ -125,9 +125,12 @@ td:first-child{font-weight:600}
 }
 @media (max-width:699px){
   .wrap{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
-  .brand{min-height:60px;font-size:19px}
-  .brand img{width:40px;height:40px;border-radius:10px}
-  .menu{flex-basis:100%;gap:32px}
+  /* logo zostaje na górze ekranu przy przewijaniu, a menu przewija się razem ze stroną */
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top))}
+  header,header .wrap{display:contents}
+  .brand{position:sticky;z-index:20;top:0;width:fit-content;min-height:64px;margin-left:max(20px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top);font-size:19px}
+  .brand::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);pointer-events:none}
+  .menu{gap:32px;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
   .menu a{white-space:nowrap}
   .dok{padding-top:24px;padding-bottom:64px}
   .dok h1{font-size:34px}

@@ -102,7 +102,7 @@ h1{max-width:1000px;font-size:72px;line-height:1.04;letter-spacing:-.035em}
 .dla a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--soft);text-decoration:none;transition:background var(--ruch)}
 .dla a:hover{background:var(--mint)}
 .dla+.bez,.akty+.bez{margin-top:12px}
-.akty{min-height:470px}
+.akty{min-height:840px}
 .akty a{color:inherit;text-decoration:none}
 .akty a{display:flex;gap:4px 24px;margin:0 -16px;padding:16px;border-radius:10px;line-height:1.45;transition:background var(--ruch)}
 .akty li{border-top:1px solid var(--line)}
@@ -248,7 +248,7 @@ dd{max-width:680px;color:var(--muted)}
   .wybrany .dz{border-top-width:3px;margin-top:-2px}
   .stos{margin-bottom:6px}
   .kraniec{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;color:var(--na-zieleni)}
-  .akty{min-height:560px}
+  .akty{min-height:1100px}
   .akty a{flex-wrap:wrap;gap:2px 0;padding:14px 16px}
   .akty .tyt{order:-1;flex:0 0 100%}
   .akty .d,.akty .p{flex:none;padding:0;font-size:15px}
@@ -330,7 +330,7 @@ dd{max-width:680px;color:var(--muted)}
 
     <section class="uklad" aria-labelledby="nowe-t">
       <div>
-        <h2 id="nowe-t">Ostatnio ogłoszone</h2>
+        <h2 id="nowe-t">Ostatnio ogłoszone ustawy</h2>
         <a class="wiecej" href="https://app.zmiennikprawny.pl/akty">Wszystkie nowe akty</a>
       </div>
       <div>
@@ -560,15 +560,18 @@ const APP='https://app.zmiennikprawny.pl';
   }
   // Przy ustawach najpierw zdanie o tym, co się zmienia (z /przyklad.json), a pod nim tytuł; bez niego zostaje sam tytuł
   let zdania={};
-  const nowe=lista=>{$('akty').innerHTML=lista.filter(a=>a.title&&!pomocniczy(a)).sort((a,b)=>b.year-a.year||b.pos-a.pos).slice(0,6)
-    .map(a=>'<li><a href="'+link(a)+'"><span class="d'+(data(a)<=dzis?' juz':'')+'">'+termin(a)+'</span><b class="tyt'+(zdania[a.ELI]?' zd':'')+'">'+(zdania[a.ELI]?esc(zdania[a.ELI])+'<small>'+esc(krotki(a.title))+'</small>':esc(krotki(a.title)))+'</b><span class="p">poz. '+(+a.pos)+'</span></a></li>').join('');};
+  const nowe=lista=>{$('akty').style.minHeight=0;$('akty').innerHTML=lista.filter(a=>a.type==='Ustawa'&&a.title).sort((a,b)=>b.year-a.year||b.pos-a.pos).slice(0,6)
+    .map(a=>'<li><a href="'+link(a)+'"><span class="d'+(data(a)<=dzis?' juz':'')+'">'+termin(a)+'</span><b class="tyt'+(zdania[a.ELI]?' zd':'')+'">'+(zdania[a.ELI]?esc(zdania[a.ELI])+'<small>'+esc(krotki(a.title))+'</small>':esc(krotki(a.title)))+'</b><span class="p">poz. '+(+a.pos)+'</span></a></li>').join('')||'<li class="blad">W ostatnich 30 dniach nie ogłoszono żadnej ustawy.</li>';};
 
   const pobierz=async(url,pole)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
     try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);return (await r.json())[pole]||[];}finally{clearTimeout(t);}};
   const sejm='https://api.sejm.gov.pl/eli/acts/search?publisher=DU&limit=500&zp='+location.host;
   const swieze=pobierz(sejm+'&pubDateFrom='+dzien(-30),'items');
   const blad=()=>{$('akty').style.minHeight=0;$('akty').innerHTML='<li class="blad">Nie udało się teraz wczytać listy. Spróbuj odświeżyć stronę.</li>';};
-  swieze.then(l=>l.length?nowe(l):blad(),blad);
+  // Zdania zwykle przychodzą równo z aktami. Czekamy na nie najwyżej 2 s, żeby lista nie zmieniała się na oczach
+  const przyklad=fetch(APP+'/przyklad.json').then(r=>r.ok?r.json():Promise.reject());
+  const opisane=przyklad.then(({notes})=>{if(notes&&Object.keys(notes).length){zdania=notes;$('ai-z').hidden=false;}}).catch(()=>{});
+  swieze.then(async l=>{if(!l.length)return blad();await Promise.race([opisane,new Promise(k=>setTimeout(k,2000))]);nowe(l);opisane.then(()=>nowe(l));},blad);
   // Stopka: godzina pobrania danych, tylko gdy naprawdę przyszły
   swieze.then(l=>{if(l.length)$('stan').textContent=', ostatnio pobrane dziś o\u00a0'+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});},()=>{});
   // Akty z bardzo długim vacatio legis (np. ustawa z 2023 r. obowiązująca od 2027 r.) wchodzą w życie zwykle
@@ -581,8 +584,7 @@ const APP='https://app.zmiennikprawny.pl';
   });
 
   // Karty: przepis, który dopiero się zmieni, i liczba zmian ustawy o PIT
-  fetch(APP+'/przyklad.json').then(r=>r.ok?r.json():Promise.reject()).then(({comparison:c,history:h,notes})=>{
-    if(notes&&Object.keys(notes).length){zdania=notes;$('ai-z').hidden=false;swieze.then(l=>{if(l.length)nowe(l);},()=>{});}
+  przyklad.then(({comparison:c,history:h})=>{
     if(c){
       const [r,m,d]=c.date.split('-').map(Number), gorne=t=>esc(t).replace(/\^(\d+)/g,'<sup>$1</sup>');
       const slowa=(l,z)=>l.map(([t,x])=>x?'<'+z+'>'+esc(t)+'</'+z+'>':esc(t)).join(' ');

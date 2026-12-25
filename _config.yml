@@ -1,0 +1,2 @@
+# GitHub Pages: opisy repozytorium i zrzuty do nich nie są częścią strony
+exclude: [README.md, README.en.md, docs]

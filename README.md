@@ -11,29 +11,28 @@
 <p align="center">
   <a href="https://zmiennikprawny.pl"><b>Strona</b></a> ·
   <a href="https://app.zmiennikprawny.pl"><b>Aplikacja</b></a> ·
-  <a href="https://github.com/piowerb/ZmiennikPrawny"><b>Kod aplikacji</b></a>
+  <a href="https://github.com/piowerb/ZmiennikPrawny"><b>Kod aplikacji</b></a> ·
+  <a href="README.en.md">🇬🇧 English version</a>
 </p>
 
 <p align="center">
-  <a href="https://zmiennikprawny.pl"><img alt="Status strony" src="https://img.shields.io/website?url=https%3A%2F%2Fzmiennikprawny.pl&label=zmiennikprawny.pl&up_message=online&down_message=offline&style=flat-square"></a>
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/hosting-GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-  <img alt="CSS" src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css&logoColor=white">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+  <img alt="GitHub Pages" src="docs/odznaki/pages.svg">
+  <img alt="HTML5" src="docs/odznaki/html.svg">
+  <img alt="CSS" src="docs/odznaki/css.svg">
+  <img alt="JavaScript" src="docs/odznaki/javascript.svg">
   <br>
-  <img alt="Dane: API Sejmu RP" src="https://img.shields.io/badge/dane-API_Sejmu_RP-005130?style=flat-square">
-  <img alt="Bez ciasteczek" src="https://img.shields.io/badge/ciasteczka-brak-005130?style=flat-square">
-  <img alt="Ostatni commit" src="https://img.shields.io/github/last-commit/piowerb/zmiennikprawny.pl?style=flat-square&label=ostatnia%20zmiana">
-  <img alt="Licencja" src="https://img.shields.io/badge/licencja-wszelkie%20prawa%20zastrze%C5%BCone-lightgrey?style=flat-square">
+  <img alt="Dane: API Sejmu RP" src="docs/odznaki/dane.svg">
+  <img alt="Bez ciasteczek" src="docs/odznaki/ciasteczka.svg">
+  <img alt="Licencja" src="docs/odznaki/licencja.svg">
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-desktop.png" alt="Strona zmiennikprawny.pl na komputerze" width="100%">
-  <img src="docs/screenshot-karty.png" alt="Karty z podglądem: stare i nowe brzmienie przepisu, powiadomienie i wykres zmian ustawy o PIT" width="100%">
+  <img src="docs/screenshot-desktop.webp" alt="Strona zmiennikprawny.pl na komputerze" width="100%">
+  <img src="docs/screenshot-karty.webp" alt="Karty z podglądem: stare i nowe brzmienie przepisu, powiadomienie i wykres zmian ustawy o PIT" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-mobile.png" alt="Strona na telefonie" width="260">
+  <img src="docs/screenshot-mobile.webp" alt="Strona na telefonie" width="260">
 </p>
 
 ---
@@ -112,7 +111,8 @@ og-image.png          obrazek do podglądu linku w social media
 robots.txt            ustawienia dla wyszukiwarek (wskazuje też mapę stron aktów w aplikacji)
 sitemap.xml           mapa strony
 CNAME                 domena zmiennikprawny.pl
-docs/                 zrzuty ekranu do tego README
+_config.yml           ustawienia GitHub Pages: opisy i zrzuty nie trafiają na stronę
+docs/                 etykiety i zrzuty ekranu do tego README
 ```
 
 ## 💻 Podgląd lokalny

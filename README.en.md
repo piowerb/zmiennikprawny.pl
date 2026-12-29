@@ -37,7 +37,7 @@
 
 ---
 
-This repository holds only the home page, the legal documents and the case study. The app itself (React and TypeScript, hosted on Vercel) is in [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny). The website is in Polish.
+This repository holds only the home page, the legal documents and the case study. The app itself (React and TypeScript, hosted on GitHub Pages) is in [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny). The website is in Polish.
 
 ## What is on the page
 

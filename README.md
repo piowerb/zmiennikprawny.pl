@@ -41,7 +41,7 @@
 
 ZmiennikPrawny zbiera w jednym miejscu nowe ustawy, rozporządzenia i obwieszczenia z Dziennika Ustaw, a także projekty ustaw, które dopiero przechodzą przez Sejm, Senat i trafiają do Prezydenta. Dane pochodzą z oficjalnego API Sejmu RP. Wybrane tematy można obserwować i dostawać powiadomienia push, gdy pojawi się nowy akt. Każdy akt można też wyjaśnić prostym językiem dzięki AI. Aplikacja jest darmowa i nie wymaga zakładania konta.
 
-To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + TypeScript, hostowana na Vercel) jest w repozytorium [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny).
+To repozytorium zawiera tylko stronę informacyjną. Sama aplikacja (React + TypeScript, hostowana na GitHub Pages) jest w repozytorium [piowerb/ZmiennikPrawny](https://github.com/piowerb/ZmiennikPrawny).
 
 ## ℹ️ Co jest na stronie
 

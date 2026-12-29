@@ -96,12 +96,12 @@
 
 <section id="technika"><h2><span data-nosnippet>5. Decyzje techniczne</span></h2>
 <ul>
-<li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie i komputerze (PWA), hostowana na Vercelu.</li>
+<li><b>Aplikacja</b> w React i Vite, instalowana jak zwykła aplikacja na telefonie i komputerze (PWA), hostowana na GitHub Pages.</li>
 <li><b>Dane</b> z oficjalnego API Sejmu RP (standard ELI), bez ręcznego przepisywania.</li>
 <li><b>Serwer</b> na Cloudflare Workers, na darmowym planie. Każdy akt jest streszczany przez AI tylko raz, a potem wyjaśnienie trafia do pamięci; dzienny limit chroni przed kosztami. Ten sam serwer składa listę projektów ustaw i nadchodzących aktów oraz wysyła powiadomienia.</li>
 <li><b>Porównanie przepisów</b> powstaje bez AI. Program czyta z PDF-u Kancelarii Sejmu oznaczenia zmian, a najnowsze ustawy nanosi sam: rozumie polecenia typu „otrzymuje brzmienie” albo „wyrazy … zastępuje się wyrazami …”. Na 841 sprawdzonych zmianach wynik w 97% był identyczny z wersją Kancelarii. Gdy polecenia nie da się wykonać na pewno, strona pokazuje jego treść, zamiast zgadywać.</li>
 <li><b>Powiadomienia Web Push</b> z podpisem VAPID napisanym od podstaw, bez zewnętrznych bibliotek.</li>
-<li><b>Strony aktów dla wyszukiwarek</b> generowane na serwerze, z danymi strukturalnymi schema.org (Legislation), mapą witryny i kanałami RSS.</li>
+<li><b>Strony aktów dla wyszukiwarek</b> powstają z góry, kilka razy dziennie, jako gotowe pliki, z danymi strukturalnymi schema.org (Legislation), mapą witryny i kanałami RSS.</li>
 <li><b>Szybkość:</b> strona główna to zwykły HTML bez reklam i ciasteczek, więc szybko ładuje się także na telefonie.</li>
 </ul></section>
 
